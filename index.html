@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="RSI 论文元信息索引：浏览、搜索和筛选论文。">
+  <title>RSI Papers · 论文索引</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="./" aria-label="RSI Papers 首页">
+      <span class="brand-mark">R</span>
+      <span>RSI Papers</span>
+    </a>
+    <a class="github-link" href="https://github.com/Awesome-RSI/RSI-papers">GitHub ↗</a>
+  </header>
+
+  <main>
+    <section class="hero">
+      <p class="eyebrow">RESEARCH LIBRARY</p>
+      <h1>探索研究，<br><em>从一个想法开始。</em></h1>
+      <p class="hero-description">一个简洁、可检索的 RSI 论文元信息索引。</p>
+      <div class="stats" aria-label="论文统计">
+        <div><strong id="paper-count">—</strong><span>篇论文</span></div>
+        <div><strong id="venue-count">—</strong><span>个发表渠道</span></div>
+        <div><strong id="year-range">—</strong><span>年份范围</span></div>
+      </div>
+    </section>
+
+    <section class="library" aria-labelledby="library-title">
+      <div class="library-heading">
+        <h2 id="library-title">论文库</h2>
+        <span id="result-count" aria-live="polite"></span>
+      </div>
+      <div class="toolbar">
+        <label class="search-box">
+          <span class="sr-only">搜索论文</span>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m21 21-4.35-4.35m2.35-5.65a8 8 0 1 1-16 0 8 8 0 0 1 16 0Z"/></svg>
+          <input id="search" type="search" placeholder="搜索标题、作者、摘要或关键词…" autocomplete="off">
+        </label>
+        <label>
+          <span class="sr-only">按年份筛选</span>
+          <select id="year-filter"><option value="">全部年份</option></select>
+        </label>
+        <label>
+          <span class="sr-only">排序方式</span>
+          <select id="sort">
+            <option value="newest">最新优先</option>
+            <option value="oldest">最早优先</option>
+            <option value="title">按标题排序</option>
+          </select>
+        </label>
+      </div>
+      <div id="papers" class="paper-list"></div>
+      <div id="empty" class="empty-state" hidden>
+        <p class="empty-symbol">∅</p>
+        <h3 id="empty-title">还没有论文</h3>
+        <p id="empty-description">将 JSON 元数据放入 ~/.cache/papers，然后运行同步脚本。</p>
+      </div>
+    </section>
+  </main>
+
+  <dialog id="paper-dialog">
+    <button id="close-dialog" class="close-button" aria-label="关闭详情">×</button>
+    <article id="paper-detail"></article>
+  </dialog>
+
+  <footer>Built for open research · <a href="https://github.com/Awesome-RSI/RSI-papers">Awesome-RSI</a></footer>
+  <template id="paper-template">
+    <article class="paper-card">
+      <div class="paper-meta"><span class="paper-year"></span><span class="paper-venue"></span></div>
+      <h3><button class="paper-title"></button></h3>
+      <p class="paper-authors"></p>
+      <p class="paper-abstract"></p>
+      <div class="paper-footer"><div class="paper-tags"></div><button class="details-button">查看详情 →</button></div>
+    </article>
+  </template>
+</body>
+</html>

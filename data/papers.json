@@ -1,0 +1,59 @@
+[
+  {
+    "title": "R-Zero: Self-Evolving Reasoning LLM from Zero Data",
+    "authors": [
+      "Chengsong Huang",
+      "Wenhao Yu",
+      "Xiaoyang Wang",
+      "Hongming Zhang",
+      "Zongxia Li",
+      "Ruosen Li",
+      "Jiaxin Huang",
+      "Haitao Mi",
+      "Dong Yu"
+    ],
+    "year": "2025",
+    "abstract": "Self-evolving Large Language Models (LLMs) offer a scalable path toward super-intelligence by autonomously generating, refining, and learning from their own experiences. However, existing methods for training such models still rely heavily on vast human-curated tasks and labels, typically via fine-tuning or reinforcement learning, which poses a fundamental bottleneck to advancing AI systems toward capabilities beyond human intelligence. To overcome this limitation, we introduce R-Zero, a fully autonomous framework that generates its own training data from scratch. Starting from a single base LLM, R-Zero initializes two independent models with distinct roles, a Challenger and a Solver. These models are optimized separately and co-evolve through interaction: the Challenger is rewarded for proposing tasks near the edge of the Solver capability, and the Solver is rewarded for solving increasingly challenging tasks posed by the Challenger. This process yields a targeted, self-improving curriculum without any pre-existing tasks and labels. Empirically, R-Zero substantially improves reasoning capability across different backbone LLMs, e.g., boosting the Qwen3-4B-Base by +6.49 on math-reasoning benchmarks and +7.54 on general-domain reasoning benchmarks.",
+    "url": "https://arxiv.org/abs/2508.05004v4",
+    "pdf": "https://arxiv.org/pdf/2508.05004v4",
+    "tags": [
+      "Large Language Models",
+      "Reasoning",
+      "Reinforcement Learning",
+      "Self-Evolving Models",
+      "Zero-Data Training"
+    ],
+    "arxiv_id": "2508.05004",
+    "github": "https://github.com/Chengsong-Huang/R-Zero"
+  },
+  {
+    "title": "Attention Is All You Need",
+    "authors": [
+      "Ashish Vaswani",
+      "Noam Shazeer",
+      "Niki Parmar",
+      "Jakob Uszkoreit",
+      "Llion Jones",
+      "Aidan N. Gomez",
+      "Lukasz Kaiser",
+      "Illia Polosukhin"
+    ],
+    "year": "2017",
+    "abstract": "The dominant sequence transduction models are based on complex recurrent or convolutional neural networks in an encoder-decoder configuration. The best performing models also connect the encoder and decoder through an attention mechanism. We propose a new simple network architecture, the Transformer, based solely on attention mechanisms, dispensing with recurrence and convolutions entirely. Experiments on two machine translation tasks show these models to be superior in quality while being more parallelizable and requiring significantly less time to train. Our model achieves 28.4 BLEU on the WMT 2014 English-to-German translation task, improving over the existing best results, including ensembles by over 2 BLEU. On the WMT 2014 English-to-French translation task, our model establishes a new single-model state-of-the-art BLEU score of 41.8 after training for 3.5 days on eight GPUs, a small fraction of the training costs of the best models from the literature. We show that the Transformer generalizes well to other tasks by applying it successfully to English constituency parsing both with large and limited training data.",
+    "doi": "https://doi.org/10.48550/arxiv.1706.03762",
+    "url": "https://arxiv.org/abs/1706.03762v7",
+    "pdf": "https://arxiv.org/pdf/1706.03762v7",
+    "tags": [
+      "constituency parsing",
+      "transformer models",
+      "machine translation",
+      "attention mechanism",
+      "English-German translation",
+      "encoder-decoder architecture",
+      "parallel training"
+    ],
+    "arxiv_id": "1706.03762",
+    "citation_count": 131663,
+    "github": "https://github.com/tensorflow/tensor2tensor"
+  }
+]
