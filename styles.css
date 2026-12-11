@@ -125,8 +125,6 @@ footer a { color: var(--ink); text-decoration: none; }
 .metadata-list { display: grid; grid-template-columns: 130px minmax(0, 1fr); gap: 10px 22px; margin: 0; font-size: 12px; }
 .metadata-list dt { color: var(--muted); }
 .metadata-list dd { margin: 0; overflow-wrap: anywhere; }
-.data-notes { margin-top: 32px; padding-top: 24px; border-top: 1px solid var(--line); color: var(--muted); font-size: 12px; }
-.data-notes summary { margin-bottom: 18px; color: var(--ink); cursor: pointer; }
 #paper-detail .detail-abstract { color: #4f5966; font-size: 14px; line-height: 1.9; white-space: pre-wrap; }
 .detail-loading { color: var(--muted); }
 .detail-links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 30px; }

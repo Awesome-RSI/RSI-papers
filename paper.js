@@ -148,15 +148,6 @@ function renderPaper(paper) {
     research.append(createTagGroup(topics));
     detail.append(research);
   }
-
-  if (paper.metadata_sources || paper.extracted_at || paper.warnings?.length) {
-    const source = document.createElement("details");
-    source.className = "data-notes";
-    const summary = document.createElement("summary");
-    summary.textContent = "数据说明";
-    source.append(summary, createMetadata([["元数据来源", paper.metadata_sources], ["提取时间", paper.extracted_at], ["警告", paper.warnings]]));
-    detail.append(source);
-  }
 }
 
 async function loadPaper() {
