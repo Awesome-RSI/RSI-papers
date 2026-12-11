@@ -4,8 +4,9 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="RSI 论文详情。">
-  <title>论文详情 · RSI Papers</title>
+  <title data-i18n="detailTitle">论文详情 · RSI Papers</title>
   <link rel="stylesheet" href="styles.css">
+  <script src="i18n.js" defer></script>
   <script src="venue.js" defer></script>
   <script src="paper.js" defer></script>
 </head>
@@ -16,20 +17,27 @@
       <span>RSI <strong>papers</strong></span>
     </a>
     <nav class="site-nav" aria-label="主导航">
-      <a class="nav-link active" href="./">论文库</a>
+      <a class="nav-link active" href="./" data-i18n="library">论文库</a>
+      <div class="language-switch" aria-label="Language">
+        <button type="button" data-lang="en" aria-pressed="false">EN</button>
+        <button type="button" data-lang="zh" aria-pressed="true">中文</button>
+      </div>
       <a class="github-link" href="https://github.com/Awesome-RSI/RSI-papers">GitHub ↗</a>
     </nav>
   </header>
 
   <main>
     <article class="paper-detail-page">
-      <a class="back-link" href="./">← 返回论文库</a>
+      <a class="back-link" href="./" data-i18n="back">← 返回论文库</a>
       <div id="paper-detail" aria-live="polite">
-        <p class="detail-loading">正在加载论文详情…</p>
+        <p class="detail-loading" data-i18n="loading">正在加载论文详情…</p>
       </div>
     </article>
   </main>
 
-  <footer>Built for open research · <a href="https://github.com/Awesome-RSI/RSI-papers">Awesome-RSI</a></footer>
+  <footer>
+    <span data-i18n="builtFor">Built for open research</span>
+    <a href="https://github.com/Awesome-RSI/RSI-papers">Awesome-RSI ↗</a>
+  </footer>
 </body>
 </html>

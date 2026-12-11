@@ -1,4 +1,5 @@
 const detail = document.querySelector("#paper-detail");
+let currentPaper;
 
 function text(value) {
   return value == null ? "" : String(value);
@@ -66,7 +67,7 @@ function createTagGroup(values) {
 }
 
 function renderPaper(paper) {
-  const title = text(paper.title) || "未命名论文";
+  const title = text(paper.title) || t("unknownTitle");
   document.title = `${title} · RSI Papers`;
 
   const meta = document.createElement("div");
@@ -76,9 +77,9 @@ function renderPaper(paper) {
   const venue = venueInfo(paper.venue);
   const venueBadge = document.createElement("span");
   venueBadge.className = `venue-badge venue-${venue.kind}`;
-  venueBadge.textContent = venue.label;
+  venueBadge.textContent = paper.venue || t("unknownVenue");
   const citations = document.createElement("span");
-  citations.textContent = paper.citation_count != null ? `${Number(paper.citation_count).toLocaleString()} 次引用` : "引用数未知";
+  citations.textContent = paper.citation_count != null ? t("citations", { count: Number(paper.citation_count).toLocaleString() }) : t("unknownCitations");
   meta.append(published, venueBadge, citations);
   const heading = document.createElement("h1");
   heading.textContent = title;
@@ -88,7 +89,7 @@ function renderPaper(paper) {
 
   const links = document.createElement("div");
   links.className = "detail-links";
-  for (const [key, label] of [["url", "论文页面 ↗"], ["pdf", "阅读 PDF ↗"], ["github", "代码仓库 ↗"], ["doi", "DOI ↗"]]) {
+  for (const [key, label] of [["url", t("paperPage")], ["pdf", t("readPdf")], ["github", t("codeRepository")], ["doi", "DOI ↗"]]) {
     if (!paper[key]) continue;
     const link = document.createElement("a");
     link.href = key === "doi" && !text(paper[key]).startsWith("http") ? `https://doi.org/${paper[key]}` : paper[key];
@@ -98,31 +99,31 @@ function renderPaper(paper) {
     links.append(link);
   }
 
-  const basic = createSection("基本信息");
+  const basic = createSection(t("basicInfo"));
   basic.append(createMetadata([
-    ["方法简称", paper.nickname],
-    ["集合类型", paper.collection_metadata?.type],
-    ["arXiv ID", paper.arxiv_id],
-    ["首次发布", formatDateTime(paper.published_at || paper.year)],
-    ["最近更新", formatDateTime(paper.updated_at)],
-    ["收录日期", formatDateTime(paper.collection_added_at)],
-    ["发表场所", paper.venue],
-    ["发表类型", { top: "顶会主会", workshop: "Workshop", findings: "Findings", preprint: "预印本", journal: "期刊", other: "其他" }[venue.kind]],
-    ["发表状态", paper.publication_status],
+    [t("nickname"), paper.nickname],
+    [t("collectionType"), paper.collection_metadata?.type],
+    [t("arxivId"), paper.arxiv_id],
+    [t("publishedAt"), formatDateTime(paper.published_at || paper.year)],
+    [t("updatedAt"), formatDateTime(paper.updated_at)],
+    [t("addedAt"), formatDateTime(paper.collection_added_at)],
+    [t("venueLabel"), paper.venue],
+    [t("typeLabel"), t({ top: "typeTop", workshop: "typeWorkshop", findings: "typeFindings", preprint: "typePreprint", journal: "typeJournal", other: "typeOther" }[venue.kind])],
+    [t("publicationStatus"), paper.publication_status],
     ["DOI", paper.doi],
-    ["引用数", paper.citation_count],
-    ["引用来源", paper.citation_source],
-    ["引用查询时间", formatDateTime(paper.citation_checked_at)],
+    [t("citationCount"), paper.citation_count],
+    [t("citationSource"), paper.citation_source],
+    [t("citationCheckedAt"), formatDateTime(paper.citation_checked_at)],
   ]));
   detail.replaceChildren(meta, heading, authors, links, basic);
 
   if (paper.institutions?.length) {
-    const institutions = createSection("作者与机构");
-    institutions.append(createMetadata([["机构", paper.institutions], ["作者人数", paper.authors?.length], ["机构数量", paper.institutions.length]]));
+    const institutions = createSection(t("authorsInstitutions"));
+    institutions.append(createMetadata([[t("institutions"), paper.institutions], [t("authorCount"), paper.authors?.length], [t("institutionCount"), paper.institutions.length]]));
     detail.append(institutions);
   }
 
-  for (const [key, label] of [["abstract", "英文摘要"], ["abstract_zh", "中文摘要"], ["summary", "内容概述"], ["summary_zh", "中文内容概述"]]) {
+  for (const [key, label] of [["abstract", t("abstract")], ["abstract_zh", t("abstractZh")], ["summary", t("summary")], ["summary_zh", t("summaryZh")]]) {
     if (!paper[key]) continue;
     const section = createSection(label);
     const paragraph = document.createElement("p");
@@ -133,18 +134,18 @@ function renderPaper(paper) {
   }
 
   const taxonomyLabels = {
-    artifact: "改进对象", mode: "RSI 模式", topology: "拓扑结构", selection: "候选选择方式",
-    updater: "更新执行者", source: "经验来源", feedback: "反馈类型", frequency: "更新频率", scope: "适用范围",
+    artifact: t("artifact"), mode: t("mode"), topology: t("topology"), selection: t("selection"),
+    updater: t("updater"), source: t("source"), feedback: t("feedback"), frequency: t("frequency"), scope: t("scope"),
   };
   if (paper.rsi_taxonomy && Object.keys(paper.rsi_taxonomy).length) {
-    const taxonomy = createSection("RSI 分类画像");
+    const taxonomy = createSection(t("taxonomy"));
     taxonomy.append(createMetadata(Object.entries(taxonomyLabels).map(([key, label]) => [label, paper.rsi_taxonomy[key]])));
     detail.append(taxonomy);
   }
 
   const topics = [...new Set([...(paper.tags || []), ...(paper.research_directions || []), ...(paper.research_keywords || []), ...(paper.arxiv_categories || [])])];
   if (topics.length) {
-    const research = createSection("研究主题");
+    const research = createSection(t("researchTopics"));
     research.append(createTagGroup(topics));
     detail.append(research);
   }
@@ -158,14 +159,18 @@ async function loadPaper() {
     const papers = Array.isArray(data) ? data : data.papers || [];
     const id = Number(new URLSearchParams(window.location.search).get("id"));
     if (!Number.isInteger(id) || id < 0 || !papers[id]) {
-      showError("未找到论文", "该论文不存在或链接已失效，请返回论文库重新选择。");
+      showError(t("notFound"), t("notFoundDescription"));
       return;
     }
-    renderPaper(papers[id]);
+    currentPaper = papers[id];
+    renderPaper(currentPaper);
   } catch (error) {
-    showError("详情加载失败", "请稍后重试，或返回论文库。");
+    showError(t("detailLoadFailed"), t("detailLoadFailedDescription"));
     console.error(error);
   }
 }
 
+document.addEventListener("languagechange", () => {
+  if (currentPaper) renderPaper(currentPaper);
+});
 loadPaper();

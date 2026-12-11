@@ -1,0 +1,90 @@
+const translations = {
+  zh: {
+    siteTitle: "RSI Papers · 论文索引", detailTitle: "论文详情 · RSI Papers", library: "论文库",
+    researchLibrary: "RESEARCH LIBRARY", pageTitle: "Papers & Research", pageDescription: "探索递归自我改进的前沿研究与方法。",
+    searchPlaceholder: "搜索标题、作者、摘要或关键词", year: "发表年份", venue: "发表场所", tags: "主题标签",
+    publicationType: "论文类型", topOnly: "顶会主会", resources: "资源", githubOnly: "有 GitHub",
+    libraryStats: "论文库", collected: "收录论文", venueCount: "发表渠道", yearRange: "年份范围",
+    papersUnit: "篇论文", sort: "排序方式", newest: "最新发布", oldest: "最早发布", recentlyAdded: "最近收录",
+    citationsSort: "最多引用", nicknameSort: "按方法昵称排序", venueSort: "按发表场所排序", titleSort: "按标题排序",
+    allYears: "全部年份", allVenues: "全部场所", allTags: "全部标签", details: "查看详情", emptyTitle: "还没有论文",
+    emptyDescription: "将 JSON 元数据放入 ~/.cache/papers，然后运行同步脚本。", noMatches: "没有匹配的论文",
+    noMatchesDescription: "试试其他关键词或清除筛选条件。", loadFailed: "元数据加载失败",
+    loadFailedDescription: "请通过本地 HTTP 服务预览，并检查 data/papers.json。", previous: "← 上一页", next: "下一页 →",
+    pageAria: "第 {page} 页", citations: "{count} 次引用", unknownCitations: "引用数未知", unknownVenue: "发表场所未知",
+    unknownDate: "日期未知", unknownTitle: "未命名论文", authorsMore: "{authors} 等 {count} 位作者",
+    back: "← 返回论文库", loading: "正在加载论文详情…", notFound: "未找到论文",
+    notFoundDescription: "该论文不存在或链接已失效，请返回论文库重新选择。", detailLoadFailed: "详情加载失败",
+    detailLoadFailedDescription: "请稍后重试，或返回论文库。", paperPage: "论文页面 ↗", readPdf: "阅读 PDF ↗",
+    codeRepository: "代码仓库 ↗", basicInfo: "基本信息", nickname: "方法简称", collectionType: "集合类型",
+    arxivId: "arXiv ID", publishedAt: "首次发布", updatedAt: "最近更新", addedAt: "收录日期",
+    venueLabel: "发表场所", typeLabel: "发表类型", publicationStatus: "发表状态", citationCount: "引用数",
+    citationSource: "引用来源", citationCheckedAt: "引用查询时间", authorsInstitutions: "作者与机构",
+    institutions: "机构", authorCount: "作者人数", institutionCount: "机构数量", abstract: "英文摘要",
+    abstractZh: "中文摘要", summary: "英文内容概述", summaryZh: "中文内容概述", taxonomy: "RSI 分类画像",
+    artifact: "改进对象", mode: "RSI 模式", topology: "拓扑结构", selection: "候选选择方式", updater: "更新执行者",
+    source: "经验来源", feedback: "反馈类型", frequency: "更新频率", scope: "适用范围", researchTopics: "研究主题",
+    typeTop: "顶会主会", typeWorkshop: "Workshop", typeFindings: "Findings", typePreprint: "预印本",
+    typeJournal: "期刊", typeOther: "其他", builtFor: "Built for open research",
+  },
+  en: {
+    siteTitle: "RSI Papers · Research Index", detailTitle: "Paper Details · RSI Papers", library: "Papers",
+    researchLibrary: "RESEARCH LIBRARY", pageTitle: "Papers & Research", pageDescription: "Explore methods and research in recursive self-improvement.",
+    searchPlaceholder: "Search title, author, abstract, or keyword", year: "Publication year", venue: "Venue", tags: "Topics",
+    publicationType: "Publication type", topOnly: "Top-tier main conference", resources: "Resources", githubOnly: "Has GitHub",
+    libraryStats: "Library", collected: "Papers", venueCount: "Venues", yearRange: "Year range",
+    papersUnit: "papers", sort: "Sort by", newest: "Newest published", oldest: "Oldest published", recentlyAdded: "Recently added",
+    citationsSort: "Most cited", nicknameSort: "Method nickname", venueSort: "Venue", titleSort: "Title",
+    allYears: "All years", allVenues: "All venues", allTags: "All topics", details: "View details", emptyTitle: "No papers yet",
+    emptyDescription: "Add JSON metadata to ~/.cache/papers, then run the sync script.", noMatches: "No matching papers",
+    noMatchesDescription: "Try another keyword or clear the filters.", loadFailed: "Failed to load metadata",
+    loadFailedDescription: "Preview through a local HTTP server and check data/papers.json.", previous: "← Previous", next: "Next →",
+    pageAria: "Page {page}", citations: "{count} citations", unknownCitations: "Citations unavailable", unknownVenue: "Venue unavailable",
+    unknownDate: "Date unavailable", unknownTitle: "Untitled paper", authorsMore: "{authors} et al. ({count} authors)",
+    back: "← Back to papers", loading: "Loading paper details…", notFound: "Paper not found",
+    notFoundDescription: "This paper does not exist or the link is outdated. Return to the library and select another paper.",
+    detailLoadFailed: "Failed to load details", detailLoadFailedDescription: "Try again later or return to the library.",
+    paperPage: "Paper page ↗", readPdf: "Read PDF ↗", codeRepository: "Code repository ↗", basicInfo: "Basic information",
+    nickname: "Method nickname", collectionType: "Collection type", arxivId: "arXiv ID", publishedAt: "First published",
+    updatedAt: "Last updated", addedAt: "Date added", venueLabel: "Venue", typeLabel: "Publication type",
+    publicationStatus: "Publication status", citationCount: "Citations", citationSource: "Citation source",
+    citationCheckedAt: "Citation checked at", authorsInstitutions: "Authors & institutions", institutions: "Institutions",
+    authorCount: "Authors", institutionCount: "Institutions", abstract: "English abstract", abstractZh: "Chinese abstract",
+    summary: "English summary", summaryZh: "Chinese summary", taxonomy: "RSI taxonomy", artifact: "Artifact",
+    mode: "RSI mode", topology: "Topology", selection: "Candidate selection", updater: "Updater", source: "Experience source",
+    feedback: "Feedback type", frequency: "Update frequency", scope: "Scope", researchTopics: "Research topics",
+    typeTop: "Top-tier main conference", typeWorkshop: "Workshop", typeFindings: "Findings", typePreprint: "Preprint",
+    typeJournal: "Journal", typeOther: "Other", builtFor: "Built for open research",
+  },
+};
+
+let currentLanguage = localStorage.getItem("rsi-language") === "en" ? "en" : "zh";
+
+function t(key, values = {}) {
+  return Object.entries(values).reduce((text, [name, value]) => text.replace(`{${name}}`, value), translations[currentLanguage][key] || key);
+}
+
+function applyTranslations() {
+  document.documentElement.lang = currentLanguage === "zh" ? "zh-CN" : "en";
+  document.querySelectorAll("[data-i18n]").forEach((element) => { element.textContent = t(element.dataset.i18n); });
+  document.querySelectorAll("[data-i18n-placeholder]").forEach((element) => { element.placeholder = t(element.dataset.i18nPlaceholder); });
+  document.querySelectorAll("[data-lang]").forEach((button) => {
+    const active = button.dataset.lang === currentLanguage;
+    button.classList.toggle("active", active);
+    button.setAttribute("aria-pressed", active);
+  });
+}
+
+function setLanguage(language) {
+  if (!translations[language] || language === currentLanguage) return;
+  currentLanguage = language;
+  localStorage.setItem("rsi-language", language);
+  applyTranslations();
+  document.dispatchEvent(new CustomEvent("languagechange", { detail: language }));
+}
+
+document.addEventListener("click", (event) => {
+  const button = event.target.closest("[data-lang]");
+  if (button) setLanguage(button.dataset.lang);
+});
+applyTranslations();

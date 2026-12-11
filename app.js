@@ -15,11 +15,13 @@ function text(value) {
 function authorsOf(paper, limit) {
   const authors = Array.isArray(paper.authors) ? paper.authors : text(paper.authors).split(",").filter(Boolean);
   if (!limit || authors.length <= limit) return authors.join(", ");
-  return `${authors.slice(0, limit).join(", ")} 等 ${authors.length} 位作者`;
+  return t("authorsMore", { authors: authors.slice(0, limit).join(", "), count: authors.length });
 }
 
 function summaryOf(paper) {
-  return text(paper.summary_zh || paper.abstract_zh || paper.summary || paper.abstract);
+  return text(currentLanguage === "zh"
+    ? paper.summary_zh || paper.abstract_zh || paper.summary || paper.abstract
+    : paper.summary || paper.abstract || paper.summary_zh || paper.abstract_zh);
 }
 
 function tagsOf(paper) {
@@ -81,7 +83,7 @@ function renderPagination(total) {
       button.className = "current";
       button.setAttribute("aria-current", "page");
     } else {
-      button.setAttribute("aria-label", `第 ${page} 页`);
+      button.setAttribute("aria-label", t("pageAria", { page }));
     }
     elements.pagination.append(button);
   };
@@ -91,7 +93,7 @@ function renderPagination(total) {
     elements.pagination.append(ellipsis);
   };
 
-  addButton("← 上一页", state.page - 1);
+  addButton(t("previous"), state.page - 1);
   const pages = new Set([1, pageCount, ...Array.from({ length: 5 }, (_, index) => state.page - 2 + index)]);
   let previous = 0;
   for (const page of [...pages].filter((page) => page >= 1 && page <= pageCount).sort((a, b) => a - b)) {
@@ -99,7 +101,7 @@ function renderPagination(total) {
     addButton(page, page, page === state.page);
     previous = page;
   }
-  addButton("下一页 →", state.page + 1);
+  addButton(t("next"), state.page + 1);
 }
 
 function render() {
@@ -112,13 +114,13 @@ function render() {
   for (const paper of visiblePapers) {
     const card = elements.template.content.cloneNode(true);
     card.querySelector(".paper-nickname").textContent = text(paper.nickname);
-    card.querySelector(".paper-year").textContent = publicationDate(paper) || "日期未知";
+    card.querySelector(".paper-year").textContent = publicationDate(paper) || t("unknownDate");
     const venue = venueInfo(paper.venue);
     const venueBadge = card.querySelector(".paper-venue");
-    venueBadge.textContent = venue.label;
+    venueBadge.textContent = paper.venue || t("unknownVenue");
     venueBadge.classList.add("venue-badge", `venue-${venue.kind}`);
-    card.querySelector(".paper-citations").textContent = paper.citation_count != null ? `${Number(paper.citation_count).toLocaleString()} 次引用` : "引用数未知";
-    card.querySelector(".paper-title").textContent = text(paper.title) || "未命名论文";
+    card.querySelector(".paper-citations").textContent = paper.citation_count != null ? t("citations", { count: Number(paper.citation_count).toLocaleString() }) : t("unknownCitations");
+    card.querySelector(".paper-title").textContent = text(paper.title) || t("unknownTitle");
     card.querySelector(".paper-authors").textContent = authorsOf(paper, 3);
     card.querySelector(".paper-abstract").textContent = summaryOf(paper);
     const tags = tagsOf(paper);
@@ -139,6 +141,7 @@ function render() {
     const detailUrl = `paper.html?id=${state.papers.indexOf(paper)}`;
     card.querySelector(".paper-title").href = detailUrl;
     card.querySelector(".details-button").href = detailUrl;
+    card.querySelector(".details-button").textContent = `${t("details")} ↗`;
     for (const [selector, key] of [[".paper-pdf", "pdf"], [".paper-github", "github"]]) {
       const link = card.querySelector(selector);
       link.hidden = !paper[key];
@@ -153,10 +156,8 @@ function render() {
   document.querySelector("#result-count").textContent = papers.length;
   renderPagination(papers.length);
   elements.empty.hidden = papers.length > 0;
-  document.querySelector("#empty-title").textContent = state.papers.length ? "没有匹配的论文" : "还没有论文";
-  document.querySelector("#empty-description").textContent = state.papers.length
-    ? "试试其他关键词或清除筛选条件。"
-    : "将 JSON 元数据放入 ~/.cache/papers，然后运行同步脚本。";
+  document.querySelector("#empty-title").textContent = state.papers.length ? t("noMatches") : t("emptyTitle");
+  document.querySelector("#empty-description").textContent = state.papers.length ? t("noMatchesDescription") : t("emptyDescription");
 }
 
 function fillFilter(selector, values, counts = {}) {
@@ -181,7 +182,7 @@ function renderStats() {
     if (year) result[year] = (result[year] || 0) + 1;
     return result;
   }, {});
-  for (const [value, label, count] of [["", "全部年份", state.papers.length], ...Object.entries(counts).sort((a, b) => b[0] - a[0]).map(([year, count]) => [year, year, count])]) {
+  for (const [value, label, count] of [["", t("allYears"), state.papers.length], ...Object.entries(counts).sort((a, b) => b[0] - a[0]).map(([year, count]) => [year, year, count])]) {
     const option = document.createElement("label");
     option.className = "filter-option";
     const input = document.createElement("input");
@@ -214,8 +215,8 @@ async function loadPapers() {
     state.papers = Array.isArray(data) ? data : data.papers || [];
     renderStats();
   } catch (error) {
-    document.querySelector("#empty-title").textContent = "元数据加载失败";
-    document.querySelector("#empty-description").textContent = "请通过本地 HTTP 服务预览，并检查 data/papers.json。";
+    document.querySelector("#empty-title").textContent = t("loadFailed");
+    document.querySelector("#empty-description").textContent = t("loadFailedDescription");
     console.error(error);
   }
   render();
@@ -245,5 +246,10 @@ document.addEventListener("keydown", (event) => {
     event.preventDefault();
     document.querySelector("#search").focus();
   }
+});
+document.addEventListener("languagechange", () => {
+  const allYears = document.querySelector('#year-options input[value=""]')?.nextElementSibling;
+  if (allYears) allYears.textContent = t("allYears");
+  render();
 });
 loadPapers();
