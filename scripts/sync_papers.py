@@ -4,8 +4,12 @@ import json
 from pathlib import Path
 
 FIELDS = (
-    "title", "authors", "year", "venue", "abstract", "doi", "url", "pdf", "tags",
-    "arxiv_id", "citation_count", "github",
+    "title", "nickname", "authors", "institutions", "year", "published_at", "updated_at",
+    "collection_added_at", "venue", "publication_status", "abstract", "abstract_zh",
+    "summary", "summary_zh", "doi", "url", "pdf", "tags", "research_directions",
+    "research_keywords", "arxiv_categories", "arxiv_id", "citation_count",
+    "citation_source", "citation_checked_at", "github", "rsi_taxonomy",
+    "collection_metadata", "metadata_sources", "extracted_at", "warnings",
 )
 
 
@@ -30,6 +34,43 @@ def normalize(record):
     return {field: normalized[field] for field in FIELDS if normalized.get(field) not in (None, "", [])}
 
 
+def merge_records(existing, incoming):
+    for key, value in incoming.items():
+        if key not in existing:
+            existing[key] = value
+        elif isinstance(existing[key], dict) and isinstance(value, dict):
+            merge_records(existing[key], value)
+        elif isinstance(existing[key], list) and isinstance(value, list):
+            seen = {json.dumps(item, ensure_ascii=False, sort_keys=True) for item in existing[key]}
+            for item in value:
+                serialized = json.dumps(item, ensure_ascii=False, sort_keys=True)
+                if serialized not in seen:
+                    existing[key].append(item)
+                    seen.add(serialized)
+        elif key == "citation_count":
+            existing[key] = max(existing[key], value)
+        elif isinstance(existing[key], str) and isinstance(value, str) and len(value) > len(existing[key]):
+            existing[key] = value
+    return existing
+
+
+def paper_key(record):
+    if record.get("arxiv_id"):
+        return f"arxiv:{record['arxiv_id'].lower()}"
+    if record.get("doi"):
+        doi = record["doi"].lower().removeprefix("https://doi.org/").removeprefix("http://doi.org/")
+        return f"doi:{doi}"
+    return f"title:{' '.join(record.get('title', '').casefold().split())}"
+
+
+def deduplicate(records):
+    papers = {}
+    for record in records:
+        key = paper_key(record)
+        papers[key] = merge_records(papers[key], record) if key in papers else record
+    return list(papers.values())
+
+
 def load_papers(source):
     aggregate_files = sorted(source.rglob("papers.json"))
     paths = aggregate_files or sorted(source.rglob("*.json"))
@@ -41,7 +82,7 @@ def load_papers(source):
         if not isinstance(records, list):
             raise ValueError(f"{path}: papers 必须是数组")
         papers.extend(normalize(record) for record in records)
-    return papers
+    return deduplicate(papers)
 
 
 def main():

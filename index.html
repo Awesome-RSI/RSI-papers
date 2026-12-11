@@ -6,75 +6,108 @@
   <meta name="description" content="RSI 论文元信息索引：浏览、搜索和筛选论文。">
   <title>RSI Papers · 论文索引</title>
   <link rel="stylesheet" href="styles.css">
+  <script src="venue.js" defer></script>
   <script src="app.js" defer></script>
 </head>
 <body>
   <header class="site-header">
     <a class="brand" href="./" aria-label="RSI Papers 首页">
       <span class="brand-mark">R</span>
-      <span>RSI Papers</span>
+      <span>RSI <strong>papers</strong></span>
     </a>
-    <a class="github-link" href="https://github.com/Awesome-RSI/RSI-papers">GitHub ↗</a>
+    <nav class="site-nav" aria-label="主导航">
+      <a class="nav-link active" href="./" aria-current="page">论文库</a>
+      <a class="github-link" href="https://github.com/Awesome-RSI/RSI-papers">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .7a11.5 11.5 0 0 0-3.64 22.4c.58.1.79-.25.79-.56v-2.23c-3.22.7-3.9-1.37-3.9-1.37-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.74-1.55-2.57-.29-5.27-1.28-5.27-5.72 0-1.26.45-2.3 1.19-3.11-.12-.29-.52-1.47.11-3.06 0 0 .97-.31 3.17 1.19a11 11 0 0 1 5.78 0c2.2-1.5 3.17-1.19 3.17-1.19.63 1.59.23 2.77.11 3.06.74.81 1.19 1.85 1.19 3.11 0 4.45-2.71 5.42-5.29 5.71.42.36.79 1.06.79 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .7Z"/></svg>
+        GitHub
+      </a>
+    </nav>
   </header>
 
   <main>
-    <section class="hero">
-      <p class="eyebrow">RESEARCH LIBRARY</p>
-      <h1>探索研究，<br><em>从一个想法开始。</em></h1>
-      <p class="hero-description">一个简洁、可检索的 RSI 论文元信息索引。</p>
-      <div class="stats" aria-label="论文统计">
-        <div><strong id="paper-count">—</strong><span>篇论文</span></div>
-        <div><strong id="venue-count">—</strong><span>个发表渠道</span></div>
-        <div><strong id="year-range">—</strong><span>年份范围</span></div>
+    <section class="page-heading">
+      <div>
+        <p class="eyebrow">RESEARCH LIBRARY</p>
+        <h1>Papers &amp; Research</h1>
+        <p class="page-description">探索递归自我改进的前沿研究与方法。</p>
       </div>
+      <label class="search-box">
+        <span class="sr-only">搜索论文</span>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m21 21-4.35-4.35m2.35-5.65a8 8 0 1 1-16 0 8 8 0 0 1 16 0Z"/></svg>
+        <input id="search" type="search" placeholder="搜索标题、作者、摘要或关键词" autocomplete="off">
+        <kbd>/</kbd>
+      </label>
     </section>
 
-    <section class="library" aria-labelledby="library-title">
-      <div class="library-heading">
-        <h2 id="library-title">论文库</h2>
-        <span id="result-count" aria-live="polite"></span>
-      </div>
-      <div class="toolbar">
-        <label class="search-box">
-          <span class="sr-only">搜索论文</span>
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m21 21-4.35-4.35m2.35-5.65a8 8 0 1 1-16 0 8 8 0 0 1 16 0Z"/></svg>
-          <input id="search" type="search" placeholder="搜索标题、作者、摘要或关键词…" autocomplete="off">
-        </label>
-        <label>
-          <span class="sr-only">按年份筛选</span>
-          <select id="year-filter"><option value="">全部年份</option></select>
-        </label>
-        <label>
-          <span class="sr-only">排序方式</span>
-          <select id="sort">
-            <option value="newest">最新优先</option>
-            <option value="oldest">最早优先</option>
-            <option value="title">按标题排序</option>
-          </select>
-        </label>
-      </div>
-      <div id="papers" class="paper-list"></div>
-      <div id="empty" class="empty-state" hidden>
-        <p class="empty-symbol">∅</p>
-        <h3 id="empty-title">还没有论文</h3>
-        <p id="empty-description">将 JSON 元数据放入 ~/.cache/papers，然后运行同步脚本。</p>
-      </div>
-    </section>
+    <div class="library-layout">
+      <aside class="sidebar" aria-label="论文筛选">
+        <section class="filter-section">
+          <h2>发表年份</h2>
+          <div id="year-options" class="filter-options"></div>
+        </section>
+        <section class="filter-section">
+          <h2>发表场所</h2>
+          <select id="venue-filter" class="filter-select"><option value="">全部场所</option></select>
+        </section>
+        <section class="filter-section">
+          <h2>主题标签</h2>
+          <select id="tag-filter" class="filter-select"><option value="">全部标签</option></select>
+        </section>
+        <section class="filter-section">
+          <h2>论文类型</h2>
+          <label class="filter-option"><input id="top-venue-only" type="checkbox"><span>顶会主会</span></label>
+        </section>
+        <section class="filter-section">
+          <h2>资源</h2>
+          <label class="filter-option"><input id="github-only" type="checkbox"><span>有 GitHub</span></label>
+        </section>
+        <section class="filter-section library-stats">
+          <h2>论文库</h2>
+          <div><span>收录论文</span><strong id="paper-count">—</strong></div>
+          <div><span>发表渠道</span><strong id="venue-count">—</strong></div>
+          <div><span>年份范围</span><strong id="year-range">—</strong></div>
+        </section>
+      </aside>
+
+      <section class="library" aria-labelledby="library-title">
+        <div class="library-heading">
+          <h2 id="library-title"><span id="result-count">—</span> <span>篇论文</span></h2>
+          <label class="sort-control">
+            <span class="sr-only">排序方式</span>
+            <select id="sort">
+              <option value="newest">最新发布</option>
+              <option value="oldest">最早发布</option>
+              <option value="recently_added">最近收录</option>
+              <option value="citations">最多引用</option>
+              <option value="nickname">按方法昵称排序</option>
+              <option value="venue">按发表场所排序</option>
+              <option value="title">按标题排序</option>
+            </select>
+          </label>
+        </div>
+        <div id="papers" class="paper-list"></div>
+        <nav id="pagination" class="pagination" aria-label="论文分页"></nav>
+        <div id="empty" class="empty-state" hidden>
+          <p class="empty-symbol">∅</p>
+          <h3 id="empty-title">还没有论文</h3>
+          <p id="empty-description">将 JSON 元数据放入 ~/.cache/papers，然后运行同步脚本。</p>
+        </div>
+      </section>
+    </div>
   </main>
 
-  <dialog id="paper-dialog">
-    <button id="close-dialog" class="close-button" aria-label="关闭详情">×</button>
-    <article id="paper-detail"></article>
-  </dialog>
+  <footer>
+    <span>Built for open research</span>
+    <a href="https://github.com/Awesome-RSI/RSI-papers">Awesome-RSI ↗</a>
+  </footer>
 
-  <footer>Built for open research · <a href="https://github.com/Awesome-RSI/RSI-papers">Awesome-RSI</a></footer>
   <template id="paper-template">
     <article class="paper-card">
-      <div class="paper-meta"><span class="paper-year"></span><span class="paper-venue"></span></div>
-      <h3><button class="paper-title"></button></h3>
+      <div class="paper-meta"><span class="paper-nickname"></span><span class="paper-year"></span><span class="paper-venue"></span><span class="paper-citations"></span></div>
+      <h3><a class="paper-title"></a></h3>
       <p class="paper-authors"></p>
       <p class="paper-abstract"></p>
-      <div class="paper-footer"><div class="paper-tags"></div><button class="details-button">查看详情 →</button></div>
+      <div class="paper-footer"><div class="paper-tags"></div><div class="paper-links"><a class="paper-link paper-pdf">PDF ↗</a><a class="paper-link paper-github">GitHub ↗</a><a class="details-button">查看详情 <span>↗</span></a></div></div>
     </article>
   </template>
 </body>
