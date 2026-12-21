@@ -12318,7 +12318,7 @@
     "collection_added_at": "2026-09-20",
     "venue": "ICLR 2026",
     "publication_status": "accepted",
-    "abstract": "Self-evolving Large Language Models (LLMs) offer a scalable path toward superintelligence by autonomously generating, refining, and learning from their own experiences. However, existing methods for training such models still rely heavily on vast human curated tasks and labels, typically via fine-tuning or reinforcement learning, which poses a fundamental bottleneck to advancing AI systems toward capabilities beyond human intelligence. To overcome this limitation, we introduceR-Zero, a fully autonomous framework that generates its own training data from scratch. Starting from a single base LLM,R-Zeroinitializes two independent models with distinct roles – aChallengerand aSolver. These models are optimizedseparatelyandco-evolvethrough interaction: the Challenger is rewarded for proposing tasks near the edge of the Solver’s capability, and the Solver is rewarded for solving increasingly challenging tasks posed by the Challenger. This process yields a targeted, self-improving curriculum without any pre-existing tasks and labels. Empirically,R-Zerosubstantially improves reasoning capability across different backbone LLMs, e.g., boosting the Qwen3-4B-Base by +6.49 on math reasoning benchmarks, and +7.54 on general-domain reasoning benchmarks. Code:https://github.com/Chengsong-Huang/R-Zero. Figure 1: (Left):R-Zeroemploys a co-evolutionary loop between Challenger and Solver. (Right): R-Zeroachieves strong benchmark gains without any pre-existing tasks or human labels.",
+    "abstract": "Self-evolving Large Language Models (LLMs) offer a scalable path toward super-intelligence by autonomously generating, refining, and learning from their own experiences. However, existing methods for training such models still rely heavily on vast human-curated tasks and labels, typically via fine-tuning or reinforcement learning, which poses a fundamental bottleneck to advancing AI systems toward capabilities beyond human intelligence. To overcome this limitation, we introduce R-Zero, a fully autonomous framework that generates its own training data from scratch. Starting from a single base LLM, R-Zero initializes two independent models with distinct roles, a Challenger and a Solver. These models are optimized separately and co-evolve through interaction: the Challenger is rewarded for proposing tasks near the edge of the Solver capability, and the Solver is rewarded for solving increasingly challenging tasks posed by the Challenger. This process yields a targeted, self-improving curriculum without any pre-existing tasks and labels. Empirically, R-Zero substantially improves reasoning capability across different backbone LLMs, e.g., boosting the Qwen3-4B-Base by +6.49 on math-reasoning benchmarks and +7.54 on general-domain reasoning benchmarks.",
     "summary": "Initializes a Challenger and a Solver from one base model; the Challenger is rewarded for questions at the edge of the Solver's ability and the Solver trains on majority-vote pseudo-labels, so the curriculum tracks the Solver across rounds without any external data.",
     "summary_zh": "从同一基座模型初始化 Challenger 与 Solver：Challenger 因提出处于 Solver 能力边界的问题而获得奖励，Solver 用多数投票伪标签训练，课程随轮次跟随 Solver 的能力变化，全程不依赖外部数据。",
     "doi": "10.48550/arXiv.2508.05004",
@@ -12327,19 +12327,14 @@
     "research_directions": [
       "Machine Learning",
       "Artificial Intelligence",
-      "Natural Language Processing",
-      "Topic Modeling"
+      "Natural Language Processing"
     ],
     "research_keywords": [
       "Large Language Models",
       "Reasoning",
       "Reinforcement Learning",
       "Self-Evolving Models",
-      "Zero-Data Training",
-      "reasoning benchmarks",
-      "mathematical reasoning",
-      "LLM-as-a-judge",
-      "task generation"
+      "Zero-Data Training"
     ],
     "arxiv_categories": [
       "cs.LG",
@@ -12387,16 +12382,14 @@
     "metadata_sources": [
       "awesome-rsi",
       "arxiv",
-      "pdf",
-      "openalex"
+      "pdf"
     ],
     "extracted_at": "2026-12-11T05:59:17Z",
     "warnings": [
       "OpenAlex 查询失败：HTTP 429（请求受限，请稍后重试或配置 API Key）: {\"error\":\"Rate limit exceeded\",\"message\":\"Insufficient budget. This request has no API key, so it counts against the free daily budget shared by everyone on your network's IP address, and that budget is used up ($0.0006 remaining; resets at midnight UTC). Use your own key instead: add ?api_key=YOUR_",
       "Semantic Scholar 查询失败：HTTP 429（请求受限，请稍后重试或配置 API Key）: {\"message\": \"Too Many Requests. Please wait and try again or apply for a key for higher rate limits. https://www.semanticscholar.org/product/api#api-key-form\", \"code\": \"429\"}",
       "引用数暂不可用；可稍后重试，或通过环境变量配置 API Key",
-      "未识别到机构；该论文可能未使用编号机构格式，且外部数据库无机构数据",
-      "arXiv 元数据获取失败：arXiv 未返回 2508.05004v4 的论文信息"
+      "未识别到机构；该论文可能未使用编号机构格式，且外部数据库无机构数据"
     ],
     "tags": [
       "Large Language Models",
@@ -12404,10 +12397,7 @@
       "Reinforcement Learning",
       "Self-Evolving Models",
       "Zero-Data Training"
-    ],
-    "citation_count": 348,
-    "citation_source": "OpenAlex",
-    "citation_checked_at": "2026-12-21T06:24:57Z"
+    ]
   },
   {
     "title": "Dream-RSI: Recursive Self-Improvement through Evolving Worlds",
@@ -21762,5 +21752,66 @@
       "arxiv"
     ],
     "extracted_at": "2026-12-21T06:28:49Z"
+  },
+  {
+    "title": "EvoX: Meta-Evolution for Automated Discovery",
+    "authors": [
+      "Shu Liu",
+      "Shubham Agarwal",
+      "Monishwaran Maheswaran",
+      "Mert Cemri",
+      "Zhifei Li",
+      "Qiuyang Mang",
+      "Ashwin Naren",
+      "Ethan Boneh",
+      "Audrey Cheng",
+      "Melissa Z. Pan",
+      "Alexander Du",
+      "Kurt Keutzer",
+      "Alvin Cheung",
+      "Alexandros G. Dimakis",
+      "Koushik Sen",
+      "Matei Zaharia",
+      "Ion Stoica"
+    ],
+    "institutions": [
+      "UC Berkeley 2Stanford University 3Bespoke Labs"
+    ],
+    "year": 2026,
+    "published_at": "2026-01-01",
+    "abstract": ":Recent work such as AlphaEvolve has shown that combining LLM-driven optimization with evolutionary search can effectively improve programs, prompts, and algorithms across domains. In this paradigm, previously evaluated solutions are reused to guide the model toward new candidate solutions. Crucially, the effectiveness of this evolution process depends on the search strategy: how prior solutions are selected and varied to generate new candidates. However, most existing methods rely on fixed search strategies with predefined knobs (e.g., explore–exploit ratios) that remain static throughout execution. While effective in some settings, these approaches often fail to adapt across tasks, or even within the same task as the search space changes over time. We introduce EvoX, an adaptive evolution method that optimizes its own evolution process. EvoX jointly evolves candidate solutions and the search strategies used to generate them, continuously updating how prior solutions are selected and varied based on progress. This enables the system to dynamically shift between different search strategies during the optimization process. Across nearly 200 real-world optimization tasks, EvoX outperforms existing AI-driven evolutionary methods including AlphaEvolve, OpenEvolve, GEPA, and ShinkaEvolve on the majority of tasks. Table 1:EvoX across optimization tasks.We compare EvoX against strong human-designed methods and prior AI discovery systems, including AlphaEvolve, GEPA, ShinkaEvolve, and OpenEvolve, across mathematical optimization, systems performance optimization (e.g., GPU-to-model placement), and algorithm engineering tasks (e.g., Frontier-CS). For Frontier-CS, we report median scores over 172 competitive programming problems. Arrows indicate whether higher (↑) or lower (↓) scores are better. AllopenAI frameworks are evaluated under a fixed budget of 100 iterations, and the best result among them is reported as “AI Best.” AlphaEvolve results are taken directly from its original publication. Task Human Best AlphaEvolve EvoX MATHEMATICS Circle-Packing (↑) 2.634 2.6352.636 MinMaxMinDist (↓) 4.16584 4.165794.16578 Task Human Best AI Best EvoX SYSTEMSOPTIMIZATION Cloud Transfer (↓) 626.24 645.72623.69 GPU Placement (↑) 21.89 26.2630.52 Txn Scheduling (↑) 2724.8 43294347.8 ALGORITHMS Frontier-CS (↑) – 56.275.5 * denotes equal contribution. Code is available athttps://github.com/skydiscover-ai/skydiscover. 1 arXiv:2602.23413v2 [cs.LG] 16 Mar 2026 EvoX: Meta-Evolution for Automated Discovery (a) Overall system architecture (b) Evolved search (blue) breakthroughs Figure 1:Evolving the search strategy.(a)System architecture.EvoX has two coupled loops: an inner loop that evolves solutions, and an outer loop that evolves thesearch strategythat governs generation. (b)Effect of search evolution.A strategy with fixed exploration-exploitation ratio (MAP-Elites, red) stagnates, while an evolving search strategy (blue) produces discrete performance breakthroughs.",
+    "doi": "10.48550/arXiv.2602.23413",
+    "url": "https://arxiv.org/abs/2602.23413v2",
+    "pdf": "https://arxiv.org/pdf/2602.23413v2",
+    "research_directions": [
+      "Evolutionary Algorithms and Applications"
+    ],
+    "research_keywords": [
+      "Large Language Models",
+      "Parameter-Efficient Fine-Tuning",
+      "meta-evolution",
+      "evolutionary search",
+      "adaptive search strategy",
+      "exploration-exploitation balance",
+      "prompt optimization",
+      "algorithm optimization"
+    ],
+    "arxiv_id": "2602.23413",
+    "citation_count": 123,
+    "citation_source": "OpenAlex",
+    "citation_checked_at": "2026-12-21T07:29:39Z",
+    "github": [
+      "https://github.com/skydiscover-ai/skydiscover"
+    ],
+    "rsi_taxonomy": {},
+    "collection_metadata": {},
+    "metadata_sources": [
+      "pdf",
+      "openalex"
+    ],
+    "extracted_at": "2026-12-21T07:29:33Z",
+    "warnings": [
+      "arXiv 元数据获取失败：arXiv 未返回 2602.23413v2 的论文信息"
+    ]
   }
 ]

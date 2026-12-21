@@ -1,5 +1,26 @@
 {
   "faqs": {
+    "arxiv:2609.14858": [
+      {
+        "source": "faqs/DreamRSI.md.md",
+        "title": "DreamRSI 常见问题",
+        "questions": [
+          "一句话介绍",
+          "主要解决什么问题，如何解决的？",
+          "EvoX 对比 DreamRSI 的异同点"
+        ]
+      }
+    ],
+    "arxiv:2602.23413": [
+      {
+        "source": "faqs/EvoX.md",
+        "title": "EvoX 常见问题",
+        "questions": [
+          "一句话介绍",
+          "EvoX 对比 DreamRSI 的异同点"
+        ]
+      }
+    ],
     "arxiv:2612.07186": [
       {
         "source": "faqs/arxiv-2612.07186.md",
@@ -7,7 +28,7 @@
         "questions": [
           "NovaHarness 主要解决什么问题？",
           "它如何降低候选改法的评估成本？",
-          "使用 NovaHarness 必须重新训练基础模型吗？?"
+          "使用 NovaHarness 必须重新训练基础模型吗？"
         ]
       }
     ]
