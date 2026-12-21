@@ -1,0 +1,15 @@
+{
+  "faqs": {
+    "arxiv:2612.07186": [
+      {
+        "source": "faqs/arxiv-2612.07186.md",
+        "title": "NovaHarness 常见问题",
+        "questions": [
+          "NovaHarness 主要解决什么问题？",
+          "它如何降低候选改法的评估成本？",
+          "使用 NovaHarness 必须重新训练基础模型吗？?"
+        ]
+      }
+    ]
+  }
+}

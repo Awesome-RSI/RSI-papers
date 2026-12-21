@@ -1,5 +1,7 @@
 const detail = document.querySelector("#paper-detail");
 let currentPaper;
+let currentFaqs = [];
+let faqLoadFailed = false;
 
 function text(value) {
   return value == null ? "" : String(value);
@@ -149,6 +151,78 @@ function renderPaper(paper) {
     research.append(createTagGroup(topics));
     detail.append(research);
   }
+
+  if (currentFaqs.length || faqLoadFailed) renderFaqs();
+}
+
+function paperKey(paper) {
+  if (paper.arxiv_id) return `arxiv:${text(paper.arxiv_id).toLowerCase()}`;
+  if (paper.doi) return `doi:${text(paper.doi).toLowerCase().replace(/^https?:\/\/doi\.org\//, "")}`;
+  return `title:${text(paper.title).toLowerCase().replace(/\s+/g, " ").trim()}`;
+}
+
+function renderFaqs() {
+  const section = createSection(t("faq"));
+  section.id = "paper-faqs";
+  if (faqLoadFailed) {
+    const message = document.createElement("p");
+    message.className = "faq-error";
+    message.textContent = t("faqLoadFailed");
+    section.append(message);
+    detail.append(section);
+    return;
+  }
+
+  let firstQuestion = true;
+  for (const faq of currentFaqs) {
+    const container = document.createElement("div");
+    container.className = "faq-document";
+    if (currentFaqs.length > 1) {
+      const title = document.createElement("h3");
+      title.textContent = faq.title;
+      container.append(title);
+    }
+    const content = faq.markdown.replace(/^---[ \t]*\n[\s\S]*?\n---[ \t]*(?:\n|$)/, "");
+    const headings = [...content.matchAll(/^##[ \t]+(.+?)[ \t]*$/gm)];
+    for (let index = 0; index < headings.length; index += 1) {
+      const heading = headings[index];
+      const answerStart = heading.index + heading[0].length;
+      const answerEnd = index + 1 < headings.length ? headings[index + 1].index : content.length;
+      const item = document.createElement("details");
+      item.className = "faq-item";
+      item.open = firstQuestion;
+      const summary = document.createElement("summary");
+      summary.textContent = heading[1];
+      const answer = document.createElement("div");
+      answer.className = "faq-answer";
+      renderMarkdown(content.slice(answerStart, answerEnd), answer);
+      item.append(summary, answer);
+      container.append(item);
+      firstQuestion = false;
+    }
+    section.append(container);
+  }
+  detail.append(section);
+}
+
+async function loadFaqs(paper) {
+  try {
+    const response = await fetch("data/faqs.json", { cache: "no-cache" });
+    if (response.status === 404) return;
+    if (!response.ok) throw new Error(`HTTP ${response.status}`);
+    const data = await response.json();
+    const entries = data.faqs?.[paperKey(paper)] || [];
+    if (!entries.length) return;
+    currentFaqs = await Promise.all(entries.map(async (entry) => {
+      const faqResponse = await fetch(entry.source, { cache: "no-cache" });
+      if (!faqResponse.ok) throw new Error(`${entry.source}: HTTP ${faqResponse.status}`);
+      return { ...entry, markdown: await faqResponse.text() };
+    }));
+  } catch (error) {
+    faqLoadFailed = true;
+    console.error(error);
+  }
+  if (currentPaper === paper) renderPaper(currentPaper);
 }
 
 async function loadPaper() {
@@ -164,6 +238,7 @@ async function loadPaper() {
     }
     currentPaper = papers[id];
     renderPaper(currentPaper);
+    loadFaqs(currentPaper);
   } catch (error) {
     showError(t("detailLoadFailed"), t("detailLoadFailedDescription"));
     console.error(error);

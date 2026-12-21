@@ -12318,7 +12318,7 @@
     "collection_added_at": "2026-09-20",
     "venue": "ICLR 2026",
     "publication_status": "accepted",
-    "abstract": "Self-evolving Large Language Models (LLMs) offer a scalable path toward super-intelligence by autonomously generating, refining, and learning from their own experiences. However, existing methods for training such models still rely heavily on vast human-curated tasks and labels, typically via fine-tuning or reinforcement learning, which poses a fundamental bottleneck to advancing AI systems toward capabilities beyond human intelligence. To overcome this limitation, we introduce R-Zero, a fully autonomous framework that generates its own training data from scratch. Starting from a single base LLM, R-Zero initializes two independent models with distinct roles, a Challenger and a Solver. These models are optimized separately and co-evolve through interaction: the Challenger is rewarded for proposing tasks near the edge of the Solver capability, and the Solver is rewarded for solving increasingly challenging tasks posed by the Challenger. This process yields a targeted, self-improving curriculum without any pre-existing tasks and labels. Empirically, R-Zero substantially improves reasoning capability across different backbone LLMs, e.g., boosting the Qwen3-4B-Base by +6.49 on math-reasoning benchmarks and +7.54 on general-domain reasoning benchmarks.",
+    "abstract": "Self-evolving Large Language Models (LLMs) offer a scalable path toward superintelligence by autonomously generating, refining, and learning from their own experiences. However, existing methods for training such models still rely heavily on vast human curated tasks and labels, typically via fine-tuning or reinforcement learning, which poses a fundamental bottleneck to advancing AI systems toward capabilities beyond human intelligence. To overcome this limitation, we introduceR-Zero, a fully autonomous framework that generates its own training data from scratch. Starting from a single base LLM,R-Zeroinitializes two independent models with distinct roles – aChallengerand aSolver. These models are optimizedseparatelyandco-evolvethrough interaction: the Challenger is rewarded for proposing tasks near the edge of the Solver’s capability, and the Solver is rewarded for solving increasingly challenging tasks posed by the Challenger. This process yields a targeted, self-improving curriculum without any pre-existing tasks and labels. Empirically,R-Zerosubstantially improves reasoning capability across different backbone LLMs, e.g., boosting the Qwen3-4B-Base by +6.49 on math reasoning benchmarks, and +7.54 on general-domain reasoning benchmarks. Code:https://github.com/Chengsong-Huang/R-Zero. Figure 1: (Left):R-Zeroemploys a co-evolutionary loop between Challenger and Solver. (Right): R-Zeroachieves strong benchmark gains without any pre-existing tasks or human labels.",
     "summary": "Initializes a Challenger and a Solver from one base model; the Challenger is rewarded for questions at the edge of the Solver's ability and the Solver trains on majority-vote pseudo-labels, so the curriculum tracks the Solver across rounds without any external data.",
     "summary_zh": "从同一基座模型初始化 Challenger 与 Solver：Challenger 因提出处于 Solver 能力边界的问题而获得奖励，Solver 用多数投票伪标签训练，课程随轮次跟随 Solver 的能力变化，全程不依赖外部数据。",
     "doi": "10.48550/arXiv.2508.05004",
@@ -12327,14 +12327,19 @@
     "research_directions": [
       "Machine Learning",
       "Artificial Intelligence",
-      "Natural Language Processing"
+      "Natural Language Processing",
+      "Topic Modeling"
     ],
     "research_keywords": [
       "Large Language Models",
       "Reasoning",
       "Reinforcement Learning",
       "Self-Evolving Models",
-      "Zero-Data Training"
+      "Zero-Data Training",
+      "reasoning benchmarks",
+      "mathematical reasoning",
+      "LLM-as-a-judge",
+      "task generation"
     ],
     "arxiv_categories": [
       "cs.LG",
@@ -12382,14 +12387,16 @@
     "metadata_sources": [
       "awesome-rsi",
       "arxiv",
-      "pdf"
+      "pdf",
+      "openalex"
     ],
     "extracted_at": "2026-12-11T05:59:17Z",
     "warnings": [
       "OpenAlex 查询失败：HTTP 429（请求受限，请稍后重试或配置 API Key）: {\"error\":\"Rate limit exceeded\",\"message\":\"Insufficient budget. This request has no API key, so it counts against the free daily budget shared by everyone on your network's IP address, and that budget is used up ($0.0006 remaining; resets at midnight UTC). Use your own key instead: add ?api_key=YOUR_",
       "Semantic Scholar 查询失败：HTTP 429（请求受限，请稍后重试或配置 API Key）: {\"message\": \"Too Many Requests. Please wait and try again or apply for a key for higher rate limits. https://www.semanticscholar.org/product/api#api-key-form\", \"code\": \"429\"}",
       "引用数暂不可用；可稍后重试，或通过环境变量配置 API Key",
-      "未识别到机构；该论文可能未使用编号机构格式，且外部数据库无机构数据"
+      "未识别到机构；该论文可能未使用编号机构格式，且外部数据库无机构数据",
+      "arXiv 元数据获取失败：arXiv 未返回 2508.05004v4 的论文信息"
     ],
     "tags": [
       "Large Language Models",
@@ -12397,7 +12404,10 @@
       "Reinforcement Learning",
       "Self-Evolving Models",
       "Zero-Data Training"
-    ]
+    ],
+    "citation_count": 348,
+    "citation_source": "OpenAlex",
+    "citation_checked_at": "2026-12-21T06:24:57Z"
   },
   {
     "title": "Dream-RSI: Recursive Self-Improvement through Evolving Worlds",
@@ -17488,7 +17498,7 @@
     "collection_added_at": "2026-09-02",
     "venue": "arXiv preprint",
     "publication_status": "preprint",
-    "abstract": "Reinforcement Learning with Verifiable Rewards (RLVR) enhances Large Language Model (LLM) reasoning but is suffer from advantage collapse: when all rollouts of a query receive identical rewards, the group variance vanishes, most damagingly on hard samples, where scaling rollout budgets yields little. We introduce Joint Policy and Prompt Optimization (P O) to mitigate this collapse by alternating continuous policy updates with discrete prompt evolution. P O mines hard samples with a success-rate threshold, evolves reasoning prompts for them with GEPA, and internalizes the elicited trajectories via context distillation, which optimizes each trajectory under the original query and thus removes inference-time prompting, with a Context Ratio Mask (CRM) filtering out extreme likelihood ratios. P O restores critical advantage signals and surpasses the GRPO baseline by up to 8.2 points in average accuracy on six held-out benchmarks across all training datasets and backbones, while also outperforming DAPO and other baselines. The gains are especially pronounced on hard benchmarks, reaching up to 16.3 points above GRPO on average across AIME24 and AIME25. Our findings expose the limits of standard exploration in sparse-reward environments, illuminating the potential of unifying evolutionary algorithms with reinforcement learning. This integration of discrete semantic search and continuous parameter updates provides a self-reinforcing framework that facilitates more effective LLM alignment.",
+    "abstract": "Reinforcement Learning with Verifiable Rewards (RLVR) enhances Large Language Model (LLM) reasoning but suffers from advantage collapse: when all rollouts of a query receive identical rewards, the group variance vanishes, most damagingly on hard samples, where scaling rollout budgets yields little. We introduce Joint Policy and Prompt Optimization (P$^2$O) to mitigate this collapse by alternating continuous policy updates with discrete prompt evolution. P$^2$O mines hard samples with a success-rate threshold, evolves reasoning prompts for them with GEPA, and internalizes the elicited trajectories via context distillation, which optimizes each trajectory under the original query and thus removes inference-time prompting, with a Context Ratio Mask (CRM) filtering out extreme likelihood ratios. P$^2$O restores critical advantage signals and surpasses the GRPO baseline by up to 7.9 points in average accuracy on six held-out benchmarks across all training datasets and backbones, while also outperforming DAPO and other baselines. The gains are especially pronounced on hard benchmarks, reaching up to 14.7 points above GRPO on average across AIME24 and AIME25. Our findings expose the limits of standard exploration in sparse-reward environments, illuminating the potential of unifying evolutionary algorithms with reinforcement learning. This integration of discrete semantic search and continuous parameter updates provides a self-reinforcing framework that facilitates more effective LLM alignment.",
     "summary": "A self-improvement loop that alternates policy and prompt optimization: evolved prompts give policy learning better exploration templates, while the improving policy supplies increasingly difficult, high-value seeds for the next prompt round; prompt-induced gains are distilled into the model parameters.",
     "summary_zh": "一个纯自我改进闭环：交替进行策略优化与提示词优化，由演化提示词为策略学习提供更优探索模板，再把策略不断提升后发现的更难样本作为下一轮提示词演化的高价值 seed，并将提示词带来的增益蒸馏进模型参数。",
     "doi": "10.48550/arXiv.2603.21877",
@@ -21264,5 +21274,493 @@
     "warnings": [
       "未识别到机构；该论文可能未使用编号机构格式，且外部数据库无机构数据"
     ]
+  },
+  {
+    "title": "HarnessKG: Evolving Hypergraph Memory for LLM Context Engineering",
+    "nickname": "HarnessKG",
+    "authors": [
+      "João Viterbo Vieira",
+      "José P. Carvalho",
+      "A. Pedro Aguiar"
+    ],
+    "institutions": [
+      "University of Porto"
+    ],
+    "year": 2026,
+    "published_at": "2026-12-11T18:56:09Z",
+    "updated_at": "2026-12-11T18:56:09Z",
+    "collection_added_at": "2026-12-17",
+    "venue": "arXiv preprint",
+    "publication_status": "preprint",
+    "abstract": "Large language models (LLMs) have demonstrated remarkable capabilities, but continue to exhibit structural limitations. They do not inherently learn continuously or maintain persistent memory, and their reasoning can be limited and difficult to audit. The performance of LLM-based systems depends both on model weights and on their harness, the set of mechanisms that determines what information is stored, retrieved, and presented to the model. Context engineering seeks to optimize these inputs at inference time, but harness design still depends heavily on manual decisions. We introduce HarnessKG, a method that improves an LLM's performance by evolving its external memory, structured as a knowledge hypergraph. The system uses an evolutionary loop in which memory candidates are modified, evaluated by the model itself on validation data, and selected only when there is empirical evidence that the change improves performance. In this way, the structure and content of memory themselves become objects of search and optimization. Across medical, chemical, and legal benchmarks, HarnessKG improves accuracy over prompting the frozen model without memory. It achieves the highest observed accuracy on each benchmark among the retrieval methods evaluated and the highest average accuracy among the harness optimization methods evaluated under a shared protocol. The selected knowledge hypergraphs also improve a second frozen model's average accuracy when transferred unchanged. These findings show that task knowledge acquired through experience can be inspected and reused across models.",
+    "summary": "Evolves an external knowledge hypergraph for a frozen executor by compiling builder-authored label cues, training exemplars, and confusion-cluster disambiguation rules into n-ary hyperedges, maintaining an instance-frontier archive, recombining complementary archive members via label-block crossover, and screening candidates on authoring-fold failures before shrunk selection-fold ranking.",
+    "summary_zh": "围绕冻结执行模型进化外部知识超图记忆：将构建器编写的类别判别线索、训练示例与易混类别区分规则编译为多元超边，保留独有答对验证题的互补记忆档案，通过按类别块交叉重组互补版本，并在分层筛选后依据排除编写折的收缩验证得分选出最终记忆。",
+    "url": "https://arxiv.org/abs/2612.19018v1",
+    "pdf": "https://arxiv.org/pdf/2612.19018v1",
+    "arxiv_categories": [
+      "cs.AI",
+      "cs.LG"
+    ],
+    "arxiv_id": "2612.19018",
+    "rsi_taxonomy": {
+      "artifact": [
+        "Non-parametric",
+        "Context",
+        "Memory"
+      ],
+      "mode": [
+        "Online",
+        "Offline"
+      ],
+      "topology": [
+        "Sequential",
+        "Graph"
+      ],
+      "selection": [
+        "Benchmark score",
+        "Combined metrics",
+        "No validation"
+      ],
+      "updater": [
+        "Teacher"
+      ],
+      "source": [
+        "Benchmark",
+        "Train/dev set",
+        "Executable verifier"
+      ],
+      "feedback": [
+        "Score",
+        "Binary",
+        "Non-binary",
+        "Non-score",
+        "Ground truth",
+        "Other"
+      ],
+      "frequency": [
+        "Trajectory",
+        "Batch"
+      ],
+      "scope": [
+        "Specialized"
+      ]
+    },
+    "collection_metadata": {
+      "collection": "awesome-rsi",
+      "type": "method"
+    },
+    "metadata_sources": [
+      "awesome-rsi",
+      "arxiv"
+    ],
+    "extracted_at": "2026-12-21T06:28:49Z"
+  },
+  {
+    "title": "NavRSI: Navigating Multi-Objective Recursive Self-Improvement of Agent Harnesses",
+    "nickname": "NavRSI",
+    "authors": [
+      "Chengzhi Liu",
+      "Zhuo Liu",
+      "Yichen Guo",
+      "Yanqing Liu",
+      "Yuxiang Lai",
+      "Zhen Zhang",
+      "Xin Yu",
+      "Yuzhe Yang",
+      "Xin Eric Wang"
+    ],
+    "institutions": [
+      "University of California, Santa Barbara",
+      "University of California, Santa Cruz",
+      "Emory University",
+      "University of Pennsylvania"
+    ],
+    "year": 2026,
+    "published_at": "2026-12-16T00:13:04Z",
+    "updated_at": "2026-12-16T00:13:04Z",
+    "collection_added_at": "2026-12-17",
+    "venue": "arXiv preprint",
+    "publication_status": "preprint",
+    "abstract": "Automated harness optimization is a central research direction in the recursive self-improvement (RSI) of large language model (LLM) agents, aiming to improve agent capabilities through iterative harness modifications without updating model weights. In practice, however, Agent RSI must balance multiple competing objectives, including task utility, safety, token consumption, and tool-call cost. This raises two fundamental questions: (1) Can existing Agent RSI identify the right optimization direction? (2) Once the direction is identified, can it effectively modify the harness to achieve reliable multi-objective gains? To address these questions, we propose \\textbf{NavRSI}, a closed-loop framework for multi-objective Agent RSI. The framework uses the evolving Pareto frontier to dynamically guide search, improving underperforming objectives while exploring under-covered trade-off regions. We further introduce \\textbf{NavSkill}, a lightweight, evolving skill base that distills per-objective experience from previous successes and failures to guide targeted hook modifications while preserving previous gains. Experiments across four agent benchmarks and five backbone models under matched optimization token budgets demonstrate that our approach outperforms representative baselines in both best-harness overall score and Pareto frontier hypervolume, while exhibiting strong cross-benchmark generalization and robustness to alternative proposers and agent harnesses.",
+    "summary": "Uses the evolving Pareto frontier to choose underperforming objectives or sparsely covered trade-off regions as search directions, maintains a teacher-side natural-language NavSkill base distilled from prior successes and failures to guide targeted edits to five harness hooks, screens candidates with pilot evaluations before full multi-objective evaluation, and freezes the final validation frontier for held-out testing.",
+    "summary_zh": "利用持续更新的 Pareto 前沿选择表现较弱的优化目标或覆盖不足的权衡区域作为搜索方向，并把历史成功与失败经验蒸馏成教师侧自然语言 NavSkill 技能库以指导五类 Harness Hook 的定向修改；候选先在共享子集上试点筛选再做完整多目标评测，最终在验证前沿上冻结后仅于留出测试集评估一次。",
+    "url": "https://arxiv.org/abs/2612.25663v1",
+    "pdf": "https://arxiv.org/pdf/2612.25663v1",
+    "arxiv_categories": [
+      "cs.AI",
+      "cs.CL"
+    ],
+    "arxiv_id": "2612.25663",
+    "rsi_taxonomy": {
+      "artifact": [
+        "Non-parametric",
+        "Harness code",
+        "Context"
+      ],
+      "mode": [
+        "Offline"
+      ],
+      "topology": [
+        "Graph"
+      ],
+      "selection": [
+        "Artifact validation",
+        "Combined metrics"
+      ],
+      "updater": [
+        "Teacher"
+      ],
+      "source": [
+        "Train/dev set",
+        "Environment",
+        "Executable verifier",
+        "LLM feedback"
+      ],
+      "feedback": [
+        "Score",
+        "Binary",
+        "Non-binary",
+        "Non-score",
+        "Other"
+      ],
+      "frequency": [
+        "Batch"
+      ],
+      "scope": [
+        "Specialized"
+      ]
+    },
+    "collection_metadata": {
+      "collection": "awesome-rsi",
+      "type": "method"
+    },
+    "metadata_sources": [
+      "awesome-rsi",
+      "arxiv"
+    ],
+    "extracted_at": "2026-12-21T06:28:49Z"
+  },
+  {
+    "title": "Token-Efficient Agent Skill Evolution via Adaptive Experience Selection and Empirical Convergence",
+    "nickname": "Skill-SEC",
+    "authors": [
+      "Wenzhe Zhang",
+      "Jiaxin Qi",
+      "Jiaying Li",
+      "Baisheng Lai",
+      "Jianqiang Huang"
+    ],
+    "institutions": [
+      "Computer Network Information Center, Chinese Academy of Sciences",
+      "Dalian University of Technology",
+      "Durham University"
+    ],
+    "year": 2026,
+    "published_at": "2026-12-13T12:13:20Z",
+    "updated_at": "2026-12-13T12:13:20Z",
+    "collection_added_at": "2026-12-16",
+    "venue": "arXiv preprint",
+    "publication_status": "preprint",
+    "abstract": "Skill evolution effectively enhances foundation model agents by distilling execution feedback from target tasks into reusable operational rules. However, existing optimizers incur substantial token costs as they process training examples over multiple batches or epochs. We trace this overhead to sample redundancy from untargeted, repeated rollouts and process redundancy from continual revision and validation. To address these issues, we propose Skill Evolution with Selection and Empirical Convergence (Skill-SEC), a token-efficient closed-loop framework. Given a training set, Skill-SEC uses the current Skill and repair history to infer uncovered failure modes before execution and prioritize tasks that test them. It accepts edits when execution evidence supports their transferability and triggers termination once fresh-task outcomes under an unchanged Skill reach empirical stability, avoiding recurrent validation. Across four benchmarks and five foundation models, Skill-SEC achieves performance comparable to strong iterative optimizers, with median reductions in evolution token use of $35.7\\times$ relative to SkillOpt and $20.7\\times$ relative to SkillOpt-Lite.",
+    "summary": "Alternates uniform exploration with Skill-conditioned task selection that ranks unexecuted training tasks by falsifiable failure hypotheses, repair-pattern failure rates, diversity, and length, applies atomic Skill edits on failures via contrastive empty-Skill diagnosis without validation gating, and resets trailing observation windows on each edit until adjacent windows stabilize to stop evolution early.",
+    "summary_zh": "交替执行随机探索与基于当前技能及修订历史的定向选题（结合可证伪失败假设、修补模式失败率、多样性与长度评分），在任务失败时对照无技能诊断轨迹执行原子级技能修订且无需验证门控，并在每次修订后重置观测窗口，直至相邻窗口在固定技能下的失败率趋于稳定后提前终止进化。",
+    "url": "https://arxiv.org/abs/2612.20695v1",
+    "pdf": "https://arxiv.org/pdf/2612.20695v1",
+    "arxiv_categories": [
+      "cs.LG",
+      "cs.AI"
+    ],
+    "arxiv_id": "2612.20695",
+    "rsi_taxonomy": {
+      "artifact": [
+        "Non-parametric",
+        "Context",
+        "Skill"
+      ],
+      "mode": [
+        "Offline"
+      ],
+      "topology": [
+        "Sequential"
+      ],
+      "selection": [
+        "No validation"
+      ],
+      "updater": [
+        "Teacher"
+      ],
+      "source": [
+        "Train/dev set",
+        "Environment",
+        "Executable verifier",
+        "LLM feedback"
+      ],
+      "feedback": [
+        "Score",
+        "Binary",
+        "Non-score",
+        "LLM-as-a-judge",
+        "Other"
+      ],
+      "frequency": [
+        "Event"
+      ],
+      "scope": [
+        "Specialized"
+      ]
+    },
+    "collection_metadata": {
+      "collection": "awesome-rsi",
+      "type": "method"
+    },
+    "metadata_sources": [
+      "awesome-rsi",
+      "arxiv"
+    ],
+    "extracted_at": "2026-12-21T06:28:49Z"
+  },
+  {
+    "title": "ECG-RSI: Recursive Self-Improvement through Targeted Electrocardiogram Waveform Evolution",
+    "nickname": "ECG-RSI",
+    "authors": [
+      "Xiaoliang Wang",
+      "Zhuo Chen",
+      "Chuanyang Zheng",
+      "Jiangwei Lao",
+      "Quanbin Wang",
+      "Honglin Lin",
+      "Jiajia Liu",
+      "Zhihong Lu",
+      "Hao Jin",
+      "Jian Wang",
+      "Jinjie Gu",
+      "Lijun Wu"
+    ],
+    "institutions": [
+      "Zhejiang University",
+      "Ant Group, AFu Team",
+      "Shanghai Artificial Intelligence Laboratory",
+      "Shanghai Jiao Tong University"
+    ],
+    "year": 2026,
+    "published_at": "2026-10-13T04:50:27Z",
+    "updated_at": "2026-12-04T01:18:46Z",
+    "collection_added_at": "2026-12-14",
+    "venue": "arXiv preprint",
+    "publication_status": "preprint",
+    "abstract": "Electrocardiogram (ECG) models need supervision that targets evolving weaknesses and remains faithful to waveform evidence. We introduce Electrocardiogram Recursive Self-Improvement (ECG-RSI), a framework combining verified waveform synthesis with feedback-guided intervention search. Signal remeasurement verifies waveform edits; construction errors guide generator repair, while learner errors guide training interventions evaluated on a separate selection set. Experiments across seven ECG benchmarks demonstrate the effectiveness of ECG-RSI and its robustness to the choice of base model, including Qwen3.5-35B-A3B and Ling-3.0-flash-VL-124B. Across the retained trajectory, the preferred supervision shifts from direct reinforcement to confusion-focused contrasts. The selected interventions improve both base models, with diminishing external gains over successive rounds. ECG-RSI links learner feedback to controlled waveform contrasts and adaptive supervision.",
+    "summary": "Improves ECG learners across rounds by turning their measured errors into targeted, waveform-verified training examples: construction failures revise editing operators and reusable generation skills, while separate feedback and selection sets guide same-parent training branches and promote the best eligible model for the next round.",
+    "summary_zh": "把心电模型的错误转化为针对性、经波形重测验证的训练样本：构造失败用于修订编辑算子和可复用的出题技能，互不重叠的反馈集与选择集分别指导同源分支训练和模型晋级，保留的模型进入下一轮。",
+    "url": "https://arxiv.org/abs/2610.17718v3",
+    "pdf": "https://arxiv.org/pdf/2610.17718v3",
+    "arxiv_categories": [
+      "cs.AI",
+      "cs.LG",
+      "eess.SP",
+      "q-bio.QM"
+    ],
+    "arxiv_id": "2610.17718",
+    "rsi_taxonomy": {
+      "artifact": [
+        "Parametric"
+      ],
+      "mode": [
+        "Offline"
+      ],
+      "topology": [
+        "Tree"
+      ],
+      "selection": [
+        "Benchmark score",
+        "Combined metrics"
+      ],
+      "updater": [
+        "Teacher"
+      ],
+      "source": [
+        "Train/dev set",
+        "Executable verifier",
+        "LLM feedback"
+      ],
+      "feedback": [
+        "Score",
+        "Binary",
+        "Non-binary",
+        "Non-score",
+        "Ground truth",
+        "Other"
+      ],
+      "frequency": [
+        "Batch"
+      ],
+      "scope": [
+        "Specialized"
+      ]
+    },
+    "collection_metadata": {
+      "collection": "awesome-rsi",
+      "type": "method"
+    },
+    "metadata_sources": [
+      "awesome-rsi",
+      "arxiv"
+    ],
+    "extracted_at": "2026-12-21T06:28:49Z"
+  },
+  {
+    "title": "ExperienceCompiler: Grounding Agent Experience in Verified Instances",
+    "nickname": "ExperienceCompiler",
+    "authors": [
+      "Hongjun Xu",
+      "Jiaxin Bai"
+    ],
+    "institutions": [
+      "Hong Kong Baptist University"
+    ],
+    "year": 2026,
+    "published_at": "2026-12-14T11:36:17Z",
+    "updated_at": "2026-12-14T11:36:17Z",
+    "collection_added_at": "2026-12-14",
+    "venue": "arXiv preprint",
+    "publication_status": "preprint",
+    "abstract": "Agents that solve recurring tasks in stateful environments reuse past work as text rules, retrieved trajectories, or synthesized functions, but a reusable item is rarely kept linked to the executions it came from. Without that link, gains are hard to attribute, revisions break earlier callers, and tools are called outside their scope. We present ExperienceCompiler, which stores each solved request with its initial state, executable trace, and verified final state as an experience instance, and compiles clusters of related instances into parameterized tools that stay linked to their sources. Every revision is replayed against all instances behind a tool, and applicability conditions are derived from the same instances. On WorkBench Revisited, where a strong model builds the library and a weaker model uses it, verified code lifts task success by more than 50 points over prose summaries, and compiled tools match raw-code accuracy with 38.5% to 72.5% fewer completion tokens. Incremental revision reproduces all 47 linked instances in the GLM-5.3 library where matched-budget recompilation reproduces 30. Routing each request by whether it resembles the instances behind a tool reaches 84.9% and 81.3% task success on Qwen3-480B and Qwen2.5-72B, ahead of all 11 external baselines. On tau2-bench retail with DeepSeek-V4-Flash, applicability conditions raise database success from 68.3% to 78.3%.",
+    "summary": "Stores each solved task with its initial workspace, executable trace, and verified final state as an experience instance, compiles clusters of related instances into parameterized Python tools that stay linked to all source instances, gates cross-batch tool revisions on signature compatibility and full-cluster sandbox regression replay, and derives nearest-neighbor routing and runtime domain/status guards from the linked instances.",
+    "summary_zh": "将每个成功求解任务的初始环境状态、可执行轨迹与经验证的最终状态存为经验实例，把相似实例聚类编译为与全部源实例保持关联的参数化工具；跨批次修订时须满足参数签名向后兼容并通过关联实例全集沙盒回归重放，同时由关联实例导出最近邻路由与运行时状态/实体域守卫。",
+    "url": "https://arxiv.org/abs/2612.22033v1",
+    "pdf": "https://arxiv.org/pdf/2612.22033v1",
+    "arxiv_categories": [
+      "cs.CL",
+      "cs.AI"
+    ],
+    "arxiv_id": "2612.22033",
+    "rsi_taxonomy": {
+      "artifact": [
+        "Non-parametric",
+        "Harness code",
+        "Context",
+        "Memory",
+        "Skill"
+      ],
+      "mode": [
+        "Offline"
+      ],
+      "topology": [
+        "Sequential"
+      ],
+      "selection": [
+        "Artifact validation",
+        "Instance result"
+      ],
+      "updater": [
+        "Teacher"
+      ],
+      "source": [
+        "Train/dev set",
+        "Environment",
+        "Executable verifier"
+      ],
+      "feedback": [
+        "Score",
+        "Binary",
+        "Non-score",
+        "Ground truth",
+        "Other"
+      ],
+      "frequency": [
+        "Batch"
+      ],
+      "scope": [
+        "Specialized"
+      ]
+    },
+    "collection_metadata": {
+      "collection": "awesome-rsi",
+      "type": "method"
+    },
+    "metadata_sources": [
+      "awesome-rsi",
+      "arxiv"
+    ],
+    "extracted_at": "2026-12-21T06:28:49Z"
+  },
+  {
+    "title": "Better at Tasks, Better at Self-Improvement? Controlling Collateral Regressions in Recursive Self-Improvement via Error Books",
+    "nickname": "ErrorBook-RSI",
+    "authors": [
+      "Yizhuo Li",
+      "Hongliang Sun",
+      "Bolin Zhang",
+      "Yao Zhu",
+      "Qingbin Liu",
+      "Dianhui Chu",
+      "Zhiying Tu",
+      "Dianbo Sui"
+    ],
+    "institutions": [
+      "Harbin Institute of Technology",
+      "Harbin Institute of Technology Beijing Research Institute",
+      "Tencent"
+    ],
+    "year": 2026,
+    "published_at": "2026-12-10T12:46:28Z",
+    "updated_at": "2026-12-10T12:46:28Z",
+    "collection_added_at": "2026-12-11",
+    "venue": "arXiv preprint",
+    "publication_status": "preprint",
+    "abstract": "Recursive Self-Improvement (RSI) seeks agents that rewrite their own code so that task gains strengthen future self-improvement. Standard evaluations track final task accuracy alone, leaving open whether an improved agent becomes better at improving itself. Auditing HyperAgents (DGM-H) on IMO-GradingBench under same-start controls exposes an asymmetric two-channel failure: the evolved meta-agent raises targeting (93.3% vs. 29.2%) and newly solved items (16.3% vs. 10.5%, p < 0.0001), yet leaves collateral regressions uncontrolled (17.8% vs. 20.1%, above the 13.0% self-noise), causing negative held-out net change. We introduce ErrorBook-RSI, which compiles parent-candidate differences into a two-ledger Error Book separating regressions to fix from gains to keep, runs one surgical repair, and applies a noise-calibrated gate. At the task level (EB-Task), it beats greedy selection on IMO-GradingBench (8 wins, 2 ties, 0 losses; +3.6 pp, p = 0.0039) and cuts regressions by 4.0 pp across three Peer Review generations (p = 0.0039), reaching 64.1% and 77.5% blind accuracy on $M_T$. Applied recursively to evolve domain-agnostic improvers (EB-Meta) solely on Peer Review under a locked budget, it cuts excess loss by nearly 90% vs. $M_0$ on unseen Peer Review parents and transfers zero-shot to IMO-GradingBench (56.7% accuracy, -1.4 pp excess loss). Code is available at https://github.com/zampttt/rsi-recursion-audit.",
+    "summary": "Compiles parent–candidate validation differences into a two-ledger Error Book that separates collateral regressions to fix from newly solved items to keep, runs one surgical LLM repair call, and gates acceptance on net gain, seed-anchor regression bounds, and parent self-noise at both the task-agent level (EB-Task) and the domain-agnostic meta-improver level (EB-Meta).",
+    "summary_zh": "将修改前后在验证集上的结果差异整理为区分“需修复的退步样本”与“需保留的新增答对样本”的双账本错题本（Error Book），执行一次针对性修补，并结合净收益、原有能力退步上限及旧版本自身重复运行波动进行门控验收，同时作用于任务 Agent（EB-Task）与跨领域元修改器（EB-Meta）的递归演化。",
+    "url": "https://arxiv.org/abs/2612.16674v1",
+    "pdf": "https://arxiv.org/pdf/2612.16674v1",
+    "arxiv_categories": [
+      "cs.CL"
+    ],
+    "arxiv_id": "2612.16674",
+    "rsi_taxonomy": {
+      "artifact": [
+        "Non-parametric",
+        "Harness code",
+        "Context"
+      ],
+      "mode": [
+        "Offline"
+      ],
+      "topology": [
+        "Sequential"
+      ],
+      "selection": [
+        "Combined metrics"
+      ],
+      "updater": [
+        "Teacher"
+      ],
+      "source": [
+        "Train/dev set",
+        "Executable verifier"
+      ],
+      "feedback": [
+        "Score",
+        "Binary",
+        "Non-binary",
+        "Non-score",
+        "Ground truth",
+        "Other"
+      ],
+      "frequency": [
+        "Batch"
+      ],
+      "scope": [
+        "Specialized"
+      ]
+    },
+    "collection_metadata": {
+      "collection": "awesome-rsi",
+      "type": "method"
+    },
+    "metadata_sources": [
+      "awesome-rsi",
+      "arxiv"
+    ],
+    "extracted_at": "2026-12-21T06:28:49Z"
   }
 ]
