@@ -182,20 +182,22 @@ function renderFaqs() {
       title.textContent = faq.title;
       container.append(title);
     }
-    const content = faq.markdown.replace(/^---[ \t]*\n[\s\S]*?\n---[ \t]*(?:\n|$)/, "");
-    const headings = [...content.matchAll(/^##[ \t]+(.+?)[ \t]*$/gm)];
+    const content = faq.markdown.replace(/\r\n?/g, "\n").replace(/^---[ \t]*\n[\s\S]*?\n---[ \t]*(?:\n|$)/, "");
+    const headings = findMarkdownHeadings(content);
     for (let index = 0; index < headings.length; index += 1) {
       const heading = headings[index];
-      const answerStart = heading.index + heading[0].length;
+      const answerStart = heading.index + heading.length;
       const answerEnd = index + 1 < headings.length ? headings[index + 1].index : content.length;
       const item = document.createElement("details");
       item.className = "faq-item";
       item.open = firstQuestion;
       const summary = document.createElement("summary");
-      summary.textContent = heading[1];
+      summary.textContent = heading.text;
       const answer = document.createElement("div");
       answer.className = "faq-answer";
-      renderMarkdown(content.slice(answerStart, answerEnd), answer);
+      renderMarkdown(content.slice(answerStart, answerEnd), answer, {
+        baseUrl: new URL(faq.source, window.location.href).href,
+      });
       item.append(summary, answer);
       container.append(item);
       firstQuestion = false;

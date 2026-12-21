@@ -1,10 +1,115 @@
-function appendInlineMarkdown(container, value) {
-  const pattern = /(`[^`\n]+`|\*\*[^*\n]+\*\*|\[[^\]\n]+\]\([^\s)]+\))/g;
+function parseMarkdownImage(token) {
+  if (token.startsWith("![[")) {
+    const parts = token.slice(3, -2).split("|");
+    const source = parts.shift().trim();
+    const alt = parts.find((part) => part.trim() && !/^\d+(?:x\d+)?$/.test(part.trim()))?.trim() || "";
+    return { source, alt, wiki: true };
+  }
+  const match = token.match(/^!\[([^\]\n]*)\]\((.+)\)$/);
+  if (!match) return null;
+  const destination = match[2].trim();
+  const source = destination.startsWith("<")
+    ? destination.match(/^<([^>]+)>/)?.[1]
+    : destination.match(/^(\S+)(?:\s+["'(].*)?$/)?.[1];
+  return source ? { source, alt: match[1], wiki: false } : null;
+}
+
+function resolveMarkdownImage(source, options = {}) {
+  const baseUrl = options.baseUrl || window.location.href;
+  const attachmentBaseUrl = options.attachmentBaseUrl || new URL("static/", baseUrl).href;
+  const base = options.wiki && !source.includes("/") ? attachmentBaseUrl : baseUrl;
+  try {
+    const url = new URL(source, base);
+    return ["http:", "https:"].includes(url.protocol) ? url.href : "";
+  } catch {
+    return "";
+  }
+}
+
+function createMarkdownImage(image, options = {}) {
+  const src = resolveMarkdownImage(image.source, { ...options, wiki: image.wiki });
+  if (!src) return null;
+  const element = document.createElement("img");
+  element.className = "markdown-image";
+  element.src = src;
+  element.alt = image.alt;
+  element.loading = "lazy";
+  element.decoding = "async";
+  return element;
+}
+
+function parseMarkdownFence(line) {
+  const match = String(line).match(/^ {0,3}(`{3,}|~{3,})([^\n]*)$/);
+  if (!match) return null;
+  const marker = match[1][0];
+  const info = match[2].trim();
+  if (marker === "`" && info.includes("`")) return null;
+  return { marker, length: match[1].length, info };
+}
+
+function isMarkdownFenceEnd(line, fence) {
+  const match = String(line).match(/^ {0,3}(`{3,}|~{3,})[ \t]*$/);
+  return Boolean(match && match[1][0] === fence.marker && match[1].length >= fence.length);
+}
+
+function findMarkdownHeadings(markdown, depth = 2) {
+  const content = String(markdown).replace(/\r\n?/g, "\n");
+  const headings = [];
+  let fence = null;
+  let offset = 0;
+  for (const line of content.split("\n")) {
+    if (fence) {
+      if (isMarkdownFenceEnd(line, fence)) fence = null;
+    } else {
+      const opening = parseMarkdownFence(line);
+      if (opening) {
+        fence = opening;
+      } else {
+        const heading = line.match(/^(#{1,6})[ \t]+(.+?)[ \t]*$/);
+        if (heading && heading[1].length === depth) {
+          headings.push({ text: heading[2], index: offset, length: line.length });
+        }
+      }
+    }
+    offset += line.length + 1;
+  }
+  return headings;
+}
+
+function firstMarkdownImage(markdown, options = {}) {
+  const content = String(markdown).replace(/\r\n?/g, "\n").replace(/^---[ \t]*\n[\s\S]*?\n---[ \t]*(?:\n|$)/, "");
+  let fence = null;
+  for (const line of content.split("\n")) {
+    if (fence) {
+      if (isMarkdownFenceEnd(line, fence)) fence = null;
+      continue;
+    }
+    const opening = parseMarkdownFence(line);
+    if (opening) {
+      fence = opening;
+      continue;
+    }
+    for (const match of line.matchAll(/!\[\[[^\]\n]+\]\]|!\[[^\]\n]*\]\([^\n)]+\)/g)) {
+      const image = parseMarkdownImage(match[0]);
+      if (!image) continue;
+      const src = resolveMarkdownImage(image.source, { ...options, wiki: image.wiki });
+      if (src) return { src, alt: image.alt };
+    }
+  }
+  return null;
+}
+
+function appendInlineMarkdown(container, value, options = {}) {
+  const pattern = /(!\[\[[^\]\n]+\]\]|!\[[^\]\n]*\]\([^\n)]+\)|`[^`\n]+`|\*\*[^*\n]+\*\*|\[[^\]\n]+\]\([^\s)]+\))/g;
   let cursor = 0;
   for (const match of String(value).matchAll(pattern)) {
     if (match.index > cursor) container.append(document.createTextNode(value.slice(cursor, match.index)));
     const token = match[0];
-    if (token.startsWith("`")) {
+    if (token.startsWith("![")) {
+      const parsed = parseMarkdownImage(token);
+      const image = parsed && createMarkdownImage(parsed, options);
+      container.append(image || document.createTextNode(token));
+    } else if (token.startsWith("`")) {
       const code = document.createElement("code");
       code.textContent = token.slice(1, -1);
       container.append(code);
@@ -81,7 +186,7 @@ function markdownTableAlignments(line) {
   });
 }
 
-function createMarkdownTable(headers, alignments, rows) {
+function createMarkdownTable(headers, alignments, rows, options = {}) {
   const wrapper = document.createElement("div");
   wrapper.className = "markdown-table-wrapper";
   wrapper.tabIndex = 0;
@@ -96,7 +201,7 @@ function createMarkdownTable(headers, alignments, rows) {
     const cell = document.createElement("th");
     cell.scope = "col";
     cell.style.textAlign = alignments[index];
-    appendInlineMarkdown(cell, value);
+    appendInlineMarkdown(cell, value, options);
     headerRow.append(cell);
   });
   head.append(headerRow);
@@ -107,7 +212,7 @@ function createMarkdownTable(headers, alignments, rows) {
     for (let index = 0; index < headers.length; index += 1) {
       const cell = document.createElement("td");
       cell.style.textAlign = alignments[index];
-      appendInlineMarkdown(cell, row[index] || "");
+      appendInlineMarkdown(cell, row[index] || "", options);
       element.append(cell);
     }
     body.append(element);
@@ -118,17 +223,100 @@ function createMarkdownTable(headers, alignments, rows) {
   return wrapper;
 }
 
-function renderMarkdown(markdown, container) {
+function markdownLabel(key, fallback) {
+  return typeof t === "function" ? t(key) : fallback;
+}
+
+async function writeMarkdownCode(value) {
+  if (navigator.clipboard?.writeText) {
+    try {
+      await navigator.clipboard.writeText(value);
+      return;
+    } catch {
+      // Use the selection-based fallback when clipboard permission is unavailable.
+    }
+  }
+
+  const textarea = document.createElement("textarea");
+  textarea.value = value;
+  textarea.setAttribute("readonly", "");
+  textarea.style.position = "fixed";
+  textarea.style.opacity = "0";
+  document.body.append(textarea);
+  textarea.select();
+  let copied = false;
+  try {
+    copied = typeof document.execCommand === "function" && document.execCommand("copy");
+  } finally {
+    textarea.remove();
+  }
+  if (!copied) throw new Error("Copy is not supported by this browser");
+}
+
+function createMarkdownCodeBlock(lines, fence = { info: "" }) {
+  const language = fence.info.split(/\s+/)[0] || "";
+  const languageClass = language.toLowerCase().replace(/[^a-z0-9_+-]/g, "");
+  const wrapper = document.createElement("div");
+  wrapper.className = "markdown-code-block";
+
+  const header = document.createElement("div");
+  header.className = "markdown-code-header";
+  const label = document.createElement("span");
+  label.className = "markdown-code-language";
+  label.textContent = language || markdownLabel("codePlain", "代码");
+
+  const button = document.createElement("button");
+  button.type = "button";
+  button.className = "markdown-code-copy";
+  button.textContent = markdownLabel("copyCode", "复制");
+  button.setAttribute("aria-label", markdownLabel("copyCode", "复制代码"));
+  button.setAttribute("aria-live", "polite");
+
+  const pre = document.createElement("pre");
+  pre.tabIndex = 0;
+  pre.setAttribute("role", "region");
+  pre.setAttribute("aria-label", `${language ? `${language} ` : ""}${markdownLabel("codeScroll", "代码块，可横向滚动")}`);
+  const code = document.createElement("code");
+  code.textContent = lines.join("\n");
+  if (languageClass) code.className = `language-${languageClass}`;
+
+  button.addEventListener("click", async () => {
+    clearTimeout(button.copyResetTimer);
+    button.disabled = true;
+    try {
+      await writeMarkdownCode(code.textContent);
+      button.textContent = markdownLabel("codeCopied", "已复制");
+      button.setAttribute("data-state", "copied");
+    } catch {
+      button.textContent = markdownLabel("codeCopyFailed", "复制失败");
+      button.setAttribute("data-state", "error");
+    } finally {
+      button.disabled = false;
+      button.copyResetTimer = setTimeout(() => {
+        button.textContent = markdownLabel("copyCode", "复制");
+        button.removeAttribute("data-state");
+      }, 1800);
+    }
+  });
+
+  header.append(label, button);
+  pre.append(code);
+  wrapper.append(header, pre);
+  return wrapper;
+}
+
+function renderMarkdown(markdown, container, options = {}) {
   const lines = String(markdown).replace(/\r\n?/g, "\n").split("\n");
   const fragment = document.createDocumentFragment();
   let paragraph = [];
   let list = null;
   let code = null;
+  let codeFence = null;
 
   const flushParagraph = () => {
     if (!paragraph.length) return;
     const element = document.createElement("p");
-    appendInlineMarkdown(element, paragraph.join(" "));
+    appendInlineMarkdown(element, paragraph.join(" "), options);
     fragment.append(element);
     paragraph = [];
   };
@@ -144,21 +332,20 @@ function renderMarkdown(markdown, container) {
   for (let index = 0; index < lines.length; index += 1) {
     const line = lines[index];
     if (code) {
-      if (/^```/.test(line)) {
-        const pre = document.createElement("pre");
-        const element = document.createElement("code");
-        element.textContent = code.join("\n");
-        pre.append(element);
-        fragment.append(pre);
+      if (isMarkdownFenceEnd(line, codeFence)) {
+        fragment.append(createMarkdownCodeBlock(code, codeFence));
         code = null;
+        codeFence = null;
       } else {
         code.push(line);
       }
       continue;
     }
-    if (/^```/.test(line)) {
+    const openingFence = parseMarkdownFence(line);
+    if (openingFence) {
       flushBlocks();
       code = [];
+      codeFence = openingFence;
       continue;
     }
     if (!line.trim()) {
@@ -183,11 +370,11 @@ function renderMarkdown(markdown, container) {
         index += 1;
       }
       index -= 1;
-      fragment.append(createMarkdownTable(tableHeaders, tableAlignments, rows));
+      fragment.append(createMarkdownTable(tableHeaders, tableAlignments, rows, options));
     } else if (heading) {
       flushBlocks();
       const element = document.createElement(heading[1].length <= 3 ? "h3" : "h4");
-      appendInlineMarkdown(element, heading[2]);
+      appendInlineMarkdown(element, heading[2], options);
       fragment.append(element);
     } else if (unordered || ordered) {
       flushParagraph();
@@ -197,12 +384,12 @@ function renderMarkdown(markdown, container) {
         list = document.createElement(tag);
       }
       const item = document.createElement("li");
-      appendInlineMarkdown(item, (unordered || ordered)[1]);
+      appendInlineMarkdown(item, (unordered || ordered)[1], options);
       list.append(item);
     } else if (quote) {
       flushBlocks();
       const element = document.createElement("blockquote");
-      appendInlineMarkdown(element, quote[1]);
+      appendInlineMarkdown(element, quote[1], options);
       fragment.append(element);
     } else if (/^[ \t]*(---+|___+|\*\*\*+)[ \t]*$/.test(line)) {
       flushBlocks();
@@ -213,13 +400,7 @@ function renderMarkdown(markdown, container) {
     }
   }
 
-  if (code) {
-    const pre = document.createElement("pre");
-    const element = document.createElement("code");
-    element.textContent = code.join("\n");
-    pre.append(element);
-    fragment.append(pre);
-  }
+  if (code) fragment.append(createMarkdownCodeBlock(code, codeFence));
   flushBlocks();
   container.replaceChildren(fragment);
 }

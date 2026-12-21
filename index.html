@@ -5,10 +5,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="RSI 论文元信息索引：浏览、搜索和筛选论文。">
   <title data-i18n="siteTitle">RSI Papers · 论文索引</title>
-  <link rel="stylesheet" href="styles.css">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%233267d6'/%3E%3Ctext x='32' y='44' text-anchor='middle' font-family='Georgia,serif' font-size='42' fill='white'%3ER%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css?v=20261221-code">
   <script src="i18n.js" defer></script>
   <script src="venue.js" defer></script>
-  <script src="app.js" defer></script>
+  <script src="markdown.js?v=20261221-code" defer></script>
+  <script src="app.js?v=20261221-code" defer></script>
 </head>
 <body>
   <header class="site-header">
@@ -108,11 +110,14 @@
 
   <template id="paper-template">
     <article class="paper-card">
-      <div class="paper-meta"><span class="paper-nickname"></span><span class="paper-year"></span><span class="paper-venue"></span><span class="paper-citations"></span></div>
-      <h3><a class="paper-title"></a></h3>
-      <p class="paper-authors"></p>
-      <p class="paper-abstract"></p>
-      <div class="paper-footer"><div class="paper-tags"></div><div class="paper-links"><a class="paper-link paper-pdf">PDF ↗</a><a class="paper-link paper-github">GitHub ↗</a><a class="details-button"></a></div></div>
+      <a class="paper-cover" hidden><img class="paper-cover-image" loading="lazy" decoding="async"></a>
+      <div class="paper-card-content">
+        <div class="paper-meta"><span class="paper-nickname"></span><span class="paper-year"></span><span class="paper-venue"></span><span class="paper-citations"></span></div>
+        <h3><a class="paper-title"></a></h3>
+        <p class="paper-authors"></p>
+        <p class="paper-abstract"></p>
+        <div class="paper-footer"><div class="paper-tags"></div><div class="paper-links"><a class="paper-link paper-pdf">PDF ↗</a><a class="paper-link paper-github">GitHub ↗</a><a class="details-button"></a></div></div>
+      </div>
     </article>
   </template>
 </body>

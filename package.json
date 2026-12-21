@@ -1,0 +1,12 @@
+{
+  "name": "rsi-papers",
+  "private": true,
+  "version": "0.0.0",
+  "scripts": {
+    "dev": "vite --host 0.0.0.0",
+    "test": "node --test tests/test_markdown_tables.js"
+  },
+  "devDependencies": {
+    "vite": "^8.4.4"
+  }
+}

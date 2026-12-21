@@ -1,5 +1,5 @@
 const PAGE_SIZE = 20;
-const state = { papers: [], query: "", year: "", venue: "", tag: "", topVenueOnly: false, githubOnly: false, sort: "newest", page: 1 };
+const state = { papers: [], covers: new Map(), query: "", year: "", venue: "", tag: "", topVenueOnly: false, githubOnly: false, sort: "newest", page: 1 };
 
 const elements = {
   list: document.querySelector("#papers"),
@@ -26,6 +26,12 @@ function summaryOf(paper) {
 
 function tagsOf(paper) {
   return [...new Set([...(paper.tags || []), ...(paper.research_directions || []), ...(paper.research_keywords || [])])];
+}
+
+function paperKey(paper) {
+  if (paper.arxiv_id) return `arxiv:${text(paper.arxiv_id).toLowerCase()}`;
+  if (paper.doi) return `doi:${text(paper.doi).toLowerCase().replace(/^https?:\/\/doi\.org\//, "")}`;
+  return `title:${text(paper.title).toLowerCase().replace(/\s+/g, " ").trim()}`;
 }
 
 function publicationDate(paper) {
@@ -139,6 +145,21 @@ function render() {
       card.querySelector(".paper-tags").append(more);
     }
     const detailUrl = `paper.html?id=${state.papers.indexOf(paper)}`;
+    const cover = state.covers.get(paperKey(paper));
+    if (cover) {
+      const article = card.querySelector(".paper-card");
+      const link = card.querySelector(".paper-cover");
+      const image = card.querySelector(".paper-cover-image");
+      article.classList.add("has-cover");
+      link.href = detailUrl;
+      link.hidden = false;
+      image.src = cover.src;
+      image.alt = cover.alt || text(paper.title);
+      image.addEventListener("error", () => {
+        article.classList.remove("has-cover");
+        link.hidden = true;
+      }, { once: true });
+    }
     card.querySelector(".paper-title").href = detailUrl;
     card.querySelector(".details-button").href = detailUrl;
     card.querySelector(".details-button").textContent = `${t("details")} ↗`;
@@ -207,6 +228,37 @@ function renderStats() {
   fillFilter("#tag-filter", tags, tagCounts);
 }
 
+async function loadPaperCovers() {
+  try {
+    const response = await fetch("data/faqs.json", { cache: "no-cache" });
+    if (response.status === 404) return;
+    if (!response.ok) throw new Error(`HTTP ${response.status}`);
+    const data = await response.json();
+    const entriesByPaper = data.faqs || {};
+    const sources = [...new Set(Object.values(entriesByPaper).flat().map((entry) => entry.source))];
+    const documents = new Map(await Promise.all(sources.map(async (source) => {
+      const faqResponse = await fetch(source, { cache: "no-cache" });
+      if (!faqResponse.ok) throw new Error(`${source}: HTTP ${faqResponse.status}`);
+      return [source, await faqResponse.text()];
+    })));
+    const covers = new Map();
+    for (const [key, entries] of Object.entries(entriesByPaper)) {
+      for (const entry of entries) {
+        const image = firstMarkdownImage(documents.get(entry.source), {
+          baseUrl: new URL(entry.source, window.location.href).href,
+        });
+        if (!image) continue;
+        covers.set(key, image);
+        break;
+      }
+    }
+    state.covers = covers;
+    render();
+  } catch (error) {
+    console.warn("论文封面加载失败", error);
+  }
+}
+
 async function loadPapers() {
   try {
     const response = await fetch("data/papers.json");
@@ -220,6 +272,7 @@ async function loadPapers() {
     console.error(error);
   }
   render();
+  if (state.papers.length) loadPaperCovers();
 }
 
 function resetAndRender() {
