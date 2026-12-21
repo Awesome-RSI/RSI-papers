@@ -38,6 +38,86 @@ function appendInlineMarkdown(container, value) {
   if (cursor < value.length) container.append(document.createTextNode(value.slice(cursor)));
 }
 
+function splitMarkdownTableRow(line) {
+  const source = line.trim();
+  if (!source.includes("|")) return null;
+
+  const cells = [];
+  let cell = "";
+  let inCode = false;
+  for (let index = 0; index < source.length; index += 1) {
+    const character = source[index];
+    if (character === "\\" && source[index + 1] === "|") {
+      cell += "|";
+      index += 1;
+    } else if (character === "`") {
+      inCode = !inCode;
+      cell += character;
+    } else if (character === "|" && !inCode) {
+      cells.push(cell.trim());
+      cell = "";
+    } else {
+      cell += character;
+    }
+  }
+  cells.push(cell.trim());
+
+  if (source.startsWith("|")) cells.shift();
+  const lastPipe = source.lastIndexOf("|");
+  let precedingSlashes = 0;
+  for (let index = lastPipe - 1; index >= 0 && source[index] === "\\"; index -= 1) precedingSlashes += 1;
+  if (lastPipe === source.length - 1 && precedingSlashes % 2 === 0) cells.pop();
+  return cells;
+}
+
+function markdownTableAlignments(line) {
+  const cells = splitMarkdownTableRow(line);
+  if (!cells?.length || !cells.every((cell) => /^:?-{3,}:?$/.test(cell))) return null;
+  return cells.map((cell) => {
+    if (cell.startsWith(":") && cell.endsWith(":")) return "center";
+    if (cell.endsWith(":")) return "right";
+    if (cell.startsWith(":")) return "left";
+    return "";
+  });
+}
+
+function createMarkdownTable(headers, alignments, rows) {
+  const wrapper = document.createElement("div");
+  wrapper.className = "markdown-table-wrapper";
+  wrapper.tabIndex = 0;
+  wrapper.setAttribute("role", "region");
+  wrapper.setAttribute("aria-label", "可横向滚动的表格");
+
+  const table = document.createElement("table");
+  table.className = "markdown-table";
+  const head = document.createElement("thead");
+  const headerRow = document.createElement("tr");
+  headers.forEach((value, index) => {
+    const cell = document.createElement("th");
+    cell.scope = "col";
+    cell.style.textAlign = alignments[index];
+    appendInlineMarkdown(cell, value);
+    headerRow.append(cell);
+  });
+  head.append(headerRow);
+
+  const body = document.createElement("tbody");
+  for (const row of rows) {
+    const element = document.createElement("tr");
+    for (let index = 0; index < headers.length; index += 1) {
+      const cell = document.createElement("td");
+      cell.style.textAlign = alignments[index];
+      appendInlineMarkdown(cell, row[index] || "");
+      element.append(cell);
+    }
+    body.append(element);
+  }
+
+  table.append(head, body);
+  wrapper.append(table);
+  return wrapper;
+}
+
 function renderMarkdown(markdown, container) {
   const lines = String(markdown).replace(/\r\n?/g, "\n").split("\n");
   const fragment = document.createDocumentFragment();
@@ -61,7 +141,8 @@ function renderMarkdown(markdown, container) {
     flushList();
   };
 
-  for (const line of lines) {
+  for (let index = 0; index < lines.length; index += 1) {
+    const line = lines[index];
     if (code) {
       if (/^```/.test(line)) {
         const pre = document.createElement("pre");
@@ -85,11 +166,25 @@ function renderMarkdown(markdown, container) {
       continue;
     }
 
+    const tableHeaders = splitMarkdownTableRow(line);
+    const tableAlignments = tableHeaders && index + 1 < lines.length ? markdownTableAlignments(lines[index + 1]) : null;
     const heading = line.match(/^(#{1,6})[ \t]+(.+)$/);
     const unordered = line.match(/^[ \t]*[-*+][ \t]+(.+)$/);
     const ordered = line.match(/^[ \t]*\d+[.)][ \t]+(.+)$/);
     const quote = line.match(/^[ \t]*>[ \t]?(.+)$/);
-    if (heading) {
+    if (tableHeaders && tableAlignments && tableHeaders.length === tableAlignments.length) {
+      flushBlocks();
+      const rows = [];
+      index += 2;
+      while (index < lines.length && lines[index].trim()) {
+        const cells = splitMarkdownTableRow(lines[index]);
+        if (!cells) break;
+        rows.push(cells);
+        index += 1;
+      }
+      index -= 1;
+      fragment.append(createMarkdownTable(tableHeaders, tableAlignments, rows));
+    } else if (heading) {
       flushBlocks();
       const element = document.createElement(heading[1].length <= 3 ? "h3" : "h4");
       appendInlineMarkdown(element, heading[2]);
