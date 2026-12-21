@@ -1,0 +1,24 @@
+# Dependencies / build artifacts
+node_modules/
+.vite/
+dist/
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+
+# Vendored upstream repo
+dream-rsi-official/
+
+# Obsidian
+.obsidian/workspace.json
+.obsidian/workspace-mobile.json
+.obsidian/cache
+
+# OS / editor
+.DS_Store
+Thumbs.db
+*.swp
