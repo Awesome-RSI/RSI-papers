@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://awesome-rsi.github.io/RSI-papers/sitemap.xml
