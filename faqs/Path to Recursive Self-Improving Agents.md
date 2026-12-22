@@ -1,5 +1,5 @@
 ---
-paper: doi:10.20944/preprints202608.0051.v1
+paper: doi:10.48550/arxiv.2604.25850
 title: Path to Recursive Self-Improving Agents 相关问题
 ---
 

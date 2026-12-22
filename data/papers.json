@@ -21,7 +21,7 @@
     "year": 2026,
     "published_at": "2025-08-07T03:38:16Z",
     "abstract": "Self-evolving Large Language Models (LLMs) offer a scalable path toward superintelligence by autonomously generating, refining, and learning from their own experiences. However, existing methods for training such models still rely heavily on vast human curated tasks and labels, typically via fine-tuning or reinforcement learning, which poses a fundamental bottleneck to advancing AI systems toward capabilities beyond human intelligence. To overcome this limitation, we introduceR-Zero, a fully autonomous framework that generates its own training data from scratch. Starting from a single base LLM,R-Zeroinitializes two independent models with distinct roles – aChallengerand aSolver. These models are optimizedseparatelyandco-evolvethrough interaction: the Challenger is rewarded for proposing tasks near the edge of the Solver’s capability, and the Solver is rewarded for solving increasingly challenging tasks posed by the Challenger. This process yields a targeted, self-improving curriculum without any pre-existing tasks and labels. Empirically,R-Zerosubstantially improves reasoning capability across different backbone LLMs, e.g., boosting the Qwen3-4B-Base by +6.49 on math reasoning benchmarks, and +7.54 on general-domain reasoning benchmarks. Code:https://github.com/Chengsong-Huang/R-Zero. Figure 1: (Left):R-Zeroemploys a co-evolutionary loop between Challenger and Solver. (Right): R-Zeroachieves strong benchmark gains without any pre-existing tasks or human labels.",
-    "doi": "10.48550/arXiv.2508.05004",
+    "doi": "https://doi.org/10.48550/arxiv.2508.05004",
     "url": "https://arxiv.org/abs/2508.05004v4",
     "pdf": "https://arxiv.org/pdf/2508.05004v4",
     "research_directions": [
@@ -42,7 +42,7 @@
       "task generation"
     ],
     "arxiv_id": "2508.05004",
-    "citation_count": 348,
+    "citation_count": 350,
     "citation_source": "OpenAlex",
     "citation_checked_at": "2026-12-21T06:24:57Z",
     "github": [
@@ -85,28 +85,29 @@
     "metadata_sources": [
       "pdf",
       "openalex",
-      "awesome-rsi",
-      "arxiv"
+      "arxiv",
+      "awesome-rsi"
     ],
     "extracted_at": "2026-12-21T06:24:52Z",
     "warnings": [
       "arXiv 元数据获取失败：arXiv 未返回 2508.05004v4 的论文信息",
+      "未识别到机构；该论文可能未使用编号机构格式，且外部数据库无机构数据",
       "OpenAlex 查询失败：HTTP 429（请求受限，请稍后重试或配置 API Key）: {\"error\":\"Rate limit exceeded\",\"message\":\"Insufficient budget. This request has no API key, so it counts against the free daily budget shared by everyone on your network's IP address, and that budget is used up ($0.0006 remaining; resets at midnight UTC). Use your own key instead: add ?api_key=YOUR_",
       "Semantic Scholar 查询失败：HTTP 429（请求受限，请稍后重试或配置 API Key）: {\"message\": \"Too Many Requests. Please wait and try again or apply for a key for higher rate limits. https://www.semanticscholar.org/product/api#api-key-form\", \"code\": \"429\"}",
       "引用数暂不可用；可稍后重试，或通过环境变量配置 API Key"
     ],
-    "nickname": "R-Zero",
     "updated_at": "2026-02-13T18:53:32Z",
-    "collection_added_at": "2026-09-20",
-    "venue": "ICLR 2026",
-    "publication_status": "accepted",
-    "summary": "Initializes a Challenger and a Solver from one base model; the Challenger is rewarded for questions at the edge of the Solver's ability and the Solver trains on majority-vote pseudo-labels, so the curriculum tracks the Solver across rounds without any external data.",
-    "summary_zh": "从同一基座模型初始化 Challenger 与 Solver：Challenger 因提出处于 Solver 能力边界的问题而获得奖励，Solver 用多数投票伪标签训练，课程随轮次跟随 Solver 的能力变化，全程不依赖外部数据。",
     "arxiv_categories": [
       "cs.LG",
       "cs.AI",
       "cs.CL"
-    ]
+    ],
+    "nickname": "R-Zero",
+    "collection_added_at": "2026-09-20",
+    "venue": "ICLR 2026",
+    "publication_status": "accepted",
+    "summary": "Initializes a Challenger and a Solver from one base model; the Challenger is rewarded for questions at the edge of the Solver's ability and the Solver trains on majority-vote pseudo-labels, so the curriculum tracks the Solver across rounds without any external data.",
+    "summary_zh": "从同一基座模型初始化 Challenger 与 Solver：Challenger 因提出处于 Solver 能力边界的问题而获得奖励，Solver 用多数投票伪标签训练，课程随轮次跟随 Solver 的能力变化，全程不依赖外部数据。"
   },
   {
     "title": "EvoX: Meta-Evolution for Automated Discovery",
@@ -20777,6 +20778,7 @@
   },
   {
     "title": "The Path to Recursive Self-Improving Agents: Foundation, Framework, and Future Directions",
+    "nickname": "Path to RSI Agents",
     "authors": [
       "Shuaiqi Liu",
       "Zhengkai Lin",
@@ -20792,7 +20794,7 @@
     "published_at": "2026-08-13T14:49:09Z",
     "updated_at": "2026-08-13T14:59:30Z",
     "abstract": "Agent systems based on foundation models have advanced rapidly and can now accomplish increasingly complex tasks with greater autonomy. However, manually developing and refining agent systems requires substantial human effort and time, motivating a shift toward agent systems that can improve themselves. In this survey, we study self-improving agent systems that autonomously transform experience and evaluation feedback into persistent updates to their components. To compare the self-improvement capabilities of diverse agent systems, we introduce a five-level grading standard, ranging from manual improvement to general recursive self-improvement. Furthermore, we propose a unified research framework that jointly models the foundation model, agent harness, agent data system, agent trainer, and the mechanism governing their improvement as a coupled system. Guided by this framework, we systematically review the literature on self-improvement and provide a taxonomy covering self-improvement in individual components and co-improvement across components. In addition, this survey identifies open research problems on the path toward recursive self-improving agents. Overall, this survey provides a foundation for studying self-improving agent systems and a roadmap for future research.",
-    "doi": "10.20944/preprints202608.0051.v1",
+    "doi": "10.48550/ARXIV.2604.25850",
     "pdf": "https://www.preprints.org/frontend/manuscript/3c41418aa2e782b90ee5da995565ecac/download_pub",
     "research_directions": [
       "Reinforcement Learning in Robotics"
@@ -20811,7 +20813,7 @@
     ],
     "citation_count": 21,
     "citation_source": "OpenAlex",
-    "citation_checked_at": "2026-12-22T03:49:57Z",
+    "citation_checked_at": "2026-12-22T04:05:10Z",
     "github": [
       "https://github.com/openai/codex",
       "https://github.com/THUDM/slime"
@@ -20822,7 +20824,7 @@
       "pdf",
       "openalex"
     ],
-    "extracted_at": "2026-12-22T03:49:51Z",
+    "extracted_at": "2026-12-22T04:05:04Z",
     "warnings": [
       "未识别到机构；该论文可能未使用编号机构格式，且外部数据库无机构数据"
     ]
