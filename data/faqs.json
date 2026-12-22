@@ -5,10 +5,10 @@
         "source": "faqs/DreamRSI.md.md",
         "title": "DreamRSI 常见问题",
         "questions": [
-          "一句话介绍",
-          "主要解决什么问题，如何解决的？",
+          "一句话介绍 DreamRSI 的工作",
+          "DreamRSI 主要解决什么问题，如何解决的？",
           "EvoX 对比 DreamRSI 的异同点",
-          "其中，历史经验回放器（模拟器）是如何设计的？"
+          "DreamRSI 中，历史经验回放器（模拟器）是如何设计的？"
         ]
       }
     ],
@@ -17,8 +17,17 @@
         "source": "faqs/EvoX.md",
         "title": "EvoX 常见问题",
         "questions": [
-          "一句话介绍",
+          "一句话介绍 EvoX",
           "EvoX 对比 DreamRSI 的异同点"
+        ]
+      }
+    ],
+    "doi:10.20944/preprints202608.0051.v1": [
+      {
+        "source": "faqs/Path to Recursive Self-Improving Agents.md",
+        "title": "Path to Recursive Self-Improving Agents 相关问题",
+        "questions": [
+          "一句话介绍 Path to Recursive Self-Improving Agents"
         ]
       }
     ],
@@ -28,7 +37,7 @@
         "title": "NovaHarness 常见问题",
         "questions": [
           "NovaHarness 主要解决什么问题？",
-          "它如何降低候选改法的评估成本？",
+          "NovaHarness 如何降低候选改法的评估成本？",
           "使用 NovaHarness 必须重新训练基础模型吗？"
         ]
       }

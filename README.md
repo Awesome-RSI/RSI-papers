@@ -115,3 +115,11 @@ python3 scripts/build_pages.py
 生成产物（`papers/`、`data/paper_slugs.json`）已加入 `.gitignore`，由 CI 在部署时重新生成；`sitemap.xml` 保留在仓库中作为基线。更换站点域名时，修改 `scripts/sync_papers.py` 中的 `SITE_URL`。
 
 若使用 `<你的用户名>.github.io` 仓库，站点则发布到 `https://<你的用户名>.github.io/`。
+
+## 更新常见问题
+
+```
+# faqs 目录中更新完对应文件后执行
+python3 ./scripts/sync_faqs.py
+python3 scripts/build_pages.py
+```
