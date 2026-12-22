@@ -74,13 +74,15 @@
     },
     "collection_metadata": {
       "collection": "awesome-rsi",
-      "type": "method"
+      "type": "method",
+      "repository": "https://github.com/Awesome-RSI/awesome-rsi"
     },
     "metadata_sources": [
+      "awesome-rsi",
       "arxiv",
       "pdf"
     ],
-    "extracted_at": "2026-12-22T09:52:26Z",
+    "extracted_at": "2026-12-22T10:58:18Z",
     "warnings": [
       "OpenAlex 查询失败：HTTP 429（请求受限，请稍后重试或配置 API Key）: {\"error\":\"Rate limit exceeded\",\"message\":\"Insufficient budget. This request has no API key, so it counts against the free daily budget shared by everyone on your network's IP address, and that budget is used up ($0 remaining; resets at 18:29 UTC). Use your own key instead: add ?api_key=YOUR_KEY to t",
       "Semantic Scholar 查询失败：HTTP 429（请求受限，请稍后重试或配置 API Key）: {\"message\": \"Too Many Requests. Please wait and try again or apply for a key for higher rate limits. https://www.semanticscholar.org/product/api#api-key-form\", \"code\": \"429\"}",
@@ -100,10 +102,9 @@
       "Yongfeng Zhang"
     ],
     "institutions": [
-      "Rutgers University 2Independent Researcher 3AIOS Foundation",
-      "Rutgers, The State University of New Jersey",
-      "Ant Group (China)",
-      "Salesforce (United States)"
+      "Rutgers University",
+      "Independent Researcher",
+      "AIOS Foundation"
     ],
     "year": 2025,
     "published_at": "2025-02-17T18:36:14Z",
@@ -118,29 +119,17 @@
     "pdf": "https://arxiv.org/pdf/2502.12110v11",
     "research_directions": [
       "Natural Language Processing",
-      "Human-Computer Interaction",
-      "AI-based Problem Solving and Planning"
+      "Human-Computer Interaction"
     ],
     "research_keywords": [
       "Large Language Models",
-      "AI Agents",
-      "LLM agents",
-      "agentic memory",
-      "evolution of memory",
-      "knowledge networks",
-      "memory organization",
-      "dynamic indexing",
-      "knowledge representation",
-      "memory management"
+      "AI Agents"
     ],
     "arxiv_categories": [
       "cs.CL",
       "cs.HC"
     ],
     "arxiv_id": "2502.12110",
-    "citation_count": 2080,
-    "citation_source": "OpenAlex",
-    "citation_checked_at": "2026-12-22T09:39:21Z",
     "github": [
       "https://github.com/WujiangXu/AgenticMemory",
       "https://github.com/WujiangXu/A-mem-sys",
@@ -182,14 +171,20 @@
     },
     "collection_metadata": {
       "collection": "awesome-rsi",
-      "type": "method"
+      "type": "method",
+      "repository": "https://github.com/Awesome-RSI/awesome-rsi"
     },
     "metadata_sources": [
+      "awesome-rsi",
       "arxiv",
-      "pdf",
-      "openalex"
+      "pdf"
     ],
-    "extracted_at": "2026-12-22T09:39:15Z",
+    "extracted_at": "2026-12-22T10:58:18Z",
+    "warnings": [
+      "OpenAlex 查询失败：HTTP 429（请求受限，请稍后重试或配置 API Key）: {\"error\":\"Rate limit exceeded\",\"message\":\"Insufficient budget. This request has no API key, so it counts against the free daily budget shared by everyone on your network's IP address, and that budget is used up ($0 remaining; resets at 18:29 UTC). Use your own key instead: add ?api_key=YOUR_KEY to t",
+      "Semantic Scholar 查询失败：HTTP 429（请求受限，请稍后重试或配置 API Key）: {\"message\": \"Too Many Requests. Please wait and try again or apply for a key for higher rate limits. https://www.semanticscholar.org/product/api#api-key-form\", \"code\": \"429\"}",
+      "引用数暂不可用；可稍后重试，或通过环境变量配置 API Key"
+    ],
     "slug": "a-mem-agentic-memory-for-llm-agents"
   },
   {
@@ -205,8 +200,12 @@
       "Yu Liu"
     ],
     "institutions": [
-      "SIGS, Tsinghua University 2Department of Electronic Engineering, Tsinghua University",
-      "Foshan University 4South China University of Technology †Corresponding author Project code:https://github.com/starsholic/AeroRSI Figure 1.Recursive self-improvement with self-verified repairs.(a) In roundk,π k fails at A and judges its own candidate repairs. From the state before A, each candidate from its sampled actions or rule-based proposals is continued byπ k, and only those it completes are kept. (b) After learning these repairs,π k+1 avoids A and reaches B, a failure concealed by the earlier one at A, where the next round verifies new repairs. (c) Test success rate on TravelUA V; the dashed line is the previous state of the art [1] from the same supervised policy."
+      "Tsinghua University",
+      "Foshan University",
+      "South China University of Technology",
+      "SIGS, Tsinghua University",
+      "Department of Electronic Engineering, Tsinghua University",
+      "South China University of Technology †Corresponding author Project code:https://github.com/starsholic/AeroRSI Figure 1.Recursive self-improvement with self-verified repairs.(a) In roundk,π k fails at A and judges its own candidate repairs."
     ],
     "year": 2026,
     "published_at": "2026-11-18T09:07:04Z",
@@ -272,13 +271,15 @@
     },
     "collection_metadata": {
       "collection": "awesome-rsi",
-      "type": "method"
+      "type": "method",
+      "repository": "https://github.com/Awesome-RSI/awesome-rsi"
     },
     "metadata_sources": [
+      "awesome-rsi",
       "arxiv",
       "pdf"
     ],
-    "extracted_at": "2026-12-22T09:57:59Z",
+    "extracted_at": "2026-12-22T10:58:18Z",
     "warnings": [
       "OpenAlex 查询失败：HTTP 429（请求受限，请稍后重试或配置 API Key）: {\"error\":\"Rate limit exceeded\",\"message\":\"Insufficient budget. This request has no API key, so it counts against the free daily budget shared by everyone on your network's IP address, and that budget is used up ($0 remaining; resets at 18:29 UTC). Use your own key instead: add ?api_key=YOUR_KEY to t",
       "Semantic Scholar 查询失败：HTTP 429（请求受限，请稍后重试或配置 API Key）: {\"message\": \"Too Many Requests. Please wait and try again or apply for a key for higher rate limits. https://www.semanticscholar.org/product/api#api-key-form\", \"code\": \"429\"}",
@@ -303,10 +304,15 @@
       "Anirudh Goyal"
     ],
     "institutions": [
-      "UC Berkeley",
+      "University of California, Berkeley",
       "Meta Superintelligence Labs",
       "University of Washington",
-      "Princeton University AI agents increasingly operate in environments where they can diagnose failures and improve through experience, yet existing evaluations largely measure what an agent can do at a fixed point in time rather than how effectively it learns. Evaluating self-improvement requires answering three questions: does future performance improve and generalize beyond the interactions that enabled learning; how efficiently are new capabilities acquired; and where does the self-improvement process break down? To answer these questions, we study self-improvement in a controlled setting where agents amortize past experience into reusable artifacts that are inherited by future instances. At each checkpoint, we measure performance on training and held-out environment interactions while accounting for learning cost. Weintroduceagent plasticity, theefficiencywithwhichanagentconvertsexperienceintogainsin future held-out performance. Across multiple environments, frontier models exhibit sharply different improvement trajectories despite comparable opportunities to learn. Some achieve substantial and persistent gains, while others remain near or below their initial performance, and gains within the training regime often transfer only partially to out-of-distribution conditions. Endpoint capability and acquisition efficiency also diverge: the agent that ultimately performs best need not be the one that improves most efficiently. Tracing failures through the improvement loop further reveals different candidate bottlenecks. Agents with low plasticity often fail to reuse relevant artifacts, whereas more plastic agents may still fail despite reusing relevant artifacts, pointing to limitations in artifact quality, generalization, or application. Evaluating self-improving agents requires measuring not only what they can do, but how effectively they become better through experience. Correspondence:Harman Singh (harmans@berkeley.edu), Anirudh Goyal (agi@meta.com) 10−1 100 101 102 103 Cumulative learning cost (USD, log scale) 0 20 40 60 80 100Held-out ID score (%) Learning curves: Chess + Go + Hex (mean) Claude Fable 5 Claude Opus 5 GPT-5.6 Sol Claude Opus 4.8 GPT-5.5 GPT-5.6 Luna Saturation point Not saturated Fable 5Opus 55.6 SolOpus 4.8GPT-5.55.6 Luna 0 100 200 300Psat (pp per $1,000) 57 233 298 14 P (not sat.) Psat = 0 Psat (plasticity to saturation) Figure 1 Frontier agents differ widely in how efficiently experience helps them self-improve.(left) Held-out ID (in- distribution environment) score against cumulative learning cost. (right) plasticityP sat, i.e., Held-out ID score gain up to saturation point (solid stars on the left) per unit of learning cost. See Section 3.4."
+      "Princeton University",
+      "Frontier agents differ widely in how efficiently experience helps them self-improve.(left) Held-out ID (in- distribution environment) score against cumulative learning cost. (right) plasticityP sat, i.e., Held-out ID score gain up to saturation point (solid stars on the left) per unit of learning cost. See Section 3.4.",
+      "Opus 55.6 SolOpus 4.8GPT-5.55.6 Luna 0 100 200 300Psat (pp per $1,000) 57 233 298",
+      "P (not sat.) Psat =",
+      "Psat (plasticity to saturation) Figure",
+      "Oct 2026"
     ],
     "year": 2026,
     "published_at": "2026-10-06T17:58:57Z",
@@ -334,9 +340,8 @@
       "cs.AI"
     ],
     "arxiv_id": "2610.08902",
-    "citation_count": 4,
-    "citation_source": "Semantic Scholar",
-    "citation_checked_at": "2026-12-22T09:54:11Z",
+    "citation_count": 0,
+    "citation_source": "awesome-rsi / Semantic Scholar",
     "rsi_taxonomy": {
       "artifact": [
         "Non-parametric",
@@ -353,14 +358,15 @@
     },
     "collection_metadata": {
       "collection": "awesome-rsi",
-      "type": "benchmark"
+      "type": "benchmark",
+      "repository": "https://github.com/Awesome-RSI/awesome-rsi"
     },
     "metadata_sources": [
+      "awesome-rsi",
       "arxiv",
-      "pdf",
-      "semantic_scholar"
+      "pdf"
     ],
-    "extracted_at": "2026-12-22T09:54:04Z",
+    "extracted_at": "2026-12-22T10:58:18Z",
     "warnings": [
       "OpenAlex 查询失败：HTTP 429（请求受限，请稍后重试或配置 API Key）: {\"error\":\"Rate limit exceeded\",\"message\":\"Insufficient budget. This request has no API key, so it counts against the free daily budget shared by everyone on your network's IP address, and that budget is used up ($0 remaining; resets at 18:29 UTC). Use your own key instead: add ?api_key=YOUR_KEY to t"
     ],
@@ -391,23 +397,12 @@
     "url": "https://arxiv.org/abs/2409.07429v1",
     "pdf": "https://arxiv.org/pdf/2409.07429v1",
     "research_directions": [
-      "Natural Language Processing",
-      "Web Data Mining and Analysis"
-    ],
-    "research_keywords": [
-      "WebArena",
-      "long-horizon tasks",
-      "web navigation",
-      "domain generalization",
-      "language model agents"
+      "Natural Language Processing"
     ],
     "arxiv_categories": [
       "cs.CL"
     ],
     "arxiv_id": "2409.07429",
-    "citation_count": 719,
-    "citation_source": "OpenAlex",
-    "citation_checked_at": "2026-12-22T09:39:10Z",
     "github": [
       "https://github.com/zorazrw/agent-workflow-memory"
     ],
@@ -450,16 +445,19 @@
     },
     "collection_metadata": {
       "collection": "awesome-rsi",
-      "type": "method"
+      "type": "method",
+      "repository": "https://github.com/Awesome-RSI/awesome-rsi"
     },
     "metadata_sources": [
+      "awesome-rsi",
       "arxiv",
-      "pdf",
-      "openalex"
+      "pdf"
     ],
-    "extracted_at": "2026-12-22T09:39:04Z",
+    "extracted_at": "2026-12-22T10:58:18Z",
     "warnings": [
-      "未识别到机构；该论文可能未使用编号机构格式，且外部数据库无机构数据"
+      "OpenAlex 查询失败：HTTP 429（请求受限，请稍后重试或配置 API Key）: {\"error\":\"Rate limit exceeded\",\"message\":\"Insufficient budget. This request has no API key, so it counts against the free daily budget shared by everyone on your network's IP address, and that budget is used up ($0 remaining; resets at 18:29 UTC). Use your own key instead: add ?api_key=YOUR_KEY to t",
+      "Semantic Scholar 查询失败：HTTP 429（请求受限，请稍后重试或配置 API Key）: {\"message\": \"Too Many Requests. Please wait and try again or apply for a key for higher rate limits. https://www.semanticscholar.org/product/api#api-key-form\", \"code\": \"429\"}",
+      "引用数暂不可用；可稍后重试，或通过环境变量配置 API Key"
     ],
     "slug": "agent-workflow-memory"
   },
@@ -479,10 +477,14 @@
       "Jiang Bian"
     ],
     "institutions": [
+      "Soochow University",
+      "Microsoft Research Asia",
+      "Peking University",
+      "Stony Brook University",
+      "University of Chicago",
+      "The University of Chicago",
       "School of Computer Science and Technology, Soochow University",
-      "Jiangsu Key Lab of Language Computing, Suzhou 215123, China",
-      "Microsoft Research Asia 4Stony Brook University",
-      "Peking University 6The University of Chicago"
+      "Jiangsu Key Lab of Language Computing, Suzhou 215123, China"
     ],
     "year": 2026,
     "published_at": "2026-04-12T09:35:27Z",
@@ -498,30 +500,20 @@
       "Research Automation"
     ],
     "research_directions": [
-      "Artificial Intelligence",
-      "Reinforcement Learning in Robotics"
+      "Artificial Intelligence"
     ],
     "research_keywords": [
       "Large Language Models",
       "Reinforcement Learning",
       "AI Agents",
-      "AI Safety",
-      "LLM agents",
-      "agentic reinforcement learning",
-      "supervised fine-tuning",
-      "ALFWorld",
-      "online reinforcement learning",
-      "Group Relative Policy Optimization",
-      "model alignment",
-      "benchmark"
+      "AI Safety"
     ],
     "arxiv_categories": [
       "cs.AI"
     ],
     "arxiv_id": "2604.10547",
-    "citation_count": 29,
-    "citation_source": "OpenAlex",
-    "citation_checked_at": "2026-12-22T09:42:22Z",
+    "citation_count": 1,
+    "citation_source": "awesome-rsi / Semantic Scholar",
     "github": [
       "https://github.com/microsoft/RD-Agent"
     ],
@@ -538,14 +530,18 @@
     },
     "collection_metadata": {
       "collection": "awesome-rsi",
-      "type": "benchmark"
+      "type": "benchmark",
+      "repository": "https://github.com/Awesome-RSI/awesome-rsi"
     },
     "metadata_sources": [
+      "awesome-rsi",
       "arxiv",
-      "pdf",
-      "openalex"
+      "pdf"
     ],
-    "extracted_at": "2026-12-22T09:42:15Z",
+    "extracted_at": "2026-12-22T10:58:18Z",
+    "warnings": [
+      "OpenAlex 查询失败：HTTP 429（请求受限，请稍后重试或配置 API Key）: {\"error\":\"Rate limit exceeded\",\"message\":\"Insufficient budget. This request has no API key, so it counts against the free daily budget shared by everyone on your network's IP address, and that budget is used up ($0 remaining; resets at 18:29 UTC). Use your own key instead: add ?api_key=YOUR_KEY to t"
+    ],
     "slug": "agent-2-rl-bench-can-llm-agents-engineer-agentic-rl-post-training"
   },
   {
@@ -567,7 +563,11 @@
       "Kunle Olukotun"
     ],
     "institutions": [
-      "Stanford University 2SambaNova Systems, Inc. 3UC Berkeley"
+      "Stanford University",
+      "SambaNova Systems",
+      "University of California, Berkeley",
+      "SambaNova Systems, Inc.",
+      "UC Berkeley"
     ],
     "year": 2025,
     "published_at": "2025-10-06T09:30:18Z",
@@ -583,20 +583,12 @@
     "research_directions": [
       "Machine Learning",
       "Artificial Intelligence",
-      "Natural Language Processing",
-      "Topic Modeling"
+      "Natural Language Processing"
     ],
     "research_keywords": [
       "Large Language Models",
       "Reasoning",
-      "Self-Evolving Models",
-      "LLM agents",
-      "long-context models",
-      "self-improving systems",
-      "context collapse",
-      "contextual adaptation",
-      "domain-specific reasoning",
-      "agent memory"
+      "Self-Evolving Models"
     ],
     "arxiv_categories": [
       "cs.LG",
@@ -604,9 +596,6 @@
       "cs.CL"
     ],
     "arxiv_id": "2510.04618",
-    "citation_count": 839,
-    "citation_source": "OpenAlex",
-    "citation_checked_at": "2026-12-22T09:40:48Z",
     "github": [
       "https://github.com/ace-agent/ace",
       "https://github.com/suzgunmirac/dynamic-cheatsheet"
@@ -658,14 +647,20 @@
     },
     "collection_metadata": {
       "collection": "awesome-rsi",
-      "type": "method"
+      "type": "method",
+      "repository": "https://github.com/Awesome-RSI/awesome-rsi"
     },
     "metadata_sources": [
+      "awesome-rsi",
       "arxiv",
-      "pdf",
-      "openalex"
+      "pdf"
     ],
-    "extracted_at": "2026-12-22T09:40:41Z",
+    "extracted_at": "2026-12-22T10:58:18Z",
+    "warnings": [
+      "OpenAlex 查询失败：HTTP 429（请求受限，请稍后重试或配置 API Key）: {\"error\":\"Rate limit exceeded\",\"message\":\"Insufficient budget. This request has no API key, so it counts against the free daily budget shared by everyone on your network's IP address, and that budget is used up ($0 remaining; resets at 18:29 UTC). Use your own key instead: add ?api_key=YOUR_KEY to t",
+      "Semantic Scholar 查询失败：HTTP 429（请求受限，请稍后重试或配置 API Key）: {\"message\": \"Too Many Requests. Please wait and try again or apply for a key for higher rate limits. https://www.semanticscholar.org/product/api#api-key-form\", \"code\": \"429\"}",
+      "引用数暂不可用；可稍后重试，或通过环境变量配置 API Key"
+    ],
     "slug": "agentic-context-engineering-evolving-contexts-for-self-improving-language-models"
   },
   {
@@ -685,8 +680,10 @@
       "Yu-Gang Jiang"
     ],
     "institutions": [
-      "Fudan University 2Peking University",
-      "Shanghai Qiji Zhifeng Co., Ltd 4Shanghai Innovation Institute /githubchina-qijizhifeng/agentic-harness-engineering"
+      "Fudan University",
+      "Peking University",
+      "Shanghai Qiji Zhifeng Co., Ltd",
+      "Shanghai Innovation Institute /githubchina-qijizhifeng/agentic-harness-engineering"
     ],
     "year": 2026,
     "published_at": "2026-04-28T16:55:02Z",
@@ -701,27 +698,17 @@
     "pdf": "https://arxiv.org/pdf/2604.25850v5",
     "research_directions": [
       "Natural Language Processing",
-      "Software Engineering",
-      "Software Engineering Research"
+      "Software Engineering"
     ],
     "research_keywords": [
       "Reinforcement Learning",
-      "Self-Evolving Models",
-      "SWE-bench",
-      "observability",
-      "coding agents",
-      "long-term memory",
-      "ACE",
-      "tool use"
+      "Self-Evolving Models"
     ],
     "arxiv_categories": [
       "cs.CL",
       "cs.SE"
     ],
     "arxiv_id": "2604.25850",
-    "citation_count": 269,
-    "citation_source": "OpenAlex",
-    "citation_checked_at": "2026-12-22T09:43:03Z",
     "github": [
       "https://github.com/anthropics/claude-code",
       "https://github.com/nex-agi/NexAU",
@@ -771,14 +758,20 @@
     },
     "collection_metadata": {
       "collection": "awesome-rsi",
-      "type": "method"
+      "type": "method",
+      "repository": "https://github.com/Awesome-RSI/awesome-rsi"
     },
     "metadata_sources": [
+      "awesome-rsi",
       "arxiv",
-      "pdf",
-      "openalex"
+      "pdf"
     ],
-    "extracted_at": "2026-12-22T09:42:57Z",
+    "extracted_at": "2026-12-22T10:58:18Z",
+    "warnings": [
+      "OpenAlex 查询失败：HTTP 429（请求受限，请稍后重试或配置 API Key）: {\"error\":\"Rate limit exceeded\",\"message\":\"Insufficient budget. This request has no API key, so it counts against the free daily budget shared by everyone on your network's IP address, and that budget is used up ($0 remaining; resets at 18:29 UTC). Use your own key instead: add ?api_key=YOUR_KEY to t",
+      "Semantic Scholar 查询失败：HTTP 429（请求受限，请稍后重试或配置 API Key）: {\"message\": \"Too Many Requests. Please wait and try again or apply for a key for higher rate limits. https://www.semanticscholar.org/product/api#api-key-form\", \"code\": \"429\"}",
+      "引用数暂不可用；可稍后重试，或通过环境变量配置 API Key"
+    ],
     "slug": "agentic-harness-engineering-observability-driven-automatic-evolution-of-coding-agent-harnesses"
   },
   {
@@ -797,7 +790,8 @@
       "University of Chinese Academy of Sciences",
       "Microsoft",
       "Institute of Automation, Chinese Academy of Sciences",
-      "Nanjing University"
+      "Nanjing University",
+      "School of Artificial Intelligence, University of Chinese Academy of Sciences2 Microsoft"
     ],
     "year": 2026,
     "published_at": "2026-07-31T17:50:08Z",
@@ -814,25 +808,20 @@
     ],
     "research_directions": [
       "Artificial Intelligence",
-      "Machine Learning",
-      "Data Stream Mining Techniques"
+      "Machine Learning"
     ],
     "research_keywords": [
       "Large Language Models",
       "Self-Evolving Models",
-      "AI Agents",
-      "model capability",
-      "agent evaluation",
-      "LLM agents"
+      "AI Agents"
     ],
     "arxiv_categories": [
       "cs.AI",
       "cs.LG"
     ],
     "arxiv_id": "2608.00155",
-    "citation_count": 10,
-    "citation_source": "OpenAlex",
-    "citation_checked_at": "2026-12-22T09:46:40Z",
+    "citation_count": 0,
+    "citation_source": "awesome-rsi / Semantic Scholar",
     "github": [
       "https://github.com/microsoft/Sico",
       "https://github.com/BerriAI/litellm"
@@ -852,16 +841,17 @@
     },
     "collection_metadata": {
       "collection": "awesome-rsi",
-      "type": "benchmark"
+      "type": "benchmark",
+      "repository": "https://github.com/Awesome-RSI/awesome-rsi"
     },
     "metadata_sources": [
+      "awesome-rsi",
       "arxiv",
-      "pdf",
-      "openalex"
+      "pdf"
     ],
-    "extracted_at": "2026-12-22T09:46:36Z",
+    "extracted_at": "2026-12-22T10:58:18Z",
     "warnings": [
-      "未识别到机构；该论文可能未使用编号机构格式，且外部数据库无机构数据"
+      "OpenAlex 查询失败：HTTP 429（请求受限，请稍后重试或配置 API Key）: {\"error\":\"Rate limit exceeded\",\"message\":\"Insufficient budget. This request has no API key, so it counts against the free daily budget shared by everyone on your network's IP address, and that budget is used up ($0 remaining; resets at 18:29 UTC). Use your own key instead: add ?api_key=YOUR_KEY to t"
     ],
     "slug": "agentstream-how-well-do-self-evolving-llm-agents-perform-under-streaming-tasks"
   },
@@ -877,9 +867,11 @@
       "Haizhao Yang"
     ],
     "institutions": [
+      "The Chinese University of Hong Kong",
+      "University of Maryland",
       "Department of Physics, The Chinese University of Hong Kong, Hong Kong SAR, China",
       "Department of Mathematics, University of Maryland, College Park, MD, USA",
-      "Department of Computer Science, University of Maryland, College Park, MD, USA Contents 1 Introduction 2 2 Related W ork 4 2.1 Axis I: The Unit of Search . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 4 2.2 Axis II: The Verification Regime . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 5 2.3 Axis III: Budget Allocation . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 5 3 Minimal Instance of the Agon Philosophy 5 4 The AgonAlpha System 7 4.1 Problem Formalization . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 7 4.2 The Two-Role Contract . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 7 4.3 Adversarial Verification Protocol . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 7 4.4 Two-Level Budget Allocation . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 8 5 Evaluation and Artifact Release 11 5.1 Protocol . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 11 5.2 Overview . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 11 5.3 Reviewer Interventions (Q2) . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 14 5.4 Allocation and Concurrency (Q3) . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 14 5.5 Artifact Completeness . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 14 6 Discussion and Limitations 14 7 Conclusion 15 Deployment summary 18 ∗Equal contribution."
+      "Department of Computer Science, University of Maryland, College Park, MD, USA Contents"
     ],
     "year": 2026,
     "published_at": "2026-08-04T16:00:35Z",
@@ -896,11 +888,7 @@
       "Artificial Intelligence",
       "Multiagent Systems",
       "q-fin.CP",
-      "q-fin.PM",
-      "Stock Market Forecasting Methods"
-    ],
-    "research_keywords": [
-      "agentic search"
+      "q-fin.PM"
     ],
     "arxiv_categories": [
       "cs.AI",
@@ -909,9 +897,6 @@
       "q-fin.PM"
     ],
     "arxiv_id": "2608.11250",
-    "citation_count": 4,
-    "citation_source": "OpenAlex",
-    "citation_checked_at": "2026-12-22T09:47:50Z",
     "rsi_taxonomy": {
       "artifact": [
         "Non-parametric",
@@ -954,14 +939,20 @@
     },
     "collection_metadata": {
       "collection": "awesome-rsi",
-      "type": "method"
+      "type": "method",
+      "repository": "https://github.com/Awesome-RSI/awesome-rsi"
     },
     "metadata_sources": [
+      "awesome-rsi",
       "arxiv",
-      "pdf",
-      "openalex"
+      "pdf"
     ],
-    "extracted_at": "2026-12-22T09:47:45Z",
+    "extracted_at": "2026-12-22T10:58:18Z",
+    "warnings": [
+      "OpenAlex 查询失败：HTTP 429（请求受限，请稍后重试或配置 API Key）: {\"error\":\"Rate limit exceeded\",\"message\":\"Insufficient budget. This request has no API key, so it counts against the free daily budget shared by everyone on your network's IP address, and that budget is used up ($0 remaining; resets at 18:29 UTC). Use your own key instead: add ?api_key=YOUR_KEY to t",
+      "Semantic Scholar 查询失败：HTTP 429（请求受限，请稍后重试或配置 API Key）: {\"message\": \"Too Many Requests. Please wait and try again or apply for a key for higher rate limits. https://www.semanticscholar.org/product/api#api-key-form\", \"code\": \"429\"}",
+      "引用数暂不可用；可稍后重试，或通过环境变量配置 API Key"
+    ],
     "slug": "agonalpha-autonomous-alpha-discovery-via-prompt-economy-and-scalable-agentic-search"
   },
   {
@@ -976,9 +967,11 @@
       "Qingfu Zhang"
     ],
     "institutions": [
+      "City University of Hong Kong",
+      "Huawei Noah's Ark Lab",
+      "Institute of Advanced Intelligence and Computing, A*STAR",
       "Department of Computer Science, City University of Hong Kong",
-      "Huawei Noah’s Ark Lab",
-      "Institute of Advanced Intelligence and Computing, A*STAR"
+      "Huawei Noah’s Ark Lab"
     ],
     "year": 2026,
     "published_at": "2026-09-14T16:24:27Z",
@@ -1046,13 +1039,15 @@
     },
     "collection_metadata": {
       "collection": "awesome-rsi",
-      "type": "method"
+      "type": "method",
+      "repository": "https://github.com/Awesome-RSI/awesome-rsi"
     },
     "metadata_sources": [
+      "awesome-rsi",
       "arxiv",
       "pdf"
     ],
-    "extracted_at": "2026-12-22T09:51:10Z",
+    "extracted_at": "2026-12-22T10:58:18Z",
     "warnings": [
       "OpenAlex 查询失败：HTTP 429（请求受限，请稍后重试或配置 API Key）: {\"error\":\"Rate limit exceeded\",\"message\":\"Insufficient budget. This request has no API key, so it counts against the free daily budget shared by everyone on your network's IP address, and that budget is used up ($0 remaining; resets at 18:29 UTC). Use your own key instead: add ?api_key=YOUR_KEY to t",
       "Semantic Scholar 查询失败：HTTP 429（请求受限，请稍后重试或配置 API Key）: {\"message\": \"Too Many Requests. Please wait and try again or apply for a key for higher rate limits. https://www.semanticscholar.org/product/api#api-key-form\", \"code\": \"429\"}",
@@ -1137,18 +1132,19 @@
     },
     "collection_metadata": {
       "collection": "awesome-rsi",
-      "type": "method"
+      "type": "method",
+      "repository": "https://github.com/Awesome-RSI/awesome-rsi"
     },
     "metadata_sources": [
+      "awesome-rsi",
       "arxiv",
       "pdf"
     ],
-    "extracted_at": "2026-12-22T09:50:58Z",
+    "extracted_at": "2026-12-22T10:58:18Z",
     "warnings": [
       "OpenAlex 查询失败：HTTP 429（请求受限，请稍后重试或配置 API Key）: {\"error\":\"Rate limit exceeded\",\"message\":\"Insufficient budget. This request has no API key, so it counts against the free daily budget shared by everyone on your network's IP address, and that budget is used up ($0 remaining; resets at 18:29 UTC). Use your own key instead: add ?api_key=YOUR_KEY to t",
       "Semantic Scholar 查询失败：HTTP 429（请求受限，请稍后重试或配置 API Key）: {\"message\": \"Too Many Requests. Please wait and try again or apply for a key for higher rate limits. https://www.semanticscholar.org/product/api#api-key-form\", \"code\": \"429\"}",
-      "引用数暂不可用；可稍后重试，或通过环境变量配置 API Key",
-      "未识别到机构；该论文可能未使用编号机构格式，且外部数据库无机构数据"
+      "引用数暂不可用；可稍后重试，或通过环境变量配置 API Key"
     ],
     "slug": "anchorgui-asymmetric-memory-for-dual-scale-learning-in-gui-navigation"
   },
@@ -1182,6 +1178,7 @@
       "ByteDance Seed",
       "Singapore University of Technology and Design",
       "M-A-P",
+      "TokenWave.AI",
       "TokenWave.AI Full author list in Contributions"
     ],
     "year": 2026,
@@ -1226,17 +1223,17 @@
     },
     "collection_metadata": {
       "collection": "awesome-rsi",
-      "type": "benchmark"
+      "type": "benchmark",
+      "repository": "https://github.com/Awesome-RSI/awesome-rsi"
     },
     "metadata_sources": [
+      "awesome-rsi",
       "arxiv",
       "pdf"
     ],
-    "extracted_at": "2026-12-22T09:49:10Z",
+    "extracted_at": "2026-12-22T10:58:18Z",
     "warnings": [
-      "OpenAlex 查询失败：HTTP 429（请求受限，请稍后重试或配置 API Key）: {\"error\":\"Rate limit exceeded\",\"message\":\"Insufficient budget. This request has no API key, so it counts against the free daily budget shared by everyone on your network's IP address, and that budget is used up ($0 remaining; resets at 18:29 UTC). Use your own key instead: add ?api_key=YOUR_KEY to t",
-      "Semantic Scholar 查询失败：HTTP 429（请求受限，请稍后重试或配置 API Key）: {\"message\": \"Too Many Requests. Please wait and try again or apply for a key for higher rate limits. https://www.semanticscholar.org/product/api#api-key-form\", \"code\": \"429\"}",
-      "引用数暂不可用；可稍后重试，或通过环境变量配置 API Key"
+      "OpenAlex 查询失败：HTTP 429（请求受限，请稍后重试或配置 API Key）: {\"error\":\"Rate limit exceeded\",\"message\":\"Insufficient budget. This request has no API key, so it counts against the free daily budget shared by everyone on your network's IP address, and that budget is used up ($0 remaining; resets at 18:29 UTC). Use your own key instead: add ?api_key=YOUR_KEY to t"
     ],
     "slug": "aspire-can-models-self-evolve-from-vague-goals"
   },
@@ -1265,9 +1262,26 @@
       "Zichen Chen"
     ],
     "institutions": [
-      "University of Washington 2Stanford University 3UCSB 4UCSD 5University of Notre Dame",
-      "Princeton University 7NUS 8University of Waterloo 9MIT 10NVIDIA 11Bake AI 12Google",
-      "MIT-IBM Computing Research Lab 14Independent Researcher ∗Equal contribution. ✉ Corresponding author."
+      "University of Washington",
+      "Stanford University",
+      "University of California, Santa Barbara",
+      "University of California, San Diego",
+      "University of Notre Dame",
+      "Princeton University",
+      "National University of Singapore",
+      "University of Waterloo",
+      "Massachusetts Institute of Technology",
+      "NVIDIA",
+      "Bake AI",
+      "Google",
+      "MIT–IBM Watson AI Lab",
+      "Independent Researcher",
+      "MIT",
+      "UCSB",
+      "UCSD",
+      "NUS",
+      "MIT-IBM Computing Research Lab",
+      "Independent Researcher ∗Equal contribution. ✉ Corresponding author."
     ],
     "year": 2026,
     "published_at": "2026-06-03T16:36:54Z",
@@ -1283,27 +1297,15 @@
     ],
     "research_directions": [
       "Artificial Intelligence",
-      "Machine Learning",
-      "AI-based Problem Solving and Planning"
-    ],
-    "research_keywords": [
-      "long-horizon agents",
-      "closed-loop optimization",
-      "system optimization",
-      "iterative improvement",
-      "model development",
-      "autonomous agents",
-      "frontier models",
-      "Claude Opus"
+      "Machine Learning"
     ],
     "arxiv_categories": [
       "cs.AI",
       "cs.LG"
     ],
     "arxiv_id": "2606.05080",
-    "citation_count": 34,
-    "citation_source": "OpenAlex",
-    "citation_checked_at": "2026-12-22T09:44:47Z",
+    "citation_count": 2,
+    "citation_source": "awesome-rsi / Semantic Scholar",
     "github": [
       "https://github.com/harbor-framework/harbor",
       "https://github.com/MoonshotAI/Kimi-K2.5",
@@ -1324,14 +1326,18 @@
     },
     "collection_metadata": {
       "collection": "awesome-rsi",
-      "type": "benchmark"
+      "type": "benchmark",
+      "repository": "https://github.com/Awesome-RSI/awesome-rsi"
     },
     "metadata_sources": [
+      "awesome-rsi",
       "arxiv",
-      "pdf",
-      "openalex"
+      "pdf"
     ],
-    "extracted_at": "2026-12-22T09:44:40Z",
+    "extracted_at": "2026-12-22T10:58:18Z",
+    "warnings": [
+      "OpenAlex 查询失败：HTTP 429（请求受限，请稍后重试或配置 API Key）: {\"error\":\"Rate limit exceeded\",\"message\":\"Insufficient budget. This request has no API key, so it counts against the free daily budget shared by everyone on your network's IP address, and that budget is used up ($0 remaining; resets at 18:29 UTC). Use your own key instead: add ?api_key=YOUR_KEY to t"
+    ],
     "slug": "autolab-can-frontier-models-solve-long-horizon-auto-research-and-engineering-tasks"
   },
   {
@@ -1345,6 +1351,8 @@
       "Haizhao Yang"
     ],
     "institutions": [
+      "University of Maryland",
+      "The Chinese University of Hong Kong",
       "Department of Mathematics, University of Maryland, College Park, MD, USA",
       "The Chinese University of Hong Kong, Hong Kong SAR, China"
     ],
@@ -1363,12 +1371,10 @@
       "Symbolic Computation",
       "Artificial Intelligence",
       "Machine Learning",
-      "math.NA",
-      "Evolutionary Algorithms and Applications"
+      "math.NA"
     ],
     "research_keywords": [
-      "Reasoning",
-      "symbolic regression"
+      "Reasoning"
     ],
     "arxiv_categories": [
       "cs.SC",
@@ -1377,9 +1383,6 @@
       "math.NA"
     ],
     "arxiv_id": "2608.16876",
-    "citation_count": 2,
-    "citation_source": "OpenAlex",
-    "citation_checked_at": "2026-12-22T09:48:10Z",
     "github": [
       "https://github.com/AutoResearch-Factory/AutoSR"
     ],
@@ -1424,14 +1427,20 @@
     },
     "collection_metadata": {
       "collection": "awesome-rsi",
-      "type": "method"
+      "type": "method",
+      "repository": "https://github.com/Awesome-RSI/awesome-rsi"
     },
     "metadata_sources": [
+      "awesome-rsi",
       "arxiv",
-      "pdf",
-      "openalex"
+      "pdf"
     ],
-    "extracted_at": "2026-12-22T09:48:06Z",
+    "extracted_at": "2026-12-22T10:58:18Z",
+    "warnings": [
+      "OpenAlex 查询失败：HTTP 429（请求受限，请稍后重试或配置 API Key）: {\"error\":\"Rate limit exceeded\",\"message\":\"Insufficient budget. This request has no API key, so it counts against the free daily budget shared by everyone on your network's IP address, and that budget is used up ($0 remaining; resets at 18:29 UTC). Use your own key instead: add ?api_key=YOUR_KEY to t",
+      "Semantic Scholar 查询失败：HTTP 429（请求受限，请稍后重试或配置 API Key）: {\"message\": \"Too Many Requests. Please wait and try again or apply for a key for higher rate limits. https://www.semanticscholar.org/product/api#api-key-form\", \"code\": \"429\"}",
+      "引用数暂不可用；可稍后重试，或通过环境变量配置 API Key"
+    ],
     "slug": "autosr-automatic-symbolic-regression-by-searching-research-states"
   },
   {
@@ -1515,13 +1524,15 @@
     },
     "collection_metadata": {
       "collection": "awesome-rsi",
-      "type": "method"
+      "type": "method",
+      "repository": "https://github.com/Awesome-RSI/awesome-rsi"
     },
     "metadata_sources": [
+      "awesome-rsi",
       "arxiv",
       "pdf"
     ],
-    "extracted_at": "2026-12-22T09:59:47Z",
+    "extracted_at": "2026-12-22T10:58:18Z",
     "warnings": [
       "OpenAlex 查询失败：HTTP 429（请求受限，请稍后重试或配置 API Key）: {\"error\":\"Rate limit exceeded\",\"message\":\"Insufficient budget. This request has no API key, so it counts against the free daily budget shared by everyone on your network's IP address, and that budget is used up ($0 remaining; resets at 18:29 UTC). Use your own key instead: add ?api_key=YOUR_KEY to t",
       "Semantic Scholar 查询失败：HTTP 429（请求受限，请稍后重试或配置 API Key）: {\"message\": \"Too Many Requests. Please wait and try again or apply for a key for higher rate limits. https://www.semanticscholar.org/product/api#api-key-form\", \"code\": \"429\"}",
@@ -1555,7 +1566,10 @@
       "East China Normal University",
       "Shanghai AI Laboratory",
       "The Chinese University of Hong Kong",
-      "Fudan University"
+      "Fudan University",
+      "School of Computer Science and Technology, East China Normal University, Shanghai",
+      "The Chinese University of HongKong",
+      "Fudan University {jzhou, qchen, lhe}@cs.ecnu.edu.cn, rzheng20@fudan.edu.cn, kausal@stu.ecnu.edu.cn"
     ],
     "year": 2025,
     "published_at": "2025-08-26T13:04:28Z",
@@ -1607,18 +1621,17 @@
     },
     "collection_metadata": {
       "collection": "awesome-rsi",
-      "type": "benchmark"
+      "type": "benchmark",
+      "repository": "https://github.com/Awesome-RSI/awesome-rsi"
     },
     "metadata_sources": [
+      "awesome-rsi",
       "arxiv",
       "pdf"
     ],
-    "extracted_at": "2026-12-22T09:40:23Z",
+    "extracted_at": "2026-12-22T10:58:18Z",
     "warnings": [
-      "OpenAlex 未找到标题和 arXiv ID 精确匹配的记录",
-      "Semantic Scholar 查询失败：HTTP 429（请求受限，请稍后重试或配置 API Key）: {\"message\": \"Too Many Requests. Please wait and try again or apply for a key for higher rate limits. https://www.semanticscholar.org/product/api#api-key-form\", \"code\": \"429\"}",
-      "引用数暂不可用；可稍后重试，或通过环境变量配置 API Key",
-      "未识别到机构；该论文可能未使用编号机构格式，且外部数据库无机构数据"
+      "OpenAlex 查询失败：HTTP 429（请求受限，请稍后重试或配置 API Key）: {\"error\":\"Rate limit exceeded\",\"message\":\"Insufficient budget. This request has no API key, so it counts against the free daily budget shared by everyone on your network's IP address, and that budget is used up ($0 remaining; resets at 18:29 UTC). Use your own key instead: add ?api_key=YOUR_KEY to t"
     ],
     "slug": "building-self-evolving-agents-via-experience-driven-lifelong-learning-a-framework-and-benchmark"
   },
@@ -1638,9 +1651,9 @@
     "institutions": [
       "Virginia Tech",
       "University of Illinois Urbana-Champaign",
-      "University of Wisconsin-Madison",
+      "University of Wisconsin–Madison",
       "University of California, Berkeley",
-      "University of Wisconsin–Madison"
+      "University of Wisconsin-Madison"
     ],
     "year": 2026,
     "published_at": "2026-06-02T22:26:53Z",
@@ -1660,16 +1673,12 @@
       "Natural Language Processing",
       "Computer Vision and Pattern Recognition",
       "Emerging Technologies",
-      "Machine Learning",
-      "Machine Learning and Data Classification"
+      "Machine Learning"
     ],
     "research_keywords": [
       "Multimodal Learning",
       "Parameter-Efficient Fine-Tuning",
-      "Instruction Tuning",
-      "coding agents",
-      "training data selection",
-      "data curation"
+      "Instruction Tuning"
     ],
     "arxiv_categories": [
       "cs.AI",
@@ -1679,9 +1688,8 @@
       "cs.LG"
     ],
     "arxiv_id": "2606.04261",
-    "citation_count": 14,
-    "citation_source": "OpenAlex",
-    "citation_checked_at": "2026-12-22T09:44:30Z",
+    "citation_count": 2,
+    "citation_source": "awesome-rsi / Semantic Scholar",
     "github": [
       "https://github.com/karpathy/autoresearch",
       "https://github.com/tatsu-lab/stanford_alpaca",
@@ -1704,14 +1712,18 @@
     },
     "collection_metadata": {
       "collection": "awesome-rsi",
-      "type": "benchmark"
+      "type": "benchmark",
+      "repository": "https://github.com/Awesome-RSI/awesome-rsi"
     },
     "metadata_sources": [
+      "awesome-rsi",
       "arxiv",
-      "pdf",
-      "openalex"
+      "pdf"
     ],
-    "extracted_at": "2026-12-22T09:44:24Z",
+    "extracted_at": "2026-12-22T10:58:18Z",
+    "warnings": [
+      "OpenAlex 查询失败：HTTP 429（请求受限，请稍后重试或配置 API Key）: {\"error\":\"Rate limit exceeded\",\"message\":\"Insufficient budget. This request has no API key, so it counts against the free daily budget shared by everyone on your network's IP address, and that budget is used up ($0 remaining; resets at 18:29 UTC). Use your own key instead: add ?api_key=YOUR_KEY to t"
+    ],
     "slug": "can-generalist-agents-automate-data-curation"
   },
   {
@@ -1730,10 +1742,11 @@
       "Xiaodong Shi"
     ],
     "institutions": [
-      "Institute of Artificial Intelligence, Xiamen University",
-      "Key Laboratory of Digital Protection and Intelligent Processing of Intangible Cultural Heritage of Fujian and Taiwan (Xiamen University), Ministry of Culture and Tourism",
+      "Xiamen University",
       "Zhejiang University",
-      "Alibaba Group"
+      "Alibaba Group",
+      "Institute of Artificial Intelligence, Xiamen University",
+      "Key Laboratory of Digital Protection and Intelligent Processing of Intangible Cultural Heritage of Fujian and Taiwan (Xiamen University), Ministry of Culture and Tourism"
     ],
     "year": 2026,
     "published_at": "2026-09-02T03:59:21Z",
@@ -1800,13 +1813,15 @@
     },
     "collection_metadata": {
       "collection": "awesome-rsi",
-      "type": "method"
+      "type": "method",
+      "repository": "https://github.com/Awesome-RSI/awesome-rsi"
     },
     "metadata_sources": [
+      "awesome-rsi",
       "arxiv",
       "pdf"
     ],
-    "extracted_at": "2026-12-22T09:49:37Z",
+    "extracted_at": "2026-12-22T10:58:18Z",
     "warnings": [
       "OpenAlex 查询失败：HTTP 429（请求受限，请稍后重试或配置 API Key）: {\"error\":\"Rate limit exceeded\",\"message\":\"Insufficient budget. This request has no API key, so it counts against the free daily budget shared by everyone on your network's IP address, and that budget is used up ($0 remaining; resets at 18:29 UTC). Use your own key instead: add ?api_key=YOUR_KEY to t",
       "Semantic Scholar 查询失败：HTTP 429（请求受限，请稍后重试或配置 API Key）: {\"message\": \"Too Many Requests. Please wait and try again or apply for a key for higher rate limits. https://www.semanticscholar.org/product/api#api-key-form\", \"code\": \"429\"}",
@@ -1830,7 +1845,8 @@
     ],
     "institutions": [
       "The Chinese University of Hong Kong, Shenzhen",
-      "Tianjin University 3The Hong Kong University of Science and Technology (Guangzhou)",
+      "Tianjin University",
+      "The Hong Kong University of Science and Technology (Guangzhou)",
       "National University of Singapore"
     ],
     "year": 2026,
@@ -1896,13 +1912,15 @@
     },
     "collection_metadata": {
       "collection": "awesome-rsi",
-      "type": "method"
+      "type": "method",
+      "repository": "https://github.com/Awesome-RSI/awesome-rsi"
     },
     "metadata_sources": [
+      "awesome-rsi",
       "arxiv",
       "pdf"
     ],
-    "extracted_at": "2026-12-22T09:50:36Z",
+    "extracted_at": "2026-12-22T10:58:18Z",
     "warnings": [
       "OpenAlex 查询失败：HTTP 429（请求受限，请稍后重试或配置 API Key）: {\"error\":\"Rate limit exceeded\",\"message\":\"Insufficient budget. This request has no API key, so it counts against the free daily budget shared by everyone on your network's IP address, and that budget is used up ($0 remaining; resets at 18:29 UTC). Use your own key instead: add ?api_key=YOUR_KEY to t",
       "Semantic Scholar 查询失败：HTTP 429（请求受限，请稍后重试或配置 API Key）: {\"message\": \"Too Many Requests. Please wait and try again or apply for a key for higher rate limits. https://www.semanticscholar.org/product/api#api-key-form\", \"code\": \"429\"}",
@@ -1988,18 +2006,19 @@
     },
     "collection_metadata": {
       "collection": "awesome-rsi",
-      "type": "method"
+      "type": "method",
+      "repository": "https://github.com/Awesome-RSI/awesome-rsi"
     },
     "metadata_sources": [
+      "awesome-rsi",
       "arxiv",
       "pdf"
     ],
-    "extracted_at": "2026-12-22T09:50:28Z",
+    "extracted_at": "2026-12-22T10:58:18Z",
     "warnings": [
       "OpenAlex 查询失败：HTTP 429（请求受限，请稍后重试或配置 API Key）: {\"error\":\"Rate limit exceeded\",\"message\":\"Insufficient budget. This request has no API key, so it counts against the free daily budget shared by everyone on your network's IP address, and that budget is used up ($0 remaining; resets at 18:29 UTC). Use your own key instead: add ?api_key=YOUR_KEY to t",
       "Semantic Scholar 查询失败：HTTP 429（请求受限，请稍后重试或配置 API Key）: {\"message\": \"Too Many Requests. Please wait and try again or apply for a key for higher rate limits. https://www.semanticscholar.org/product/api#api-key-form\", \"code\": \"429\"}",
-      "引用数暂不可用；可稍后重试，或通过环境变量配置 API Key",
-      "未识别到机构；该论文可能未使用编号机构格式，且外部数据库无机构数据"
+      "引用数暂不可用；可稍后重试，或通过环境变量配置 API Key"
     ],
     "slug": "code-to-harness-distilling-black-box-optimizers-from-self-play"
   },
@@ -2019,6 +2038,7 @@
     ],
     "institutions": [
       "East China Normal University",
+      "China University of Geosciences",
       "China University of Geoscience"
     ],
     "year": 2026,
@@ -2092,13 +2112,15 @@
     },
     "collection_metadata": {
       "collection": "awesome-rsi",
-      "type": "method"
+      "type": "method",
+      "repository": "https://github.com/Awesome-RSI/awesome-rsi"
     },
     "metadata_sources": [
+      "awesome-rsi",
       "arxiv",
       "pdf"
     ],
-    "extracted_at": "2026-12-22T09:55:55Z",
+    "extracted_at": "2026-12-22T10:58:18Z",
     "warnings": [
       "OpenAlex 查询失败：HTTP 429（请求受限，请稍后重试或配置 API Key）: {\"error\":\"Rate limit exceeded\",\"message\":\"Insufficient budget. This request has no API key, so it counts against the free daily budget shared by everyone on your network's IP address, and that budget is used up ($0 remaining; resets at 18:29 UTC). Use your own key instead: add ?api_key=YOUR_KEY to t",
       "Semantic Scholar 查询失败：HTTP 429（请求受限，请稍后重试或配置 API Key）: {\"message\": \"Too Many Requests. Please wait and try again or apply for a key for higher rate limits. https://www.semanticscholar.org/product/api#api-key-form\", \"code\": \"429\"}",
@@ -2120,7 +2142,10 @@
       "Kiran Vodrahalli"
     ],
     "institutions": [
-      "Princeton University 2ARISE Foundation 3Google DeepMind ∗Equal contribution."
+      "Princeton University",
+      "ARISE Foundation",
+      "Google DeepMind",
+      "Google DeepMind ∗Equal contribution."
     ],
     "year": 2026,
     "published_at": "2026-05-11T05:21:33Z",
@@ -2135,28 +2160,16 @@
     "pdf": "https://arxiv.org/pdf/2605.09998v1",
     "research_directions": [
       "Machine Learning",
-      "Artificial Intelligence",
-      "Reinforcement Learning in Robotics"
+      "Artificial Intelligence"
     ],
     "research_keywords": [
-      "Self-Evolving Models",
-      "long-horizon decision-making",
-      "online adaptation",
-      "partial observability",
-      "self-improving agents",
-      "prompt optimization",
-      "embodied agents",
-      "Pokémon games",
-      "Claude Code"
+      "Self-Evolving Models"
     ],
     "arxiv_categories": [
       "cs.LG",
       "cs.AI"
     ],
     "arxiv_id": "2605.09998",
-    "citation_count": 101,
-    "citation_source": "OpenAlex",
-    "citation_checked_at": "2026-12-22T09:43:31Z",
     "github": [
       "https://github.com/NousResearch/hermes-agent",
       "https://github.com/psteinb/openclaw"
@@ -2204,14 +2217,20 @@
     },
     "collection_metadata": {
       "collection": "awesome-rsi",
-      "type": "method"
+      "type": "method",
+      "repository": "https://github.com/Awesome-RSI/awesome-rsi"
     },
     "metadata_sources": [
+      "awesome-rsi",
       "arxiv",
-      "pdf",
-      "openalex"
+      "pdf"
     ],
-    "extracted_at": "2026-12-22T09:43:22Z",
+    "extracted_at": "2026-12-22T10:58:18Z",
+    "warnings": [
+      "OpenAlex 查询失败：HTTP 429（请求受限，请稍后重试或配置 API Key）: {\"error\":\"Rate limit exceeded\",\"message\":\"Insufficient budget. This request has no API key, so it counts against the free daily budget shared by everyone on your network's IP address, and that budget is used up ($0 remaining; resets at 18:29 UTC). Use your own key instead: add ?api_key=YOUR_KEY to t",
+      "Semantic Scholar 查询失败：HTTP 429（请求受限，请稍后重试或配置 API Key）: {\"message\": \"Too Many Requests. Please wait and try again or apply for a key for higher rate limits. https://www.semanticscholar.org/product/api#api-key-form\", \"code\": \"429\"}",
+      "引用数暂不可用；可稍后重试，或通过环境变量配置 API Key"
+    ],
     "slug": "continual-harness-online-adaptation-for-self-improving-foundation-agents"
   },
   {
@@ -2249,28 +2268,18 @@
     ],
     "research_directions": [
       "Artificial Intelligence",
-      "Natural Language Processing",
-      "Domain Adaptation and Few-Shot Learning"
+      "Natural Language Processing"
     ],
     "research_keywords": [
-      "Large Language Models",
-      "continual learning",
-      "in-context learning",
-      "memory systems",
-      "knowledge reuse",
-      "database queries",
-      "LLM agents",
-      "demand forecasting",
-      "overfitting"
+      "Large Language Models"
     ],
     "arxiv_categories": [
       "cs.AI",
       "cs.CL"
     ],
     "arxiv_id": "2606.05661",
-    "citation_count": 46,
-    "citation_source": "OpenAlex",
-    "citation_checked_at": "2026-12-22T09:44:53Z",
+    "citation_count": 3,
+    "citation_source": "awesome-rsi / Semantic Scholar",
     "rsi_taxonomy": {
       "artifact": [
         "Non-parametric",
@@ -2285,16 +2294,17 @@
     },
     "collection_metadata": {
       "collection": "awesome-rsi",
-      "type": "benchmark"
+      "type": "benchmark",
+      "repository": "https://github.com/Awesome-RSI/awesome-rsi"
     },
     "metadata_sources": [
+      "awesome-rsi",
       "arxiv",
-      "pdf",
-      "openalex"
+      "pdf"
     ],
-    "extracted_at": "2026-12-22T09:44:47Z",
+    "extracted_at": "2026-12-22T10:58:18Z",
     "warnings": [
-      "未识别到机构；该论文可能未使用编号机构格式，且外部数据库无机构数据"
+      "OpenAlex 查询失败：HTTP 429（请求受限，请稍后重试或配置 API Key）: {\"error\":\"Rate limit exceeded\",\"message\":\"Insufficient budget. This request has no API key, so it counts against the free daily budget shared by everyone on your network's IP address, and that budget is used up ($0 remaining; resets at 18:29 UTC). Use your own key instead: add ?api_key=YOUR_KEY to t"
     ],
     "slug": "continual-learning-bench-evaluating-frontier-ai-systems-in-real-world-stateful-environments"
   },
@@ -2312,8 +2322,9 @@
       "Muhan Zhang"
     ],
     "institutions": [
-      "Institute for Artiﬁcial Intelligence, Peking University",
-      "Beijing Institute for General Artiﬁcial Intelligence"
+      "Peking University",
+      "Beijing Institute for General Artificial Intelligence",
+      "Institute for Artiﬁcial Intelligence, Peking University"
     ],
     "year": 2026,
     "published_at": "2026-08-04T16:15:02Z",
@@ -2331,20 +2342,11 @@
     "research_directions": [
       "Artificial Intelligence",
       "Natural Language Processing",
-      "Machine Learning",
-      "AI-based Problem Solving and Planning"
+      "Machine Learning"
     ],
     "research_keywords": [
       "Large Language Models",
-      "AI Agents",
-      "GPT-4o",
-      "LLM agents",
-      "skill transfer",
-      "in-context learning",
-      "skill retention",
-      "skill library",
-      "skill evolution",
-      "context retention"
+      "AI Agents"
     ],
     "arxiv_categories": [
       "cs.AI",
@@ -2352,9 +2354,8 @@
       "cs.LG"
     ],
     "arxiv_id": "2608.03874",
-    "citation_count": 20,
-    "citation_source": "OpenAlex",
-    "citation_checked_at": "2026-12-22T09:46:58Z",
+    "citation_count": 0,
+    "citation_source": "awesome-rsi / Semantic Scholar",
     "github": [
       "https://github.com/anthropics/claude-code",
       "https://github.com/project-numina/aimo-progress-prize](https:",
@@ -2376,14 +2377,18 @@
     },
     "collection_metadata": {
       "collection": "awesome-rsi",
-      "type": "benchmark"
+      "type": "benchmark",
+      "repository": "https://github.com/Awesome-RSI/awesome-rsi"
     },
     "metadata_sources": [
+      "awesome-rsi",
       "arxiv",
-      "pdf",
-      "openalex"
+      "pdf"
     ],
-    "extracted_at": "2026-12-22T09:46:52Z",
+    "extracted_at": "2026-12-22T10:58:18Z",
+    "warnings": [
+      "OpenAlex 查询失败：HTTP 429（请求受限，请稍后重试或配置 API Key）: {\"error\":\"Rate limit exceeded\",\"message\":\"Insufficient budget. This request has no API key, so it counts against the free daily budget shared by everyone on your network's IP address, and that budget is used up ($0 remaining; resets at 18:29 UTC). Use your own key instead: add ?api_key=YOUR_KEY to t"
+    ],
     "slug": "continualskillbench-can-llm-agents-truly-evolve-their-capabilities"
   },
   {
@@ -2426,7 +2431,9 @@
       "Peking University",
       "Institute of Software, Chinese Academy of Sciences",
       "University of Hong Kong",
-      "The Chinese University of Hong Kong, Shenzhen"
+      "The Chinese University of Hong Kong, Shenzhen",
+      "Nanyang Technological University, Singapore4 Peking University",
+      "The University of Hong Kong"
     ],
     "year": 2024,
     "published_at": "2024-03-05T18:22:29Z",
@@ -2436,26 +2443,15 @@
     "publication_status": "accepted",
     "abstract": "Despite the success in specific scenarios, existing foundation agents still struggle to generalize across various virtual scenarios, mainly due to the dramatically different encapsulations of environments with manually designed observation and action spaces. To handle this issue, we propose the General Computer Control (GCC) setting to restrict foundation agents to interact with software through the most unified and standardized interface, i.e., using screenshots as input and keyboard and mouse actions as output. We introduce Cradle, a modular and flexible LMM-powered framework, as a preliminary attempt towards GCC. Enhanced by six key modules, Cradle can understand input screenshots and output executable code for low-level keyboard and mouse control after high-level planning, so that Cradle can interact with any software and complete long-horizon complex tasks without relying on any built-in APIs. Experimental results show that Cradle exhibits remarkable generalizability and impressive performance across four previously unexplored commercial video games, five software applications, and a comprehensive benchmark, OSWorld. Cradle is the first to enable foundation agents to follow the main storyline and complete 40-minute-long real missions in the complex AAA game Red Dead Redemption 2 (RDR2). Cradle can also create a city of a thousand people in Cities: Skylines, farm and harvest parsnips in Stardew Valley, and trade and bargain with a maximal weekly total profit of 87% in Dealer's Life 2. Cradle can not only operate daily software, like Chrome, Outlook, and Feishu, but also edit images and videos using Meitu and CapCut. Cradle greatly extends the reach of foundation agents by enabling the easy conversion of any software, especially complex games, into benchmarks to evaluate agents' various abilities and facilitate further data collection, thus paving the way for generalist agents.",
     "summary": "A long-horizon computer-control agent that records observations and reflections, creates executable skills when reusable procedures emerge, and recalls them during later interaction.",
-    "doi": "10.48550/arxiv.2403.03186",
     "url": "https://arxiv.org/abs/2403.03186v3",
     "pdf": "https://arxiv.org/pdf/2403.03186v3",
     "research_directions": [
-      "Artificial Intelligence",
-      "AI-based Problem Solving and Planning"
-    ],
-    "research_keywords": [
-      "Stardew Valley",
-      "large language models",
-      "Red Dead Redemption 2",
-      "Cities: Skylines"
+      "Artificial Intelligence"
     ],
     "arxiv_categories": [
       "cs.AI"
     ],
     "arxiv_id": "2403.03186",
-    "citation_count": 253,
-    "citation_source": "OpenAlex",
-    "citation_checked_at": "2026-12-22T09:39:04Z",
     "github": [
       "https://github.com/learncodebygaming/pydirectinput",
       "https://github.com/BAAI-Agents/Cradle",
@@ -2500,16 +2496,19 @@
     },
     "collection_metadata": {
       "collection": "awesome-rsi",
-      "type": "method"
+      "type": "method",
+      "repository": "https://github.com/Awesome-RSI/awesome-rsi"
     },
     "metadata_sources": [
+      "awesome-rsi",
       "arxiv",
-      "pdf",
-      "openalex"
+      "pdf"
     ],
-    "extracted_at": "2026-12-22T09:38:50Z",
+    "extracted_at": "2026-12-22T10:58:18Z",
     "warnings": [
-      "未识别到机构；该论文可能未使用编号机构格式，且外部数据库无机构数据"
+      "OpenAlex 查询失败：HTTP 429（请求受限，请稍后重试或配置 API Key）: {\"error\":\"Rate limit exceeded\",\"message\":\"Insufficient budget. This request has no API key, so it counts against the free daily budget shared by everyone on your network's IP address, and that budget is used up ($0 remaining; resets at 18:29 UTC). Use your own key instead: add ?api_key=YOUR_KEY to t",
+      "Semantic Scholar 查询失败：HTTP 429（请求受限，请稍后重试或配置 API Key）: {\"message\": \"Too Many Requests. Please wait and try again or apply for a key for higher rate limits. https://www.semanticscholar.org/product/api#api-key-form\", \"code\": \"429\"}",
+      "引用数暂不可用；可稍后重试，或通过环境变量配置 API Key"
     ],
     "slug": "cradle-empowering-foundation-agents-towards-general-computer-control"
   },
@@ -2541,11 +2540,16 @@
       "Shaoshuai Li"
     ],
     "institutions": [
+      "BGI Research",
+      "University of Chinese Academy of Sciences",
+      "Zhongguancun Academy",
+      "Capital Medical University",
       "BGIResearch",
       "UniversityoftheChineseAcademyofSciences",
       "ZhongguancunAcademy",
       "DepartmentofCardiacSurgery,BeijingAnzhenHospital,CapitalMedicalUniversity",
-      "BeijingInstituteofBrainDisorders,CapitalMedicalUniversity"
+      "BeijingInstituteofBrainDisorders,CapitalMedicalUniversity",
+      "Dec 2026"
     ],
     "year": 2026,
     "published_at": "2026-11-27T14:09:28Z",
@@ -2624,13 +2628,15 @@
     },
     "collection_metadata": {
       "collection": "awesome-rsi",
-      "type": "method"
+      "type": "method",
+      "repository": "https://github.com/Awesome-RSI/awesome-rsi"
     },
     "metadata_sources": [
+      "awesome-rsi",
       "arxiv",
       "pdf"
     ],
-    "extracted_at": "2026-12-22T09:59:09Z",
+    "extracted_at": "2026-12-22T10:58:18Z",
     "warnings": [
       "OpenAlex 查询失败：HTTP 429（请求受限，请稍后重试或配置 API Key）: {\"error\":\"Rate limit exceeded\",\"message\":\"Insufficient budget. This request has no API key, so it counts against the free daily budget shared by everyone on your network's IP address, and that budget is used up ($0 remaining; resets at 18:29 UTC). Use your own key instead: add ?api_key=YOUR_KEY to t",
       "Semantic Scholar 查询失败：HTTP 429（请求受限，请稍后重试或配置 API Key）: {\"message\": \"Too Many Requests. Please wait and try again or apply for a key for higher rate limits. https://www.semanticscholar.org/product/api#api-key-form\", \"code\": \"429\"}",
@@ -2649,11 +2655,10 @@
       "Jeff Clune"
     ],
     "institutions": [
-      "University of British Columbia 2Vector Institute 3Sakana AI 4Canada CIFAR AI Chair",
       "University of British Columbia",
       "Vector Institute",
-      "Sakana AI (Japan)",
-      "Canadian Institute for Advanced Research"
+      "Sakana AI",
+      "Canada CIFAR AI Chair"
     ],
     "year": 2025,
     "published_at": "2025-05-29T00:26:15Z",
@@ -2667,28 +2672,16 @@
     "url": "https://arxiv.org/abs/2505.22954v3",
     "pdf": "https://arxiv.org/pdf/2505.22954v3",
     "research_directions": [
-      "Artificial Intelligence",
-      "Evolutionary Algorithms and Applications"
+      "Artificial Intelligence"
     ],
     "research_keywords": [
       "Self-Evolving Models",
-      "Parameter-Efficient Fine-Tuning",
-      "self-improving AI",
-      "polyglots",
-      "human oversight",
-      "tool use",
-      "SWE-bench",
-      "self-modifying code",
-      "coding agents",
-      "open-ended exploration"
+      "Parameter-Efficient Fine-Tuning"
     ],
     "arxiv_categories": [
       "cs.AI"
     ],
     "arxiv_id": "2505.22954",
-    "citation_count": 770,
-    "citation_source": "OpenAlex",
-    "citation_checked_at": "2026-12-22T09:39:48Z",
     "github": [
       "https://github.com/jennyzzt/dgm",
       "https://github.com/mariushobbhahn/SWEBench-verified-mini",
@@ -2732,14 +2725,20 @@
     },
     "collection_metadata": {
       "collection": "awesome-rsi",
-      "type": "method"
+      "type": "method",
+      "repository": "https://github.com/Awesome-RSI/awesome-rsi"
     },
     "metadata_sources": [
+      "awesome-rsi",
       "arxiv",
-      "pdf",
-      "openalex"
+      "pdf"
     ],
-    "extracted_at": "2026-12-22T09:39:39Z",
+    "extracted_at": "2026-12-22T10:58:18Z",
+    "warnings": [
+      "OpenAlex 查询失败：HTTP 429（请求受限，请稍后重试或配置 API Key）: {\"error\":\"Rate limit exceeded\",\"message\":\"Insufficient budget. This request has no API key, so it counts against the free daily budget shared by everyone on your network's IP address, and that budget is used up ($0 remaining; resets at 18:29 UTC). Use your own key instead: add ?api_key=YOUR_KEY to t",
+      "Semantic Scholar 查询失败：HTTP 429（请求受限，请稍后重试或配置 API Key）: {\"message\": \"Too Many Requests. Please wait and try again or apply for a key for higher rate limits. https://www.semanticscholar.org/product/api#api-key-form\", \"code\": \"429\"}",
+      "引用数暂不可用；可稍后重试，或通过环境变量配置 API Key"
+    ],
     "slug": "darwin-godel-machine-open-ended-evolution-of-self-improving-agents"
   },
   {
@@ -2760,7 +2759,9 @@
       "Zeyuan Chen"
     ],
     "institutions": [
-      "Salesforce AI Research 2Salesforce Agentforce ◦First authors *Core authors †Senior authors"
+      "Salesforce AI Research",
+      "Salesforce Agentforce",
+      "Salesforce Agentforce ◦First authors *Core authors †Senior authors"
     ],
     "year": 2026,
     "published_at": "2026-07-31T05:34:02Z",
@@ -2777,16 +2778,12 @@
       "Neural and Evolutionary Computing",
       "Artificial Intelligence",
       "Machine Learning",
-      "Software Engineering",
-      "Evolutionary Algorithms and Applications"
+      "Software Engineering"
     ],
     "research_keywords": [
       "Large Language Models",
       "Self-Evolving Models",
-      "AI Agents",
-      "SWE-bench Verified",
-      "self-evolution",
-      "recombination"
+      "AI Agents"
     ],
     "arxiv_categories": [
       "cs.NE",
@@ -2795,9 +2792,6 @@
       "cs.SE"
     ],
     "arxiv_id": "2608.07545",
-    "citation_count": 27,
-    "citation_source": "OpenAlex",
-    "citation_checked_at": "2026-12-22T09:47:30Z",
     "github": [
       "https://github.com/browser-use/browsercode"
     ],
@@ -2843,14 +2837,20 @@
     },
     "collection_metadata": {
       "collection": "awesome-rsi",
-      "type": "method"
+      "type": "method",
+      "repository": "https://github.com/Awesome-RSI/awesome-rsi"
     },
     "metadata_sources": [
+      "awesome-rsi",
       "arxiv",
-      "pdf",
-      "openalex"
+      "pdf"
     ],
-    "extracted_at": "2026-12-22T09:47:24Z",
+    "extracted_at": "2026-12-22T10:58:18Z",
+    "warnings": [
+      "OpenAlex 查询失败：HTTP 429（请求受限，请稍后重试或配置 API Key）: {\"error\":\"Rate limit exceeded\",\"message\":\"Insufficient budget. This request has no API key, so it counts against the free daily budget shared by everyone on your network's IP address, and that budget is used up ($0 remaining; resets at 18:29 UTC). Use your own key instead: add ?api_key=YOUR_KEY to t",
+      "Semantic Scholar 查询失败：HTTP 429（请求受限，请稍后重试或配置 API Key）: {\"message\": \"Too Many Requests. Please wait and try again or apply for a key for higher rate limits. https://www.semanticscholar.org/product/api#api-key-form\", \"code\": \"429\"}",
+      "引用数暂不可用；可稍后重试，或通过环境变量配置 API Key"
+    ],
     "slug": "darwinx-evolving-agent-harnesses-through-natural-selection"
   },
   {
@@ -2866,7 +2866,8 @@
       "Jian su"
     ],
     "institutions": [
-      "Tsinghua University 2AgiBot"
+      "Tsinghua University",
+      "AgiBot"
     ],
     "year": 2026,
     "published_at": "2026-05-23T12:10:52Z",
@@ -2880,23 +2881,12 @@
     "url": "https://arxiv.org/abs/2605.24539v2",
     "pdf": "https://arxiv.org/pdf/2605.24539v2",
     "research_directions": [
-      "Artificial Intelligence",
-      "Evolutionary Algorithms and Applications"
-    ],
-    "research_keywords": [
-      "sparse feedback",
-      "human demonstrations",
-      "coding agents",
-      "game-playing agents",
-      "knowledge improvement"
+      "Artificial Intelligence"
     ],
     "arxiv_categories": [
       "cs.AI"
     ],
     "arxiv_id": "2605.24539",
-    "citation_count": 12,
-    "citation_source": "OpenAlex",
-    "citation_checked_at": "2026-12-22T09:43:54Z",
     "github": [
       "https://github.com/CharTyr/STS2-Agent",
       "https://github.com/coder/balatrobot",
@@ -2940,14 +2930,20 @@
     },
     "collection_metadata": {
       "collection": "awesome-rsi",
-      "type": "method"
+      "type": "method",
+      "repository": "https://github.com/Awesome-RSI/awesome-rsi"
     },
     "metadata_sources": [
+      "awesome-rsi",
       "arxiv",
-      "pdf",
-      "openalex"
+      "pdf"
     ],
-    "extracted_at": "2026-12-22T09:43:41Z",
+    "extracted_at": "2026-12-22T10:58:18Z",
+    "warnings": [
+      "OpenAlex 查询失败：HTTP 429（请求受限，请稍后重试或配置 API Key）: {\"error\":\"Rate limit exceeded\",\"message\":\"Insufficient budget. This request has no API key, so it counts against the free daily budget shared by everyone on your network's IP address, and that budget is used up ($0 remaining; resets at 18:29 UTC). Use your own key instead: add ?api_key=YOUR_KEY to t",
+      "Semantic Scholar 查询失败：HTTP 429（请求受限，请稍后重试或配置 API Key）: {\"message\": \"Too Many Requests. Please wait and try again or apply for a key for higher rate limits. https://www.semanticscholar.org/product/api#api-key-form\", \"code\": \"429\"}",
+      "引用数暂不可用；可稍后重试，或通过环境变量配置 API Key"
+    ],
     "slug": "demoevolve-demonstration-guided-harness-evolution-under-sparse-feedback"
   },
   {
@@ -2960,7 +2956,9 @@
       "Asim Kadav"
     ],
     "institutions": [
-      "Adobe 2Brown University Correspondence:hongyang_du@brown.edu Deployed software agents face a continuous stream of user requests while their foundation-model weights remain frozen between releases. Recursive self-improvement (RSI) via external memory offers a practical path to continual adaptation, yet prior methods largely assume programmatic verifiers, cheap retries, or a single global prompt. Creative software breaks these assumptions, as open-ended visual briefs lack ground truth, VLM judges are noisy, and multi-step tool executions are costly and confounded by external assets. We present Designer-RSI, which evolves a modularSKILL.md skill bank from unlabeled design trajectories for an agent spanning over230raster, vector, and layout tools. Designer-RSI coupleswidening(acquiring new skills for recurring capability gaps) withdeepening(revising failing skills by contrasting successful and failed runs), and screens updates through a Pareto-stylematched replay gatethat requires strict gains on sampled briefs without local regressions. Across held-out product briefs, eight external benchmarks, and two backbones, traffic-driven evolution outperforms static documentation skills, lifts execution success up to99.8%, improves requirement fulfillment, and reaches up to a67.6% blind win rate over the base agent. Ablations further show that skill acquisition and revision are strongly synergistic: neither suffices alone, and reliable gains require evolving coverage and execution quality together. 1 Introduction Once deployed, software agents process a continuous stream of user requests that expose missing workflows, brittle tool sequences, and recurring failure modes. Because frontier foundation models remain frozen between releases, deployed agentsrepeatthesamemistakesacrosssessions. Recursiveself-improvement(RSI)[ 9,35,37]offersadirectwaytoclose this loop: an agent executes tasks, distills operational lessons from its trajectories, and uses the updated capabilities to serve subsequent traffic. Despite growing interest, practical demonstrations of RSI remain largely confined to sandboxed environments with clean programmatic verifiers, such as code generation with unit tests [35, 37], game worlds with explicit state checks [28], or short-horizon tasks where same-task retries are cheap [23,31,39]. In creative software, live traffic lacks ground-truth outputs and human labels, while unverified updates risk breaking live workflows. Professional graphic design shows why complex creative systems resist both static prompt engineering and off-the-shelf memoryevolution. Turninganopen-endedbriefintoaneditable,multi-layerdocument[ 10,13,14]requiresorchestrating over 230tools across photo editing, vector illustration, and page layout [16,29]. Upfront manual curation falls short: workflows distilled from product documentation fail to outperform a no-skill baseline because help articles explain individual features in isolation rather than end-to-end workflows. At the same time, design trajectories break standard assumptions in agent memory learning [21,31,33,38,39,41]: visual outputs lack programmatic oracles while VLM judges exhibit run-to-run drift and order bias [7, 27, 30, 40] confounded by retrieved stock assets; capabilities span hundreds of tools that must be retrieved selectively rather than stuffed into one prompt; and single sessions run up to15 minutes and hundreds of thousands of tokens, ruling out online trial-and-error retries. To make RSI work in this setting, we build Designer-RSI around an external, human-auditableskill bankof modular SKILL.md workflows while keeping all foundation models frozen (Figure 1). Our offline evolution loop rests on two principles. First, procedural memory evolves along two coupled axes:wideningexpands coverage by distilling new skills when uncovered subtasks recur across requests, whiledeepeningimproves reliability by revising failure-prone skills through contrasts between their successful and failed executions. Second, we decouple open-ended proposal from conservative admission: every candidate addition or revision must pass amatched replay gate[18, 25] that compares 1 arXiv:2609.22086v3 [cs.AI] 23 Nov 2026"
+      "Adobe",
+      "Brown University",
+      "Brown University Correspondence:hongyang_du@brown.edu Deployed software agents face a continuous stream of user requests while their foundation-model weights remain frozen between releases. Recursive self-improvement (RSI) via external memory offers a practical path to continual adaptation, yet prior methods largely assume programmatic verifiers, cheap retries, or a single global prompt. Creative software breaks these assumptions, as open-ended visual briefs lack ground truth"
     ],
     "year": 2026,
     "published_at": "2026-09-18T17:59:56Z",
@@ -3026,13 +3024,15 @@
     },
     "collection_metadata": {
       "collection": "awesome-rsi",
-      "type": "method"
+      "type": "method",
+      "repository": "https://github.com/Awesome-RSI/awesome-rsi"
     },
     "metadata_sources": [
+      "awesome-rsi",
       "arxiv",
       "pdf"
     ],
-    "extracted_at": "2026-12-22T09:51:49Z",
+    "extracted_at": "2026-12-22T10:58:18Z",
     "warnings": [
       "OpenAlex 查询失败：HTTP 429（请求受限，请稍后重试或配置 API Key）: {\"error\":\"Rate limit exceeded\",\"message\":\"Insufficient budget. This request has no API key, so it counts against the free daily budget shared by everyone on your network's IP address, and that budget is used up ($0 remaining; resets at 18:29 UTC). Use your own key instead: add ?api_key=YOUR_KEY to t",
       "Semantic Scholar 查询失败：HTTP 429（请求受限，请稍后重试或配置 API Key）: {\"message\": \"Too Many Requests. Please wait and try again or apply for a key for higher rate limits. https://www.semanticscholar.org/product/api#api-key-form\", \"code\": \"429\"}",
@@ -3050,7 +3050,8 @@
       "Faramarz Fekri"
     ],
     "institutions": [
-      "Georgia Institute of Technology 2Cisco Research"
+      "Georgia Institute of Technology",
+      "Cisco Research"
     ],
     "year": 2026,
     "published_at": "2026-08-12T18:06:41Z",
@@ -3064,29 +3065,18 @@
     "url": "https://arxiv.org/abs/2608.12486v1",
     "pdf": "https://arxiv.org/pdf/2608.12486v1",
     "research_directions": [
-      "Natural Language Processing",
-      "Topic Modeling"
+      "Natural Language Processing"
     ],
     "research_keywords": [
       "Large Language Models",
       "Reasoning",
       "Reinforcement Learning",
-      "Self-Evolving Models",
-      "logical reasoning",
-      "frozen large language models",
-      "skill evolution",
-      "mathematical reasoning",
-      "skill variety",
-      "skill selection",
-      "parameter-free learning"
+      "Self-Evolving Models"
     ],
     "arxiv_categories": [
       "cs.CL"
     ],
     "arxiv_id": "2608.12486",
-    "citation_count": 11,
-    "citation_source": "OpenAlex",
-    "citation_checked_at": "2026-12-22T09:47:56Z",
     "github": [
       "https://github.com/project-numina/aimo-progress-"
     ],
@@ -3128,14 +3118,20 @@
     },
     "collection_metadata": {
       "collection": "awesome-rsi",
-      "type": "method"
+      "type": "method",
+      "repository": "https://github.com/Awesome-RSI/awesome-rsi"
     },
     "metadata_sources": [
+      "awesome-rsi",
       "arxiv",
-      "pdf",
-      "openalex"
+      "pdf"
     ],
-    "extracted_at": "2026-12-22T09:47:50Z",
+    "extracted_at": "2026-12-22T10:58:18Z",
+    "warnings": [
+      "OpenAlex 查询失败：HTTP 429（请求受限，请稍后重试或配置 API Key）: {\"error\":\"Rate limit exceeded\",\"message\":\"Insufficient budget. This request has no API key, so it counts against the free daily budget shared by everyone on your network's IP address, and that budget is used up ($0 remaining; resets at 18:29 UTC). Use your own key instead: add ?api_key=YOUR_KEY to t",
+      "Semantic Scholar 查询失败：HTTP 429（请求受限，请稍后重试或配置 API Key）: {\"message\": \"Too Many Requests. Please wait and try again or apply for a key for higher rate limits. https://www.semanticscholar.org/product/api#api-key-form\", \"code\": \"429\"}",
+      "引用数暂不可用；可稍后重试，或通过环境变量配置 API Key"
+    ],
     "slug": "dive-unlocking-self-improvement-in-frozen-language-models-through-diversity-driven-skill-evolution"
   },
   {
@@ -3163,8 +3159,8 @@
     "institutions": [
       "Google",
       "University of Maryland, College Park",
-      "Google Deepmind",
-      "University of Virginia Recursive self-improvement is becoming essential for autonomous AI agents, whose progress depends on discovering high-value solutions across complex domains. Effective exploration drives this process, yet managing and improving exploration strategies remains a major bottleneck. Current systems face a fundamental dilemma: fixed strategies fail to adapt as search spaces scale, while online policy optimization must navigate vast meta-search spaces under delayed, expensive feedback from long- horizon rollouts. We introduceDream-RSI, a framework for scalable, recursively self-improving exploration. A lightweight orchestration layer makes exploration explicit and programmable while leaving the underlying base agent unchanged. Our key insight is that accumulated discovery history can act as a replay simulator over the realized search space. By dreaming within this simulator built from historical discovery trees,Dream-RSIobtains immediate, low-cost off-policy feedback to evaluate and refine exploration policies without repeated, expensive online evaluation. The improved policy is then redeployed online to drive further discovery, continuously expanding the simulator pool in a self-improving loop. Across 9 tasks in 4 domains,Dream-RSIachieves competitive quality and improves discovery efficiency in several settings. /github github.com/zhengkid/Dream-RSI| /gl⌢be dream-rsi.com 1. Introduction Recursive self-improvement (RSI) has emerged as an ambitious goal for autonomous AI systems (Liu et al., 2026c). A common mechanism underlying RSI is an iterative loop wherein agents propose candidate solutions, evaluate outcomes, and fold the resulting feedback into subsequent iterations. Such loops have driven substantial progress across algorithm design (Novikov et al., 2025; Romera- Paredes et al., 2024), open-ended mathematical optimization (Anthropic, 2026; Georgiev et al., 2025), systems design (Cao et al., 2026; Jaber and Jaber, 2026), and agent self-improvement (Lee et al., 2026; Zhang et al., 2026b,c; Zheng et al., 2026a). As agents grow stronger and self-improvement targets grow harder, discovery demands long-horizon exploration over vast search spaces, often spanning thousands of proposal-evaluation cycles (OpenAI, 2026; Ye et al., 2026). At this scale, orchestrating exploration becomes critical (Zheng et al., 2026b): poor exploration wastes computation and time, sharply limiting the efficiency and scalability of RSI. Existing approaches largely rely on manually designed exploration strategies that stay fixed throughout discovery (Du et al., 2026; Jiang et al., 2026; Novikov et al., 2025; Yan et al., 2026b; Ye et al., 2026). Such strategies cannot learn from accumulated experience and may repeatedly spend computation on unproductive search directions. Recent work therefore attempts to optimize exploration policies online (Liu et al., 2026a), but this faces two fundamental bottlenecks. First, meta-level feedback is delayed and expensive. Unlike evaluating a single candidate, assessing an exploration policy requires observing how it shapes discovery over many proposal–evaluation cycles. Second, the meta-policy space is vast, so many alternatives must be tried before a good one is found. Corresponding author( s): xidongwu@google.com, zzhangx@google.com ©2026 Google. All rights reserved arXiv:2609.14858v2 [cs.CL] 6 Oct 2026"
+      "Google DeepMind",
+      "University of Virginia"
     ],
     "year": 2026,
     "published_at": "2026-09-14T00:10:47Z",
@@ -3234,13 +3230,15 @@
     },
     "collection_metadata": {
       "collection": "awesome-rsi",
-      "type": "method"
+      "type": "method",
+      "repository": "https://github.com/Awesome-RSI/awesome-rsi"
     },
     "metadata_sources": [
+      "awesome-rsi",
       "arxiv",
       "pdf"
     ],
-    "extracted_at": "2026-12-22T09:50:44Z",
+    "extracted_at": "2026-12-22T10:58:18Z",
     "warnings": [
       "OpenAlex 查询失败：HTTP 429（请求受限，请稍后重试或配置 API Key）: {\"error\":\"Rate limit exceeded\",\"message\":\"Insufficient budget. This request has no API key, so it counts against the free daily budget shared by everyone on your network's IP address, and that budget is used up ($0 remaining; resets at 18:29 UTC). Use your own key instead: add ?api_key=YOUR_KEY to t",
       "Semantic Scholar 查询失败：HTTP 429（请求受限，请稍后重试或配置 API Key）: {\"message\": \"Too Many Requests. Please wait and try again or apply for a key for higher rate limits. https://www.semanticscholar.org/product/api#api-key-form\", \"code\": \"429\"}",
@@ -3284,7 +3282,9 @@
     ],
     "institutions": [
       "Stanford University",
-      "Together AI"
+      "Together AI",
+      "James Zou 1 2",
+      "Dan Jurafsky"
     ],
     "year": 2025,
     "published_at": "2025-04-10T17:57:33Z",
@@ -3294,34 +3294,21 @@
     "publication_status": "accepted",
     "abstract": "Despite their impressive performance on complex tasks, current language models (LMs) typically operate in a vacuum: Each input query is processed separately, without retaining insights from previous attempts. Here, we present Dynamic Cheatsheet (DC), a lightweight framework that endows a black-box LM with a persistent, evolving memory. Rather than repeatedly re-discovering or re-committing the same solutions and mistakes, DC enables models to store and reuse accumulated strategies, code snippets, and general problem-solving insights at inference time. This test-time learning enhances performance substantially across a range of tasks without needing explicit ground-truth labels or human feedback. Leveraging DC, Claude 3.5 Sonnet's accuracy more than doubled on AIME math exams once it began retaining algebraic insights across questions. Similarly, GPT-4o's success rate on Game of 24 increased from 10% to 99% after the model discovered and reused a Python-based solution. In tasks prone to arithmetic mistakes, such as balancing equations, DC enabled GPT-4o and Claude to reach near-perfect accuracy by recalling previously validated code, whereas their baselines stagnated around 50%. Beyond arithmetic challenges, DC yields notable accuracy gains on knowledge-demanding tasks. Claude achieved a 9% improvement in GPQA-Diamond and an 8% boost on MMLU-Pro problems. Crucially, DC's memory is self-curated, focusing on concise, transferable snippets rather than entire transcript. Unlike finetuning or static retrieval methods, DC adapts LMs' problem-solving skills on the fly, without modifying their underlying parameters. Overall, our findings present DC as a promising approach for augmenting LMs with persistent memory, bridging the divide between isolated inference events and the cumulative, experience-driven learning characteristic of human cognition.",
     "summary": "Maintains a self-curated cheatsheet of strategies and code snippets across queries, updating memory from past attempts so later problems can reuse the accumulated experience.",
-    "doi": "10.18653/v1/2026.eacl-long.333",
     "url": "https://arxiv.org/abs/2504.07952v1",
     "pdf": "https://arxiv.org/pdf/2504.07952v1",
     "research_directions": [
       "Machine Learning",
-      "Natural Language Processing",
-      "Topic Modeling"
+      "Natural Language Processing"
     ],
     "research_keywords": [
       "Machine Learning",
-      "ICML",
-      "GPT-4o",
-      "MMLU-Pro",
-      "adaptive memory",
-      "Claude 3.5 Sonnet",
-      "mathematical problem solving",
-      "code reuse",
-      "meta-learning",
-      "persistent memory"
+      "ICML"
     ],
     "arxiv_categories": [
       "cs.LG",
       "cs.CL"
     ],
     "arxiv_id": "2504.07952",
-    "citation_count": 339,
-    "citation_source": "OpenAlex",
-    "citation_checked_at": "2026-12-22T09:39:33Z",
     "github": [
       "https://github.com/suzgunmirac/dynamic-cheatsheet"
     ],
@@ -3361,16 +3348,19 @@
     },
     "collection_metadata": {
       "collection": "awesome-rsi",
-      "type": "method"
+      "type": "method",
+      "repository": "https://github.com/Awesome-RSI/awesome-rsi"
     },
     "metadata_sources": [
+      "awesome-rsi",
       "arxiv",
-      "pdf",
-      "openalex"
+      "pdf"
     ],
-    "extracted_at": "2026-12-22T09:39:21Z",
+    "extracted_at": "2026-12-22T10:58:18Z",
     "warnings": [
-      "未识别到机构；该论文可能未使用编号机构格式，且外部数据库无机构数据"
+      "OpenAlex 查询失败：HTTP 429（请求受限，请稍后重试或配置 API Key）: {\"error\":\"Rate limit exceeded\",\"message\":\"Insufficient budget. This request has no API key, so it counts against the free daily budget shared by everyone on your network's IP address, and that budget is used up ($0 remaining; resets at 18:29 UTC). Use your own key instead: add ?api_key=YOUR_KEY to t",
+      "Semantic Scholar 查询失败：HTTP 429（请求受限，请稍后重试或配置 API Key）: {\"message\": \"Too Many Requests. Please wait and try again or apply for a key for higher rate limits. https://www.semanticscholar.org/product/api#api-key-form\", \"code\": \"429\"}",
+      "引用数暂不可用；可稍后重试，或通过环境变量配置 API Key"
     ],
     "slug": "dynamic-cheatsheet-test-time-learning-with-adaptive-memory"
   },
@@ -3501,8 +3491,10 @@
       "Lijun Wu"
     ],
     "institutions": [
-      "Zhejiang University 2Ant Group, AFu Team",
-      "Shanghai Artificial Intelligence Laboratory 4Shanghai Jiao Tong University"
+      "Zhejiang University",
+      "Ant Group, AFu Team",
+      "Shanghai Artificial Intelligence Laboratory",
+      "Shanghai Jiao Tong University"
     ],
     "year": 2026,
     "published_at": "2026-10-13T04:50:27Z",
@@ -3573,13 +3565,15 @@
     },
     "collection_metadata": {
       "collection": "awesome-rsi",
-      "type": "method"
+      "type": "method",
+      "repository": "https://github.com/Awesome-RSI/awesome-rsi"
     },
     "metadata_sources": [
+      "awesome-rsi",
       "arxiv",
       "pdf"
     ],
-    "extracted_at": "2026-12-22T09:54:58Z",
+    "extracted_at": "2026-12-22T10:58:18Z",
     "warnings": [
       "OpenAlex 查询失败：HTTP 429（请求受限，请稍后重试或配置 API Key）: {\"error\":\"Rate limit exceeded\",\"message\":\"Insufficient budget. This request has no API key, so it counts against the free daily budget shared by everyone on your network's IP address, and that budget is used up ($0 remaining; resets at 18:29 UTC). Use your own key instead: add ?api_key=YOUR_KEY to t",
       "Semantic Scholar 查询失败：HTTP 429（请求受限，请稍后重试或配置 API Key）: {\"message\": \"Too Many Requests. Please wait and try again or apply for a key for higher rate limits. https://www.semanticscholar.org/product/api#api-key-form\", \"code\": \"429\"}",

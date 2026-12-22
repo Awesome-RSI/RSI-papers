@@ -6,12 +6,20 @@ authors:
 - "Oguzhan Gungordu"
 - "Faramarz Fekri"
 institutions:
-- "Georgia Institute of Technology 2Cisco Research"
+- "Georgia Institute of Technology"
+- "Cisco Research"
 year: 2026
+nickname: "DIVE"
 published_at: "2026-08-12T18:06:41Z"
 updated_at: "2026-08-12T18:06:41Z"
+collection_added_at: "2026-09-15"
+venue: "arXiv preprint"
+publication_status: "preprint"
 abstract: |-
   Large language models (LLMs) cannot retain post-deployment experience without parameter updates. We introduce DIVE, a diversity-driven framework that enables frozen LLMs to improve by evolving persistent natural-language skills from task experience and verifier feedback. These skills encode reusable reasoning procedures, verification strategies, common failure modes, and output constraints and are both executed and revised by the same underlying model without access to a teacher model. Since natural-language skill evolution is a stochastic, non-convex search process, optimizing a single skill trajectory can overfit to sampled experience or converge to a suboptimal solution. DIVE mitigates this optimization variance by independently evolving multiple skill populations from bootstrapped experience, adaptively refining them through diverse transformations, and jointly selecting a complementary set of skills. Across six mathematical and logical reasoning tasks and multiple model families, DIVE consistently outperforms existing reasoning methods, prompt-optimization approaches, skill-development frameworks, and memory-based baselines. It achieves rapid self-improvement from accumulated experience, obtaining substantially larger performance gains with fewer rollouts than parameter-based methods such as SFT and GRPO, and prompt optimization with GEPA. Further, the resulting skills transfer across model scales and families, enabling smaller models such as GPT-5-nano to match or outperform larger counterparts, i.e., GPT-5, under conventional prompting. These results establish diversity-driven skill evolution as an effective, interpretable, and parameter-free approach to LLM self-improvement.
+summary: >-
+  Evolves diverse skill populations with a frozen model, combines skills across parents, and adapts the operators that generate
+  new skills using measured utility.
 arxiv_id: "2608.12486"
 doi: "10.48550/arXiv.2608.12486"
 url: "https://arxiv.org/abs/2608.12486v1"
@@ -20,36 +28,13 @@ github:
 - "https://github.com/project-numina/aimo-progress-"
 research_directions:
 - "Natural Language Processing"
-- "Topic Modeling"
 research_keywords:
 - "Large Language Models"
 - "Reasoning"
 - "Reinforcement Learning"
 - "Self-Evolving Models"
-- "logical reasoning"
-- "frozen large language models"
-- "skill evolution"
-- "mathematical reasoning"
-- "skill variety"
-- "skill selection"
-- "parameter-free learning"
 arxiv_categories:
 - "cs.CL"
-citation_count: 11
-citation_source: "OpenAlex"
-citation_checked_at: "2026-12-22T09:47:56Z"
-metadata_sources:
-- "arxiv"
-- "pdf"
-- "openalex"
-extracted_at: "2026-12-22T09:47:50Z"
-nickname: "DIVE"
-collection_added_at: "2026-09-15"
-venue: "arXiv preprint"
-publication_status: "preprint"
-summary: >-
-  Evolves diverse skill populations with a frozen model, combines skills across parents, and adapts the operators that generate
-  new skills using measured utility.
 rsi_taxonomy:
   artifact:
   - "Non-parametric"
@@ -79,6 +64,19 @@ rsi_taxonomy:
 collection_metadata:
   collection: "awesome-rsi"
   type: "method"
+  repository: "https://github.com/Awesome-RSI/awesome-rsi"
+metadata_sources:
+- "awesome-rsi"
+- "arxiv"
+- "pdf"
+extracted_at: "2026-12-22T10:58:18Z"
+warnings:
+- "OpenAlex 查询失败：HTTP 429（请求受限，请稍后重试或配置 API Key）: {\"error\":\"Rate limit exceeded\",\"message\":\"Insufficient budget. This\
+  \ request has no API key, so it counts against the free daily budget shared by everyone on your network's IP address, and\
+  \ that budget is used up ($0 remaining; resets at 18:29 UTC). Use your own key instead: add ?api_key=YOUR_KEY to t"
+- "Semantic Scholar 查询失败：HTTP 429（请求受限，请稍后重试或配置 API Key）: {\"message\": \"Too Many Requests. Please wait and try again or\
+  \ apply for a key for higher rate limits. https://www.semanticscholar.org/product/api#api-key-form\", \"code\": \"429\"}"
+- "引用数暂不可用；可稍后重试，或通过环境变量配置 API Key"
 ---
 
 ## 摘要

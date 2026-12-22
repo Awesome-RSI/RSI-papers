@@ -10,11 +10,14 @@ authors:
 - "Jiaqi Li"
 - "Muhan Zhang"
 institutions:
+- "Peking University"
+- "Beijing Institute for General Artificial Intelligence"
 - "Institute for Artiﬁcial Intelligence, Peking University"
-- "Beijing Institute for General Artiﬁcial Intelligence"
 year: 2026
+nickname: "ContinualSkillBench"
 published_at: "2026-08-04T16:15:02Z"
 updated_at: "2026-10-15T07:33:16Z"
+collection_added_at: "2026-08-19"
 abstract: |-
   Modern agent frameworks equip large language models with external skill libraries to solve complex tasks. However, it remains unclear whether these systems can effectively evolve their skills and whether the resulting skills improve task-solving capabilities. To bridge this gap, we introduce ContinualSkillBench, a dynamic evaluation framework for in-context continual skill learning. It covers five domains, each with 100 tasks ordered by difficulty and opportunities for skill transfer. Our experiments show that sequential execution generally improves performance, but the gains vary substantially across models and domains. Moreover, across two models and three domains, retaining context and feedback without skill maintenance yields nearly the same mean performance as maintaining an explicit skill library. Explicit skills nevertheless provide selective benefits for tasks requiring reusable procedures or precise outputs. We further find that the weaker model (GPT-4o) accumulates more skills but reuses them less often, suggesting difficulty consolidating task-specific experience into reusable procedures. These findings show that current in-context skill evolution mechanisms can support continual adaptation, but still struggle to consistently consolidate experience into robust and transferable skills.
 arxiv_id: "2608.03874"
@@ -27,39 +30,20 @@ github:
 - "https://github.com/gtynnn060110-hash/continual-skill-bench-final"
 - "https://github.com/harbor-framework/harbor"
 - "https://github.com/openai/codex"
+tags:
+- "Skill Learning"
+- "Continual Learning"
 research_directions:
 - "Artificial Intelligence"
 - "Natural Language Processing"
 - "Machine Learning"
-- "AI-based Problem Solving and Planning"
 research_keywords:
 - "Large Language Models"
 - "AI Agents"
-- "GPT-4o"
-- "LLM agents"
-- "skill transfer"
-- "in-context learning"
-- "skill retention"
-- "skill library"
-- "skill evolution"
-- "context retention"
 arxiv_categories:
 - "cs.AI"
 - "cs.CL"
 - "cs.LG"
-citation_count: 20
-citation_source: "OpenAlex"
-citation_checked_at: "2026-12-22T09:46:58Z"
-metadata_sources:
-- "arxiv"
-- "pdf"
-- "openalex"
-extracted_at: "2026-12-22T09:46:52Z"
-nickname: "ContinualSkillBench"
-collection_added_at: "2026-08-19"
-tags:
-- "Skill Learning"
-- "Continual Learning"
 rsi_taxonomy:
   artifact:
   - "Non-parametric"
@@ -69,9 +53,21 @@ rsi_taxonomy:
   - "Online"
   - "Curriculum"
   - "Streaming"
+citation_count: 0
+citation_source: "awesome-rsi / Semantic Scholar"
 collection_metadata:
   collection: "awesome-rsi"
   type: "benchmark"
+  repository: "https://github.com/Awesome-RSI/awesome-rsi"
+metadata_sources:
+- "awesome-rsi"
+- "arxiv"
+- "pdf"
+extracted_at: "2026-12-22T10:58:18Z"
+warnings:
+- "OpenAlex 查询失败：HTTP 429（请求受限，请稍后重试或配置 API Key）: {\"error\":\"Rate limit exceeded\",\"message\":\"Insufficient budget. This\
+  \ request has no API key, so it counts against the free daily budget shared by everyone on your network's IP address, and\
+  \ that budget is used up ($0 remaining; resets at 18:29 UTC). Use your own key instead: add ?api_key=YOUR_KEY to t"
 ---
 
 ## 摘要

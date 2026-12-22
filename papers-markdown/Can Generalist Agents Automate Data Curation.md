@@ -12,12 +12,14 @@ authors:
 institutions:
 - "Virginia Tech"
 - "University of Illinois Urbana-Champaign"
-- "University of Wisconsin-Madison"
-- "University of California, Berkeley"
 - "University of Wisconsin–Madison"
+- "University of California, Berkeley"
+- "University of Wisconsin-Madison"
 year: 2026
+nickname: "Curation-Bench"
 published_at: "2026-06-02T22:26:53Z"
 updated_at: "2026-09-19T02:01:47Z"
+collection_added_at: "2026-08-19"
 abstract: |-
   Curating training data is among the most consequential yet labor-intensive parts of modern AI development: practitioners iteratively propose, implement, evaluate, and revise data policies against noisy benchmark feedback. We ask whether generalist coding agents can automate this data-curation loop. We introduce *Curation-Bench*, an agent-centric benchmark that fixes the model, training recipe, and evaluation suite while giving agents command-line access to inspect data, implement policies, submit them to a fixed training/evaluation pipeline, and revise. In a vision-language instruction-tuning instantiation, out-of-the-box agents reach strong published data-selection baselines within ten iterations. However, trajectory analysis reveals a persistent *execution-research gap*: agents mainly tune local policy variants rather than explore new policy families, even when given strategy guides and paper references. Scaffolds requiring each iteration to cite, instantiate, and adapt a prior method shift agents toward method-guided exploration. The scaffolded agent autonomously composes -- without human design input -- a data-selection policy that outperforms strong published baselines at one-tenth their data budget. Overall, current agents can run the curation loop, but reliable data research requires scaffolded method adaptation, not open-ended prompting alone. Code and benchmark are open-sourced.
 arxiv_id: "2606.04261"
@@ -32,39 +34,25 @@ github:
 - "https://github.com/princetonvisualai/icons"
 - "https://github.com/xyang583/ARDS"
 - "https://github.com/shijian2001/TemplateMatters"
+tags:
+- "Data-Centric"
+- "Research Automation"
 research_directions:
 - "Artificial Intelligence"
 - "Natural Language Processing"
 - "Computer Vision and Pattern Recognition"
 - "Emerging Technologies"
 - "Machine Learning"
-- "Machine Learning and Data Classification"
 research_keywords:
 - "Multimodal Learning"
 - "Parameter-Efficient Fine-Tuning"
 - "Instruction Tuning"
-- "coding agents"
-- "training data selection"
-- "data curation"
 arxiv_categories:
 - "cs.AI"
 - "cs.CL"
 - "cs.CV"
 - "cs.ET"
 - "cs.LG"
-citation_count: 14
-citation_source: "OpenAlex"
-citation_checked_at: "2026-12-22T09:44:30Z"
-metadata_sources:
-- "arxiv"
-- "pdf"
-- "openalex"
-extracted_at: "2026-12-22T09:44:24Z"
-nickname: "Curation-Bench"
-collection_added_at: "2026-08-19"
-tags:
-- "Data-Centric"
-- "Research Automation"
 rsi_taxonomy:
   artifact:
   - "Non-parametric"
@@ -73,9 +61,21 @@ rsi_taxonomy:
   mode:
   - "Online"
   - "Repeated / iterative"
+citation_count: 2
+citation_source: "awesome-rsi / Semantic Scholar"
 collection_metadata:
   collection: "awesome-rsi"
   type: "benchmark"
+  repository: "https://github.com/Awesome-RSI/awesome-rsi"
+metadata_sources:
+- "awesome-rsi"
+- "arxiv"
+- "pdf"
+extracted_at: "2026-12-22T10:58:18Z"
+warnings:
+- "OpenAlex 查询失败：HTTP 429（请求受限，请稍后重试或配置 API Key）: {\"error\":\"Rate limit exceeded\",\"message\":\"Insufficient budget. This\
+  \ request has no API key, so it counts against the free daily budget shared by everyone on your network's IP address, and\
+  \ that budget is used up ($0 remaining; resets at 18:29 UTC). Use your own key instead: add ?api_key=YOUR_KEY to t"
 ---
 
 ## 摘要

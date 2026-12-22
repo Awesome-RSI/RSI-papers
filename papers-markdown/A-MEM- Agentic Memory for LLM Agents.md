@@ -8,15 +8,21 @@ authors:
 - "Juntao Tan"
 - "Yongfeng Zhang"
 institutions:
-- "Rutgers University 2Independent Researcher 3AIOS Foundation"
-- "Rutgers, The State University of New Jersey"
-- "Ant Group (China)"
-- "Salesforce (United States)"
+- "Rutgers University"
+- "Independent Researcher"
+- "AIOS Foundation"
 year: 2025
+nickname: "A-MEM"
 published_at: "2025-02-17T18:36:14Z"
 updated_at: "2025-10-08T01:46:37Z"
+collection_added_at: "2026-08-31"
+venue: "NeurIPS 2025"
+publication_status: "accepted"
 abstract: |-
   While large language model (LLM) agents can effectively use external tools for complex real-world tasks, they require memory systems to leverage historical experiences. Current memory systems enable basic storage and retrieval but lack sophisticated memory organization, despite recent attempts to incorporate graph databases. Moreover, these systems' fixed operations and structures limit their adaptability across diverse tasks. To address this limitation, this paper proposes a novel agentic memory system for LLM agents that can dynamically organize memories in an agentic way. Following the basic principles of the Zettelkasten method, we designed our memory system to create interconnected knowledge networks through dynamic indexing and linking. When a new memory is added, we generate a comprehensive note containing multiple structured attributes, including contextual descriptions, keywords, and tags. The system then analyzes historical memories to identify relevant connections, establishing links where meaningful similarities exist. Additionally, this process enables memory evolution - as new memories are integrated, they can trigger updates to the contextual representations and attributes of existing historical memories, allowing the memory network to continuously refine its understanding. Our approach combines the structured organization principles of Zettelkasten with the flexibility of agent-driven decision making, allowing for more adaptive and context-aware memory management. Empirical experiments on six foundation models show superior improvement against existing SOTA baselines. The source code for evaluating performance is available at https://github.com/WujiangXu/A-mem, while the source code of the agentic memory system is available at https://github.com/WujiangXu/A-mem-sys.
+summary: >-
+  Turns each new memory into a structured note and lets it revise summaries, attributes, and links of related historical memories
+  in a Zettelkasten-style graph.
 arxiv_id: "2502.12110"
 doi: "10.48550/arXiv.2502.12110"
 url: "https://arxiv.org/abs/2502.12110v11"
@@ -31,36 +37,12 @@ github:
 research_directions:
 - "Natural Language Processing"
 - "Human-Computer Interaction"
-- "AI-based Problem Solving and Planning"
 research_keywords:
 - "Large Language Models"
 - "AI Agents"
-- "LLM agents"
-- "agentic memory"
-- "evolution of memory"
-- "knowledge networks"
-- "memory organization"
-- "dynamic indexing"
-- "knowledge representation"
-- "memory management"
 arxiv_categories:
 - "cs.CL"
 - "cs.HC"
-citation_count: 2080
-citation_source: "OpenAlex"
-citation_checked_at: "2026-12-22T09:39:21Z"
-metadata_sources:
-- "arxiv"
-- "pdf"
-- "openalex"
-extracted_at: "2026-12-22T09:39:15Z"
-nickname: "A-MEM"
-collection_added_at: "2026-08-31"
-venue: "NeurIPS 2025"
-publication_status: "accepted"
-summary: >-
-  Turns each new memory into a structured note and lets it revise summaries, attributes, and links of related historical memories
-  in a Zettelkasten-style graph.
 rsi_taxonomy:
   artifact:
   - "Non-parametric"
@@ -85,6 +67,19 @@ rsi_taxonomy:
 collection_metadata:
   collection: "awesome-rsi"
   type: "method"
+  repository: "https://github.com/Awesome-RSI/awesome-rsi"
+metadata_sources:
+- "awesome-rsi"
+- "arxiv"
+- "pdf"
+extracted_at: "2026-12-22T10:58:18Z"
+warnings:
+- "OpenAlex 查询失败：HTTP 429（请求受限，请稍后重试或配置 API Key）: {\"error\":\"Rate limit exceeded\",\"message\":\"Insufficient budget. This\
+  \ request has no API key, so it counts against the free daily budget shared by everyone on your network's IP address, and\
+  \ that budget is used up ($0 remaining; resets at 18:29 UTC). Use your own key instead: add ?api_key=YOUR_KEY to t"
+- "Semantic Scholar 查询失败：HTTP 429（请求受限，请稍后重试或配置 API Key）: {\"message\": \"Too Many Requests. Please wait and try again or\
+  \ apply for a key for higher rate limits. https://www.semanticscholar.org/product/api#api-key-form\", \"code\": \"429\"}"
+- "引用数暂不可用；可稍后重试，或通过环境变量配置 API Key"
 ---
 
 ## 摘要

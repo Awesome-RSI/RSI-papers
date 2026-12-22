@@ -12,13 +12,19 @@ authors:
 - "Weiqing Liu"
 - "Jiang Bian"
 institutions:
+- "Soochow University"
+- "Microsoft Research Asia"
+- "Peking University"
+- "Stony Brook University"
+- "University of Chicago"
+- "The University of Chicago"
 - "School of Computer Science and Technology, Soochow University"
 - "Jiangsu Key Lab of Language Computing, Suzhou 215123, China"
-- "Microsoft Research Asia 4Stony Brook University"
-- "Peking University 6The University of Chicago"
 year: 2026
+nickname: "Agent² RL-Bench"
 published_at: "2026-04-12T09:35:27Z"
 updated_at: "2026-11-19T15:29:28Z"
+collection_added_at: "2026-08-19"
 abstract: |-
   We introduce Agent^2 RL-Bench, a compact diagnostic benchmark for evaluating agentic RL post-training, which tests whether LLM agents can autonomously design, implement, debug, and execute post-training pipelines that improve foundation models. RL post-training increasingly drives model alignment and specialization, yet existing benchmarks are largely static, rewarding supervised fine-tuning or script generation without assessing an agent's ability to close an interactive RL loop. Agent^2 RL-Bench provides a unified agent-facing interface: each run starts from an isolated workspace containing a base model, task data, instructions, and a grading API, and agents must iterate within a fixed budget by training models and submitting artifacts for evaluation. The benchmark spans six tasks across three levels, from static rule-based training to judge-based optimization and closed-loop online RL with trajectory collection. Two diagnostic skills, namely runtime recording and post-hoc summarization, enable structured analysis of agent behavior, facilitating smooth and effective iteration of the benchmark's evaluation framework. Across five agent systems and six driver LLMs, agents show intelligent behavior but clear limitations: one RL-oriented run improves ALFWorld from 4.85 to 93.28 via SFT warm-up and GRPO with online rollouts, yet DeepSearchQA remains difficult, most successful routes rely on supervised pipelines, and interactive outcomes show large differences across agent stacks. Overall, Agent2 RL-Bench shows that current agents can sometimes engineer online RL, but stable agent-driven RL post-training remains rare under fixed budgets. It also demonstrates that our benchmark provides a strong and effective evaluation framework for future research in this direction. Code is available at https://github.com/microsoft/RD-Agent.
 arxiv_id: "2604.10547"
@@ -27,37 +33,18 @@ url: "https://arxiv.org/abs/2604.10547v3"
 pdf: "https://arxiv.org/pdf/2604.10547v3"
 github:
 - "https://github.com/microsoft/RD-Agent"
+tags:
+- "Post-Training & RL"
+- "Research Automation"
 research_directions:
 - "Artificial Intelligence"
-- "Reinforcement Learning in Robotics"
 research_keywords:
 - "Large Language Models"
 - "Reinforcement Learning"
 - "AI Agents"
 - "AI Safety"
-- "LLM agents"
-- "agentic reinforcement learning"
-- "supervised fine-tuning"
-- "ALFWorld"
-- "online reinforcement learning"
-- "Group Relative Policy Optimization"
-- "model alignment"
-- "benchmark"
 arxiv_categories:
 - "cs.AI"
-citation_count: 29
-citation_source: "OpenAlex"
-citation_checked_at: "2026-12-22T09:42:22Z"
-metadata_sources:
-- "arxiv"
-- "pdf"
-- "openalex"
-extracted_at: "2026-12-22T09:42:15Z"
-nickname: "Agent² RL-Bench"
-collection_added_at: "2026-08-19"
-tags:
-- "Post-Training & RL"
-- "Research Automation"
 rsi_taxonomy:
   artifact:
   - "Non-parametric"
@@ -66,9 +53,21 @@ rsi_taxonomy:
   mode:
   - "Online"
   - "Repeated / iterative"
+citation_count: 1
+citation_source: "awesome-rsi / Semantic Scholar"
 collection_metadata:
   collection: "awesome-rsi"
   type: "benchmark"
+  repository: "https://github.com/Awesome-RSI/awesome-rsi"
+metadata_sources:
+- "awesome-rsi"
+- "arxiv"
+- "pdf"
+extracted_at: "2026-12-22T10:58:18Z"
+warnings:
+- "OpenAlex 查询失败：HTTP 429（请求受限，请稍后重试或配置 API Key）: {\"error\":\"Rate limit exceeded\",\"message\":\"Insufficient budget. This\
+  \ request has no API key, so it counts against the free daily budget shared by everyone on your network's IP address, and\
+  \ that budget is used up ($0 remaining; resets at 18:29 UTC). Use your own key instead: add ?api_key=YOUR_KEY to t"
 ---
 
 ## 摘要

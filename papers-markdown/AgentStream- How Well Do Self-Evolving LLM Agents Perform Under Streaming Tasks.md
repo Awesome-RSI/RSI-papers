@@ -8,9 +8,17 @@ authors:
 - "Nicholas Jing Yuan"
 - "Qi Zhang"
 - "Tieniu Tan"
+institutions:
+- "University of Chinese Academy of Sciences"
+- "Microsoft"
+- "Institute of Automation, Chinese Academy of Sciences"
+- "Nanjing University"
+- "School of Artificial Intelligence, University of Chinese Academy of Sciences2 Microsoft"
 year: 2026
+nickname: "AgentStream"
 published_at: "2026-07-31T17:50:08Z"
 updated_at: "2026-09-27T07:16:51Z"
+collection_added_at: "2026-08-19"
 abstract: |-
   Large language model (LLM) agents can self-evolve by continually improving from their own accumulated experience. However, existing studies predominantly adopt independent evaluation. Consequently, the behavior of self-evolving agents in realistic streaming settings, where agents adapt to diverse and complex task streams, remains poorly understood. To address this gap, we introduce AgentStream, a unified framework that evaluates self-evolving agents spanning diverse evolution components by organizing agentic benchmarks into a configurable task stream and instantiating the \texttt{Isolated}, \texttt{Sequential}, and \texttt{Interleaved} streaming scenarios at test time, which progressively vary the scope and domain composition of the stream. Over these scenarios, we combinatorially evaluate five representative self-evolving methods across three frontier foundation models, disentangling how model capability, method architecture, and streaming scenario jointly shape self-evolution. Our results show that self-evolution reliability varies across streaming scenarios, the benefit of self-evolution is gated by model capability and is non-monotonic in model strength, and no single method dominates across models and scenarios. These findings offer concrete guidance for selecting self-evolving methods across models and streaming scenarios. Overall, we advocate that self-evolving agents should be evaluated under realistic task streams rather than isolated single-task settings.
 arxiv_id: "2608.00155"
@@ -20,40 +28,19 @@ pdf: "https://arxiv.org/pdf/2608.00155v2"
 github:
 - "https://github.com/microsoft/Sico"
 - "https://github.com/BerriAI/litellm"
+tags:
+- "Self-Evolution"
+- "Continual Learning"
 research_directions:
 - "Artificial Intelligence"
 - "Machine Learning"
-- "Data Stream Mining Techniques"
 research_keywords:
 - "Large Language Models"
 - "Self-Evolving Models"
 - "AI Agents"
-- "model capability"
-- "agent evaluation"
-- "LLM agents"
 arxiv_categories:
 - "cs.AI"
 - "cs.LG"
-citation_count: 10
-citation_source: "OpenAlex"
-citation_checked_at: "2026-12-22T09:46:40Z"
-metadata_sources:
-- "arxiv"
-- "pdf"
-- "openalex"
-extracted_at: "2026-12-22T09:46:36Z"
-warnings:
-- "未识别到机构；该论文可能未使用编号机构格式，且外部数据库无机构数据"
-nickname: "AgentStream"
-institutions:
-- "University of Chinese Academy of Sciences"
-- "Microsoft"
-- "Institute of Automation, Chinese Academy of Sciences"
-- "Nanjing University"
-collection_added_at: "2026-08-19"
-tags:
-- "Self-Evolution"
-- "Continual Learning"
 rsi_taxonomy:
   artifact:
   - "Non-parametric"
@@ -64,9 +51,21 @@ rsi_taxonomy:
   - "Online"
   - "Random order"
   - "Streaming"
+citation_count: 0
+citation_source: "awesome-rsi / Semantic Scholar"
 collection_metadata:
   collection: "awesome-rsi"
   type: "benchmark"
+  repository: "https://github.com/Awesome-RSI/awesome-rsi"
+metadata_sources:
+- "awesome-rsi"
+- "arxiv"
+- "pdf"
+extracted_at: "2026-12-22T10:58:18Z"
+warnings:
+- "OpenAlex 查询失败：HTTP 429（请求受限，请稍后重试或配置 API Key）: {\"error\":\"Rate limit exceeded\",\"message\":\"Insufficient budget. This\
+  \ request has no API key, so it counts against the free daily budget shared by everyone on your network's IP address, and\
+  \ that budget is used up ($0 remaining; resets at 18:29 UTC). Use your own key instead: add ?api_key=YOUR_KEY to t"
 ---
 
 ## 摘要

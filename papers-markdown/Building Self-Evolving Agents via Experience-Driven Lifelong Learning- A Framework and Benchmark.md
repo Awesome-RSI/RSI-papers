@@ -18,15 +18,30 @@ authors:
 - "Bo Zhang"
 - "Xipeng Qiu"
 - "Liang He"
+institutions:
+- "East China Normal University"
+- "Shanghai AI Laboratory"
+- "The Chinese University of Hong Kong"
+- "Fudan University"
+- "School of Computer Science and Technology, East China Normal University, Shanghai"
+- "The Chinese University of HongKong"
+- "Fudan University {jzhou, qchen, lhe}@cs.ecnu.edu.cn, rzheng20@fudan.edu.cn, kausal@stu.ecnu.edu.cn"
 year: 2025
+nickname: "StuLife"
 published_at: "2025-08-26T13:04:28Z"
 updated_at: "2026-01-26T06:00:10Z"
+collection_added_at: "2026-08-19"
 abstract: |-
   As AI advances toward general intelligence, the focus is shifting from systems optimized for static tasks to creating open-ended agents that learn continuously. In this paper, we introduce Experience-driven Lifelong Learning (ELL), a framework for building self-evolving agents capable of continuous growth through real-world interaction. The framework is built on four core principles: (1) Experience Exploration: Agents learn through continuous, self-motivated interaction with dynamic environments, navigating interdependent tasks and generating rich experiential trajectories. (2) Long-term Memory: Agents preserve and structure historical knowledge, including personal experiences, domain expertise, and commonsense reasoning, into a persistent memory system. (3) Skill Learning: Agents autonomously improve by abstracting recurring patterns from experience into reusable skills, which are actively refined and validated for application in new tasks. (4) Knowledge Internalization: Agents internalize explicit and discrete experiences into implicit and intuitive capabilities as "second nature". We also introduce StuLife, a benchmark dataset for ELL that simulates a student's holistic college journey, from enrollment to academic and personal development, across three core phases and ten detailed sub-scenarios. StuLife is designed around three key paradigm
 arxiv_id: "2508.19005"
 doi: "10.48550/arXiv.2508.19005"
 url: "https://arxiv.org/abs/2508.19005v6"
 pdf: "https://arxiv.org/pdf/2508.19005v6"
+tags:
+- "Self-Evolution"
+- "Memory"
+- "Skill Learning"
+- "Continual Learning"
 research_directions:
 - "Artificial Intelligence"
 - "Natural Language Processing"
@@ -41,28 +56,6 @@ research_keywords:
 arxiv_categories:
 - "cs.AI"
 - "cs.CL"
-metadata_sources:
-- "arxiv"
-- "pdf"
-extracted_at: "2026-12-22T09:40:23Z"
-warnings:
-- "OpenAlex 未找到标题和 arXiv ID 精确匹配的记录"
-- "Semantic Scholar 查询失败：HTTP 429（请求受限，请稍后重试或配置 API Key）: {\"message\": \"Too Many Requests. Please wait and try again or\
-  \ apply for a key for higher rate limits. https://www.semanticscholar.org/product/api#api-key-form\", \"code\": \"429\"}"
-- "引用数暂不可用；可稍后重试，或通过环境变量配置 API Key"
-- "未识别到机构；该论文可能未使用编号机构格式，且外部数据库无机构数据"
-nickname: "StuLife"
-institutions:
-- "East China Normal University"
-- "Shanghai AI Laboratory"
-- "The Chinese University of Hong Kong"
-- "Fudan University"
-collection_added_at: "2026-08-19"
-tags:
-- "Self-Evolution"
-- "Memory"
-- "Skill Learning"
-- "Continual Learning"
 rsi_taxonomy:
   artifact:
   - "Non-parametric"
@@ -78,6 +71,16 @@ citation_source: "awesome-rsi / Semantic Scholar"
 collection_metadata:
   collection: "awesome-rsi"
   type: "benchmark"
+  repository: "https://github.com/Awesome-RSI/awesome-rsi"
+metadata_sources:
+- "awesome-rsi"
+- "arxiv"
+- "pdf"
+extracted_at: "2026-12-22T10:58:18Z"
+warnings:
+- "OpenAlex 查询失败：HTTP 429（请求受限，请稍后重试或配置 API Key）: {\"error\":\"Rate limit exceeded\",\"message\":\"Insufficient budget. This\
+  \ request has no API key, so it counts against the free daily budget shared by everyone on your network's IP address, and\
+  \ that budget is used up ($0 remaining; resets at 18:29 UTC). Use your own key instead: add ?api_key=YOUR_KEY to t"
 ---
 
 ## 摘要

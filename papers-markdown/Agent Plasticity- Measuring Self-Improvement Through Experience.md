@@ -13,40 +13,33 @@ authors:
 - "Anuj Mahajan"
 - "Anirudh Goyal"
 institutions:
-- "UC Berkeley"
+- "University of California, Berkeley"
 - "Meta Superintelligence Labs"
 - "University of Washington"
-- "Princeton University AI agents increasingly operate in environments where they can diagnose failures and improve through\
-  \ experience, yet existing evaluations largely measure what an agent can do at a fixed point in time rather than how effectively\
-  \ it learns. Evaluating self-improvement requires answering three questions: does future performance improve and generalize\
-  \ beyond the interactions that enabled learning; how efficiently are new capabilities acquired; and where does the self-improvement\
-  \ process break down? To answer these questions, we study self-improvement in a controlled setting where agents amortize\
-  \ past experience into reusable artifacts that are inherited by future instances. At each checkpoint, we measure performance\
-  \ on training and held-out environment interactions while accounting for learning cost. Weintroduceagent plasticity, theefficiencywithwhichanagentconvertsexperienceintogainsin\
-  \ future held-out performance. Across multiple environments, frontier models exhibit sharply different improvement trajectories\
-  \ despite comparable opportunities to learn. Some achieve substantial and persistent gains, while others remain near or\
-  \ below their initial performance, and gains within the training regime often transfer only partially to out-of-distribution\
-  \ conditions. Endpoint capability and acquisition efficiency also diverge: the agent that ultimately performs best need\
-  \ not be the one that improves most efficiently. Tracing failures through the improvement loop further reveals different\
-  \ candidate bottlenecks. Agents with low plasticity often fail to reuse relevant artifacts, whereas more plastic agents\
-  \ may still fail despite reusing relevant artifacts, pointing to limitations in artifact quality, generalization, or application.\
-  \ Evaluating self-improving agents requires measuring not only what they can do, but how effectively they become better\
-  \ through experience. Correspondence:Harman Singh (harmans@berkeley.edu), Anirudh Goyal (agi@meta.com) 10−1 100 101 102\
-  \ 103 Cumulative learning cost (USD, log scale) 0 20 40 60 80 100Held-out ID score (%) Learning curves: Chess + Go + Hex\
-  \ (mean) Claude Fable 5 Claude Opus 5 GPT-5.6 Sol Claude Opus 4.8 GPT-5.5 GPT-5.6 Luna Saturation point Not saturated Fable\
-  \ 5Opus 55.6 SolOpus 4.8GPT-5.55.6 Luna 0 100 200 300Psat (pp per $1,000) 57 233 298 14 P (not sat.) Psat = 0 Psat (plasticity\
-  \ to saturation) Figure 1 Frontier agents differ widely in how efficiently experience helps them self-improve.(left) Held-out\
-  \ ID (in- distribution environment) score against cumulative learning cost. (right) plasticityP sat, i.e., Held-out ID score\
-  \ gain up to saturation point (solid stars on the left) per unit of learning cost. See Section 3.4."
+- "Princeton University"
+- "Frontier agents differ widely in how efficiently experience helps them self-improve.(left) Held-out ID (in- distribution\
+  \ environment) score against cumulative learning cost. (right) plasticityP sat, i.e., Held-out ID score gain up to saturation\
+  \ point (solid stars on the left) per unit of learning cost. See Section 3.4."
+- "Opus 55.6 SolOpus 4.8GPT-5.55.6 Luna 0 100 200 300Psat (pp per $1,000) 57 233 298"
+- "P (not sat.) Psat ="
+- "Psat (plasticity to saturation) Figure"
+- "Oct 2026"
 year: 2026
+nickname: "Agent Plasticity"
 published_at: "2026-10-06T17:58:57Z"
 updated_at: "2026-10-06T17:58:57Z"
+collection_added_at: "2026-10-12"
 abstract: |-
   AI agents increasingly operate in environments where they can diagnose failures and improve through experience, yet existing evaluations largely measure what an agent can do at a fixed point in time rather than how effectively it learns. Evaluating self-improvement requires answering three questions: does future performance improve and generalize beyond the interactions that enabled learning; how efficiently are new capabilities acquired; and where does the self-improvement process break down? To answer these questions, we study self-improvement in a controlled setting where agents amortize past experience into reusable artifacts that are inherited by future instances. At each checkpoint, we measure performance on training and held-out environment interactions while accounting for learning cost. We introduce agent plasticity, the efficiency with which an agent converts experience into gains in future held-out performance. Across multiple environments, frontier models exhibit sharply different improvement trajectories despite comparable opportunities to learn. Some achieve substantial and persistent gains, while others remain near or below their initial performance, and gains within the training regime often transfer only partially to out-of-distribution conditions. Endpoint capability and acquisition efficiency also diverge: the agent that ultimately performs best need not be the one that improves most efficiently. Tracing failures through the improvement loop further reveals different candidate bottlenecks. Agents with low plasticity often fail to reuse relevant artifacts, whereas more plastic agents may still fail despite reusing relevant artifacts, pointing to limitations in artifact quality, generalization, or application. Evaluating self-improving agents requires measuring not only what they can do, but how effectively they become better through experience.
 arxiv_id: "2610.08902"
 doi: "10.48550/arXiv.2610.08902"
 url: "https://arxiv.org/abs/2610.08902v1"
 pdf: "https://arxiv.org/pdf/2610.08902v1"
+tags:
+- "Self-Evolution"
+- "Learning Dynamics"
+- "Skill Learning"
+- "Memory"
 research_directions:
 - "Artificial Intelligence"
 research_keywords:
@@ -54,25 +47,6 @@ research_keywords:
 - "AI Agents"
 arxiv_categories:
 - "cs.AI"
-citation_count: 4
-citation_source: "Semantic Scholar"
-citation_checked_at: "2026-12-22T09:54:11Z"
-metadata_sources:
-- "arxiv"
-- "pdf"
-- "semantic_scholar"
-extracted_at: "2026-12-22T09:54:04Z"
-warnings:
-- "OpenAlex 查询失败：HTTP 429（请求受限，请稍后重试或配置 API Key）: {\"error\":\"Rate limit exceeded\",\"message\":\"Insufficient budget. This\
-  \ request has no API key, so it counts against the free daily budget shared by everyone on your network's IP address, and\
-  \ that budget is used up ($0 remaining; resets at 18:29 UTC). Use your own key instead: add ?api_key=YOUR_KEY to t"
-nickname: "Agent Plasticity"
-collection_added_at: "2026-10-12"
-tags:
-- "Self-Evolution"
-- "Learning Dynamics"
-- "Skill Learning"
-- "Memory"
 rsi_taxonomy:
   artifact:
   - "Non-parametric"
@@ -84,9 +58,21 @@ rsi_taxonomy:
   - "Online"
   - "Streaming"
   - "Offline"
+citation_count: 0
+citation_source: "awesome-rsi / Semantic Scholar"
 collection_metadata:
   collection: "awesome-rsi"
   type: "benchmark"
+  repository: "https://github.com/Awesome-RSI/awesome-rsi"
+metadata_sources:
+- "awesome-rsi"
+- "arxiv"
+- "pdf"
+extracted_at: "2026-12-22T10:58:18Z"
+warnings:
+- "OpenAlex 查询失败：HTTP 429（请求受限，请稍后重试或配置 API Key）: {\"error\":\"Rate limit exceeded\",\"message\":\"Insufficient budget. This\
+  \ request has no API key, so it counts against the free daily budget shared by everyone on your network's IP address, and\
+  \ that budget is used up ($0 remaining; resets at 18:29 UTC). Use your own key instead: add ?api_key=YOUR_KEY to t"
 ---
 
 ## 摘要

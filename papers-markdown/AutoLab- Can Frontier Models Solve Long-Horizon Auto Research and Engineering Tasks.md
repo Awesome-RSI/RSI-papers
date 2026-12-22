@@ -21,12 +21,31 @@ authors:
 - "Alex Pentland"
 - "Zichen Chen"
 institutions:
-- "University of Washington 2Stanford University 3UCSB 4UCSD 5University of Notre Dame"
-- "Princeton University 7NUS 8University of Waterloo 9MIT 10NVIDIA 11Bake AI 12Google"
-- "MIT-IBM Computing Research Lab 14Independent Researcher ∗Equal contribution. ✉ Corresponding author."
+- "University of Washington"
+- "Stanford University"
+- "University of California, Santa Barbara"
+- "University of California, San Diego"
+- "University of Notre Dame"
+- "Princeton University"
+- "National University of Singapore"
+- "University of Waterloo"
+- "Massachusetts Institute of Technology"
+- "NVIDIA"
+- "Bake AI"
+- "Google"
+- "MIT–IBM Watson AI Lab"
+- "Independent Researcher"
+- "MIT"
+- "UCSB"
+- "UCSD"
+- "NUS"
+- "MIT-IBM Computing Research Lab"
+- "Independent Researcher ∗Equal contribution. ✉ Corresponding author."
 year: 2026
+nickname: "AutoLab"
 published_at: "2026-06-03T16:36:54Z"
 updated_at: "2026-06-03T16:36:54Z"
+collection_added_at: "2026-08-19"
 abstract: |-
   Scientific and engineering progress is fundamentally a long-horizon iterative process: proposing changes, running experiments, measuring outcomes, and continuously refining artifacts. Yet existing benchmarks for frontier models primarily evaluate either single-turn responses or short-horizon agent trajectories, failing to capture the challenges of sustained iterative improvement over extended time horizons. To address this gap, we introduce AutoLab, a new benchmark for ultra long-horizon closed-loop optimization. AutoLab consists of 36 realistic, expert-curated tasks spanning four diverse domains: system optimization, puzzle & challenge, model development, and CUDA kernel optimization. Each task begins with a correct but deliberately suboptimal baseline and challenges agents to improve it within a strict wall-clock budget. Evaluating 17 state-of-the-art models reveals the dominant predictor of success is not the quality of an agent's initial attempt, but its persistence in repeatedly benchmarking, editing, and incorporating empirical feedback. While claude-opus-4.6 exhibits strong long-horizon optimization capabilities, most frontier models, including several proprietary ones, either terminate prematurely or exhaust their budgets with minimal progress. These results underscore the importance of time awareness and persistent iteration in autonomous agents. We open-source the full benchmark, evaluation harness, and task artifacts, to accelerate research toward truly capable long-horizon agents.
 arxiv_id: "2606.05080"
@@ -39,34 +58,14 @@ github:
 - "https://github.com/badlogic/pi-mono"
 - "https://github.com/autolabhq/autolab"
 - "https://github.com/karpathy/autoresearch"
+tags:
+- "Research Automation"
 research_directions:
 - "Artificial Intelligence"
 - "Machine Learning"
-- "AI-based Problem Solving and Planning"
-research_keywords:
-- "long-horizon agents"
-- "closed-loop optimization"
-- "system optimization"
-- "iterative improvement"
-- "model development"
-- "autonomous agents"
-- "frontier models"
-- "Claude Opus"
 arxiv_categories:
 - "cs.AI"
 - "cs.LG"
-citation_count: 34
-citation_source: "OpenAlex"
-citation_checked_at: "2026-12-22T09:44:47Z"
-metadata_sources:
-- "arxiv"
-- "pdf"
-- "openalex"
-extracted_at: "2026-12-22T09:44:40Z"
-nickname: "AutoLab"
-collection_added_at: "2026-08-19"
-tags:
-- "Research Automation"
 rsi_taxonomy:
   artifact:
   - "Non-parametric"
@@ -75,9 +74,21 @@ rsi_taxonomy:
   mode:
   - "Online"
   - "Repeated / iterative"
+citation_count: 2
+citation_source: "awesome-rsi / Semantic Scholar"
 collection_metadata:
   collection: "awesome-rsi"
   type: "benchmark"
+  repository: "https://github.com/Awesome-RSI/awesome-rsi"
+metadata_sources:
+- "awesome-rsi"
+- "arxiv"
+- "pdf"
+extracted_at: "2026-12-22T10:58:18Z"
+warnings:
+- "OpenAlex 查询失败：HTTP 429（请求受限，请稍后重试或配置 API Key）: {\"error\":\"Rate limit exceeded\",\"message\":\"Insufficient budget. This\
+  \ request has no API key, so it counts against the free daily budget shared by everyone on your network's IP address, and\
+  \ that budget is used up ($0 remaining; resets at 18:29 UTC). Use your own key instead: add ?api_key=YOUR_KEY to t"
 ---
 
 ## 摘要

@@ -11,51 +11,32 @@ authors:
 - "Frederic Sala"
 - "Matei Zaharia"
 - "Joseph E. Gonzalez"
+institutions:
+- "University of California, Berkeley"
+- "Snorkel AI"
+- "University of Wisconsin–Madison"
 year: 2026
+nickname: "CL-Bench"
 published_at: "2026-06-04T03:43:28Z"
 updated_at: "2026-06-04T03:43:28Z"
+collection_added_at: "2026-08-19"
 abstract: |-
   Continual learning, the ability of AI systems to improve through sequential experience, has attracted substantial interest, but no high-quality benchmark exists to evaluate it. We introduce Continual Learning Bench (CL-Bench), the first difficult, expert-validated benchmark designed to measure whether LLM-based systems genuinely improve with experience. CL-Bench spans six diverse domains (software engineering, signal processing, disease outbreak forecasting, database querying, strategic game-playing, and demand forecasting), each validated by domain experts and designed so that tasks share a learnable latent structure (codebase layout, disease outbreak dynamics, opponent strategies) that a stateful system can discover online but a stateless one cannot. We evaluate frontier models across several agent architectures, from naive in-context learning (ICL) to dedicated memory systems, introducing a gain metric to isolate learning from prior capabilities. We find that these systems leave headroom for improved continual learning: agents frequently overfit to immediate observations or fail to reuse knowledge across instances, and dedicated memory systems do not fix this -- in fact, naive ICL outperforms systems dedicated to memory management. CL-Bench is the first benchmark to evaluate continual learning across diverse real-world domains with expert-validated tasks and isolate online learning from underlying model capability, showing a need for better continual learning systems.
 arxiv_id: "2606.05661"
 doi: "10.48550/arXiv.2606.05661"
 url: "https://arxiv.org/abs/2606.05661v1"
 pdf: "https://arxiv.org/pdf/2606.05661v1"
-research_directions:
-- "Artificial Intelligence"
-- "Natural Language Processing"
-- "Domain Adaptation and Few-Shot Learning"
-research_keywords:
-- "Large Language Models"
-- "continual learning"
-- "in-context learning"
-- "memory systems"
-- "knowledge reuse"
-- "database queries"
-- "LLM agents"
-- "demand forecasting"
-- "overfitting"
-arxiv_categories:
-- "cs.AI"
-- "cs.CL"
-citation_count: 46
-citation_source: "OpenAlex"
-citation_checked_at: "2026-12-22T09:44:53Z"
-metadata_sources:
-- "arxiv"
-- "pdf"
-- "openalex"
-extracted_at: "2026-12-22T09:44:47Z"
-warnings:
-- "未识别到机构；该论文可能未使用编号机构格式，且外部数据库无机构数据"
-nickname: "CL-Bench"
-institutions:
-- "University of California, Berkeley"
-- "Snorkel AI"
-- "University of Wisconsin–Madison"
-collection_added_at: "2026-08-19"
 tags:
 - "Continual Learning"
 - "Self-Evolution"
+research_directions:
+- "Artificial Intelligence"
+- "Natural Language Processing"
+research_keywords:
+- "Large Language Models"
+arxiv_categories:
+- "cs.AI"
+- "cs.CL"
 rsi_taxonomy:
   artifact:
   - "Non-parametric"
@@ -65,9 +46,21 @@ rsi_taxonomy:
   mode:
   - "Online"
   - "Streaming"
+citation_count: 3
+citation_source: "awesome-rsi / Semantic Scholar"
 collection_metadata:
   collection: "awesome-rsi"
   type: "benchmark"
+  repository: "https://github.com/Awesome-RSI/awesome-rsi"
+metadata_sources:
+- "awesome-rsi"
+- "arxiv"
+- "pdf"
+extracted_at: "2026-12-22T10:58:18Z"
+warnings:
+- "OpenAlex 查询失败：HTTP 429（请求受限，请稍后重试或配置 API Key）: {\"error\":\"Rate limit exceeded\",\"message\":\"Insufficient budget. This\
+  \ request has no API key, so it counts against the free daily budget shared by everyone on your network's IP address, and\
+  \ that budget is used up ($0 remaining; resets at 18:29 UTC). Use your own key instead: add ?api_key=YOUR_KEY to t"
 ---
 
 ## 摘要

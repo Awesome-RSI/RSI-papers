@@ -8,26 +8,25 @@ authors:
 - "Chugang Yi"
 - "Haizhao Yang"
 institutions:
+- "The Chinese University of Hong Kong"
+- "University of Maryland"
 - "Department of Physics, The Chinese University of Hong Kong, Hong Kong SAR, China"
 - "Department of Mathematics, University of Maryland, College Park, MD, USA"
-- "Department of Computer Science, University of Maryland, College Park, MD, USA Contents 1 Introduction 2 2 Related W ork\
-  \ 4 2.1 Axis I: The Unit of Search . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 4 2.2 Axis II: The\
-  \ Verification Regime . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 5 2.3 Axis III: Budget Allocation . . .\
-  \ . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 5 3 Minimal Instance of the Agon Philosophy 5 4 The AgonAlpha\
-  \ System 7 4.1 Problem Formalization . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 7 4.2 The Two-Role\
-  \ Contract . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 7 4.3 Adversarial Verification Protocol .\
-  \ . . . . . . . . . . . . . . . . . . . . . . . . . . . . 7 4.4 Two-Level Budget Allocation . . . . . . . . . . . . . .\
-  \ . . . . . . . . . . . . . . . . . 8 5 Evaluation and Artifact Release 11 5.1 Protocol . . . . . . . . . . . . . . . .\
-  \ . . . . . . . . . . . . . . . . . . . . . . . . . . . 11 5.2 Overview . . . . . . . . . . . . . . . . . . . . . . . .\
-  \ . . . . . . . . . . . . . . . . . . 11 5.3 Reviewer Interventions (Q2) . . . . . . . . . . . . . . . . . . . . . . . .\
-  \ . . . . . . . . 14 5.4 Allocation and Concurrency (Q3) . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 14 5.5\
-  \ Artifact Completeness . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 14 6 Discussion and Limitations\
-  \ 14 7 Conclusion 15 Deployment summary 18 ∗Equal contribution."
+- "Department of Computer Science, University of Maryland, College Park, MD, USA Contents"
 year: 2026
+nickname: "AgonAlpha"
 published_at: "2026-08-04T16:00:35Z"
 updated_at: "2026-08-04T16:00:35Z"
+collection_added_at: "2026-11-12"
+venue: "arXiv preprint"
+publication_status: "preprint"
 abstract: |-
   Language models can propose many plausible trading factors, but an autonomous research system must also allocate its evaluation budget, verify its own evidence, and preserve how each candidate was produced. We present AgonAlpha, an architecture that searches over frozen research artifacts---hypotheses, executable expressions, platform evidence, rationales, and review status---rather than formulas alone. To our knowledge, AgonAlpha is the first alpha-mining system to combine verified artifact search, a fresh-context adversarial reviewer with re-execution and veto authority, and pending-aware parallel budget allocation, together with a complete public evidence trail. Independent deployments on WorldQuant BRAIN produced SPECTACULAR-grade alphas across five users and six model backends, with Fitness reaching 9.50 and Sharpe reaching 3.48, while retaining prompt-to-expression provenance for every submission.
+summary: >-
+  Searches for trading alphas as a tree of frozen research artifacts—each pairing a hypothesis, executable FASTEXPR formula,
+  WorldQuant BRAIN simulation evidence, economic rationale, and review verdict that descendants inherit—allocating lineages
+  with pending-aware PW-MCTS while each proposer–reviewer pipeline refines 16 candidates through a halving tournament and
+  a fresh-context reviewer audits evidence integrity with re-execution and veto authority.
 arxiv_id: "2608.11250"
 doi: "10.48550/arXiv.2608.11250"
 url: "https://arxiv.org/abs/2608.11250v1"
@@ -37,31 +36,11 @@ research_directions:
 - "Multiagent Systems"
 - "q-fin.CP"
 - "q-fin.PM"
-- "Stock Market Forecasting Methods"
-research_keywords:
-- "agentic search"
 arxiv_categories:
 - "cs.AI"
 - "cs.MA"
 - "q-fin.CP"
 - "q-fin.PM"
-citation_count: 4
-citation_source: "OpenAlex"
-citation_checked_at: "2026-12-22T09:47:50Z"
-metadata_sources:
-- "arxiv"
-- "pdf"
-- "openalex"
-extracted_at: "2026-12-22T09:47:45Z"
-nickname: "AgonAlpha"
-collection_added_at: "2026-11-12"
-venue: "arXiv preprint"
-publication_status: "preprint"
-summary: >-
-  Searches for trading alphas as a tree of frozen research artifacts—each pairing a hypothesis, executable FASTEXPR formula,
-  WorldQuant BRAIN simulation evidence, economic rationale, and review verdict that descendants inherit—allocating lineages
-  with pending-aware PW-MCTS while each proposer–reviewer pipeline refines 16 candidates through a halving tournament and
-  a fresh-context reviewer audits evidence integrity with re-execution and veto authority.
 rsi_taxonomy:
   artifact:
   - "Non-parametric"
@@ -95,6 +74,19 @@ rsi_taxonomy:
 collection_metadata:
   collection: "awesome-rsi"
   type: "method"
+  repository: "https://github.com/Awesome-RSI/awesome-rsi"
+metadata_sources:
+- "awesome-rsi"
+- "arxiv"
+- "pdf"
+extracted_at: "2026-12-22T10:58:18Z"
+warnings:
+- "OpenAlex 查询失败：HTTP 429（请求受限，请稍后重试或配置 API Key）: {\"error\":\"Rate limit exceeded\",\"message\":\"Insufficient budget. This\
+  \ request has no API key, so it counts against the free daily budget shared by everyone on your network's IP address, and\
+  \ that budget is used up ($0 remaining; resets at 18:29 UTC). Use your own key instead: add ?api_key=YOUR_KEY to t"
+- "Semantic Scholar 查询失败：HTTP 429（请求受限，请稍后重试或配置 API Key）: {\"message\": \"Too Many Requests. Please wait and try again or\
+  \ apply for a key for higher rate limits. https://www.semanticscholar.org/product/api#api-key-form\", \"code\": \"429\"}"
+- "引用数暂不可用；可稍后重试，或通过环境变量配置 API Key"
 ---
 
 ## 摘要
