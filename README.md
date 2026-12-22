@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="assets/awesome-rsi-logo.png" alt="Awesome RSI Logo" width="180">
+</p>
+
 # RSI-papers
 
 用于展示论文元信息的 GitHub Pages 静态网站，支持标题、作者、摘要和关键词搜索，以及年份筛选和排序。
