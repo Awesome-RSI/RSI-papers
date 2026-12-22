@@ -4,6 +4,11 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+    inputs:
+      test_urls:
+        description: "手动测试收录提交（逗号分隔的 URL，留空则按 sitemap 增量）"
+        required: false
+        default: ""
 
 permissions:
   contents: read
@@ -42,12 +47,19 @@ jobs:
         run: |
           git show HEAD~1:sitemap.xml > /tmp/old_sitemap.xml 2>/dev/null || touch /tmp/old_sitemap.xml
           python3 - <<'EOF'
-          import json, re
-          old = set(re.findall(r"<loc>(.*?)</loc>", open("/tmp/old_sitemap.xml").read()))
-          new = set(re.findall(r"<loc>(.*?)</loc>", open("sitemap.xml").read()))
-          json.dump(sorted(new - old), open("new_urls.json", "w"))
-          print(f"new URLs: {len(new - old)}")
+          import json, re, os
+          manual = os.environ.get("TEST_URLS", "").strip()
+          if manual:
+              urls = [u.strip() for u in manual.split(",") if u.strip()]
+          else:
+              old = set(re.findall(r"<loc>(.*?)</loc>", open("/tmp/old_sitemap.xml").read()))
+              new = set(re.findall(r"<loc>(.*?)</loc>", open("sitemap.xml").read()))
+              urls = sorted(new - old)
+          json.dump(urls, open("new_urls.json", "w"))
+          print(f"new URLs: {len(urls)}")
           EOF
+        env:
+          TEST_URLS: ${{ inputs.test_urls }}
       - name: Submit new URLs to search engines
         continue-on-error: true
         env:
