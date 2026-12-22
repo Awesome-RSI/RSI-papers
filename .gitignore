@@ -28,3 +28,6 @@ dream-rsi-official/
 .DS_Store
 Thumbs.db
 *.swp
+
+# Link check reports
+link_check_report.txt
