@@ -23,31 +23,24 @@ async function loadQuestion() {
     const faqIndex = Number(params.get("faq"));
     const questionIndex = Number(params.get("q"));
 
-    const [response, slugs] = await Promise.all([fetch("data/papers.json"), loadPaperSlugs()]);
+    const response = await fetch("data/papers.json");
     if (!response.ok) throw new Error(`HTTP ${response.status}`);
     const data = await response.json();
     const papers = Array.isArray(data) ? data : data.papers || [];
-    window.__PAPER_SLUGS__ = slugs;
     const paper = Number.isInteger(paperId) && paperId >= 0 ? papers[paperId] : null;
     if (!paper) {
       showError(t("notFound"), t("notFoundDescription"));
       return;
     }
 
-    let entry;
-    let question;
-    try {
-      const entries = await fetchFaqEntries(paper);
-      entry = entries[faqIndex];
-      question = entry && splitFaqQuestions(entry)[questionIndex];
-    } catch (error) {
-      console.error(error);
-    }
+    // FAQ 已在同步阶段解析进 papers.json 的 paper.faqs
+    const entry = (paper.faqs || [])[faqIndex];
+    const question = entry && entry.questions[questionIndex];
     if (!question) {
       showError(t("notFound"), t("notFoundDescription"));
       return;
     }
-    renderState = { paper, entry, question };
+    renderState = { paper, paperIndex: paperId, entry, question };
     renderQuestion();
   } catch (error) {
     showError(t("detailLoadFailed"), t("detailLoadFailedDescription"));
@@ -60,7 +53,7 @@ function renderQuestion() {
   const paperIndex = Number.isInteger(renderState.paperIndex)
     ? renderState.paperIndex
     : Number(new URLSearchParams(window.location.search).get("paper"));
-  const paperUrl = paperDetailUrl(paperIndex, window.__PAPER_SLUGS__ || null);
+  const paperUrl = renderState.paperUrl || paperDetailUrl(paper, paperIndex);
   document.title = `${question.title} · RSI Papers`;
   if (typeof trackDetailView === 'function') trackDetailView('faq', question.title);
   document.querySelector("#faq-back").href = paperUrl + "#paper-faqs";

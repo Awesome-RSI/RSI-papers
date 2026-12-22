@@ -2,8 +2,6 @@ const detail = document.querySelector("#paper-detail");
 let currentPaper;
 let currentPaperId = -1;
 let currentFaqs = [];
-let faqLoadFailed = false;
-let paperSlugs = null;
 
 function text(value) {
   return value == null ? "" : String(value);
@@ -95,14 +93,17 @@ function renderPaper(paper) {
   const links = document.createElement("div");
   links.className = "detail-links";
   for (const [key, label] of [["url", t("paperPage")], ["pdf", t("readPdf")], ["github", t("codeRepository")], ["doi", "DOI ↗"]]) {
-    if (!paper[key]) continue;
-    const link = document.createElement("a");
-    link.href = key === "doi" && !text(paper[key]).startsWith("http") ? `https://doi.org/${paper[key]}` : paper[key];
-    link.target = "_blank";
-    link.rel = "noopener noreferrer";
-    link.dataset.track = "paper_link_" + key;
-    link.textContent = label;
-    links.append(link);
+    const values = key === "github" && Array.isArray(paper[key]) ? paper[key] : [paper[key]];
+    for (const value of values) {
+      if (!value) continue;
+      const link = document.createElement("a");
+      link.href = key === "doi" && !text(value).startsWith("http") ? `https://doi.org/${value}` : value;
+      link.target = "_blank";
+      link.rel = "noopener noreferrer";
+      link.dataset.track = "paper_link_" + key;
+      link.textContent = label;
+      links.append(link);
+    }
   }
 
   const basic = createSection(t("basicInfo"));
@@ -156,21 +157,12 @@ function renderPaper(paper) {
     detail.append(research);
   }
 
-  if (currentFaqs.length || faqLoadFailed) renderFaqs();
+  if (currentFaqs.length) renderFaqs();
 }
 
 function renderFaqs() {
   const section = createSection(t("faq"));
   section.id = "paper-faqs";
-  if (faqLoadFailed) {
-    const message = document.createElement("p");
-    message.className = "faq-error";
-    message.textContent = t("faqLoadFailed");
-    section.append(message);
-    detail.append(section);
-    return;
-  }
-
   currentFaqs.forEach((faq, faqIndex) => {
     const container = document.createElement("div");
     container.className = "faq-document";
@@ -181,11 +173,11 @@ function renderFaqs() {
     }
     const list = document.createElement("ul");
     list.className = "faq-question-list";
-    for (const [questionIndex, question] of splitFaqQuestions(faq).entries()) {
+    for (const [questionIndex, question] of (faq.questions || []).entries()) {
       const item = document.createElement("li");
       const link = document.createElement("a");
       // papers/ 子目录下的生成页需要 ../ 回到站点根
-      link.href = `../${faqQuestionUrl(currentPaperId, faqIndex, questionIndex, paperSlugs)}`;
+      link.href = `../${faqQuestionUrl(currentPaper, faqIndex, questionIndex, currentPaperId)}`;
       link.textContent = question.title;
       item.append(link);
       list.append(item);
@@ -196,14 +188,9 @@ function renderFaqs() {
   detail.append(section);
 }
 
-async function loadFaqs(paper) {
-  try {
-    // 构建期生成的 papers/<slug>.html 已内联 FAQ 内容，无需再请求
-    currentFaqs = window.__PAPER_FAQS__ !== undefined ? window.__PAPER_FAQS__ : await fetchFaqEntries(paper);
-  } catch (error) {
-    faqLoadFailed = true;
-    console.error(error);
-  }
+function loadFaqs(paper) {
+  // FAQ 已在同步阶段解析进 papers.json 的 paper.faqs
+  currentFaqs = paper.faqs || [];
   if (currentPaper === paper) renderPaper(currentPaper);
 }
 
@@ -212,13 +199,11 @@ async function loadPaper() {
   if (window.__PAPER__) {
     currentPaper = window.__PAPER__;
     currentPaperId = Number.isInteger(window.__PAPER_INDEX__) ? window.__PAPER_INDEX__ : -1;
-    paperSlugs = await loadPaperSlugs();
     renderPaper(currentPaper);
     loadFaqs(currentPaper);
     return;
   }
   try {
-    paperSlugs = await loadPaperSlugs();
     const response = await fetch("data/papers.json");
     if (!response.ok) throw new Error(`HTTP ${response.status}`);
     const data = await response.json();

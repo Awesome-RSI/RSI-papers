@@ -1,7 +1,6 @@
 const container = document.querySelector("#faqs-list");
 let faqItems = [];
 let activePaperId = null;
-let paperSlugs = null;
 
 function renderFilterBar() {
   const bar = document.createElement("div");
@@ -10,11 +9,11 @@ function renderFilterBar() {
     const chip = document.createElement("button");
     chip.type = "button";
     chip.className = "faq-filter-chip";
-    if (group.paperId === activePaperId) chip.classList.add("active");
-    chip.setAttribute("aria-pressed", group.paperId === activePaperId ? "true" : "false");
+    if (group.paperIndex === activePaperId) chip.classList.add("active");
+    chip.setAttribute("aria-pressed", group.paperIndex === activePaperId ? "true" : "false");
     chip.textContent = `${group.paperNickname} ${group.questions.length}`;
     chip.addEventListener("click", () => {
-      activePaperId = activePaperId === group.paperId ? null : group.paperId;
+      activePaperId = activePaperId === group.paperIndex ? null : group.paperIndex;
       renderFaqsList();
     });
     bar.append(chip);
@@ -28,7 +27,7 @@ function renderFaqsList() {
   header.className = "faq-list-header";
   const heading = document.createElement("h1");
   heading.className = "faqs-page-title";
-  const visibleItems = activePaperId == null ? faqItems : faqItems.filter((group) => group.paperId === activePaperId);
+  const visibleItems = activePaperId == null ? faqItems : faqItems.filter((group) => group.paperIndex === activePaperId);
   const total = visibleItems.reduce((sum, group) => sum + group.questions.length, 0);
   heading.textContent = `${t("faqNav")} · ${total}`;
   header.append(heading);
@@ -69,7 +68,7 @@ function renderFaqsList() {
 
       const tag = document.createElement("a");
       tag.className = "faq-paper-tag";
-      tag.href = paperDetailUrl(group.paperId, paperSlugs);
+      tag.href = paperDetailUrl(group, group.paperIndex);
       tag.textContent = group.paperNickname;
       body.append(tag);
       row.append(body);
@@ -92,40 +91,27 @@ function renderFaqsList() {
 }
 
 async function loadAllFaqs() {
+  // 构建期已在 faqs.html 内联轻量列表数据；本地开发回退到 papers.json
+  if (window.__FAQ_LIST__) {
+    faqItems = window.__FAQ_LIST__;
+    renderFaqsList();
+    return;
+  }
   try {
-    // 只加载含 FAQ 的论文索引（KB 级），不下载 1MB 的 papers.json
-    const [indexResponse, faqsResponse] = await Promise.all([
-      fetch("data/faq_papers.json", { cache: "no-cache" }),
-      fetch("data/faqs.json", { cache: "no-cache" }),
-    ]);
-    if (!indexResponse.ok) throw new Error(`HTTP ${indexResponse.status}`);
-    if (!faqsResponse.ok) throw new Error(`HTTP ${faqsResponse.status}`);
-    const faqPapers = await indexResponse.json();
-    const faqsByKey = (await faqsResponse.json()).faqs || {};
-    paperSlugs = await loadPaperSlugs();
+    const response = await fetch("data/papers.json", { cache: "no-cache" });
+    if (!response.ok) throw new Error(`HTTP ${response.status}`);
+    const data = await response.json();
+    const papers = Array.isArray(data) ? data : data.papers || [];
 
     faqItems = [];
-    await Promise.all(faqPapers.map(async ({ paperIndex, key, title, nickname }) => {
-      const entries = faqsByKey[key];
-      if (!entries?.length) return;
-      let loaded;
-      try {
-        loaded = await Promise.all(entries.map(async (entry) => {
-          const entryResponse = await fetch(entry.source, { cache: "no-cache" });
-          if (!entryResponse.ok) throw new Error(`${entry.source}: HTTP ${entryResponse.status}`);
-          return { ...entry, markdown: await entryResponse.text() };
-        }));
-      } catch (error) {
-        console.error(error);
-        return;
-      }
+    papers.forEach((paper, paperIndex) => {
       const questions = [];
-      loaded.forEach((entry, faqIndex) => {
-        splitFaqQuestions(entry).forEach((question, questionIndex) => {
-          const baseUrl = faqBaseUrl(entry);
+      (paper.faqs || []).forEach((entry, faqIndex) => {
+        const baseUrl = faqBaseUrl(entry);
+        entry.questions.forEach((question, questionIndex) => {
           questions.push({
             title: question.title,
-            href: faqQuestionUrl(paperIndex, faqIndex, questionIndex, paperSlugs),
+            href: faqQuestionUrl(paper, faqIndex, questionIndex, paperIndex),
             excerpt: firstMarkdownParagraph(question.content, { baseUrl }),
             image: firstMarkdownImage(question.content, { baseUrl })?.src || "",
           });
@@ -133,14 +119,14 @@ async function loadAllFaqs() {
       });
       if (questions.length) {
         faqItems.push({
-          paperId: paperIndex,
-          paperTitle: title || t("unknownTitle"),
-          paperNickname: nickname || title || t("unknownTitle"),
+          paperIndex,
+          paperTitle: paper.title || t("unknownTitle"),
+          paperNickname: paper.nickname || paper.title || t("unknownTitle"),
           questions,
         });
       }
-    }));
-    faqItems.sort((a, b) => a.paperId - b.paperId);
+    });
+    faqItems.sort((a, b) => a.paperIndex - b.paperIndex);
   } catch (error) {
     console.error(error);
     document.title = `${t("detailLoadFailed")} · RSI Papers`;

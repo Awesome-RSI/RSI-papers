@@ -1,50 +1,31 @@
 #!/usr/bin/env python3
-"""为每篇论文生成独立的静态详情页（papers/<slug>.html）。
+"""使用 data/papers.json 渲染静态页面（纯渲染，不读取任何 Markdown）。
 
 生成内容：
-- <title> / meta description / canonical / ScholarlyArticle JSON-LD（利于搜索引擎收录）
-- 内联 window.__PAPER__ / __PAPER_INDEX__ / __PAPER_FAQS__，paper.js 直接渲染，不再 fetch
-- data/paper_slugs.json：索引 → slug 映射，供 app.js / faqs.js / faq.js 拼接链接
-- sitemap.xml：静态页面 + 全部论文页
+- papers/<slug>.html：论文详情页（内联 window.__PAPER__）
+- questions/<slug>-f<i>-q<j>.html：FAQ 问题页（内联 window.__FAQ_QUESTION__）
+- faqs.html：FAQ 列表页（内联轻量 window.__FAQ_LIST__ 后原地重写）
+- sitemap.xml
 """
 import argparse
 import json
 import re
 from datetime import date
 from pathlib import Path
-from urllib.parse import quote
+from urllib.parse import quote, urljoin
 from xml.sax.saxutils import escape
 
-import sync_papers
+SITE_URL = "https://awesome-rsi.github.io/RSI-papers"
 
 ROOT = Path(__file__).resolve().parents[1]
 TEMPLATE = ROOT / "paper.html"
 
-
-def slugify(title, index):
-    slug = re.sub(r"[^a-z0-9\u4e00-\u9fff]+", "-", str(title or "").lower()).strip("-")
-    return slug or f"paper-{index}"
-
-
-def unique_slugs(papers):
-    slugs, used = [], set()
-    for index, paper in enumerate(papers):
-        base = slugify(paper.get("title"), index)
-        slug, suffix = base, 2
-        while slug in used:
-            slug = f"{base}-{suffix}"
-            suffix += 1
-        used.add(slug)
-        slugs.append(slug)
-    return slugs
+MATH_SUPERSCRIPTS = str.maketrans("0123456789+-=()", "⁰¹²³⁴⁵⁶⁷⁸⁹⁺⁻⁼⁽⁾")
+MATH_SUBSCRIPTS = str.maketrans("0123456789+-=()", "₀₁₂₃₄₅₆₇₈₉₊₋₌₍₎")
 
 
 def plain_text(value):
     return re.sub(r"\s+", " ", str(value or "")).strip()
-
-
-MATH_SUPERSCRIPTS = str.maketrans("0123456789+-=()", "⁰¹²³⁴⁵⁶⁷⁸⁹⁺⁻⁼⁽⁾")
-MATH_SUBSCRIPTS = str.maketrans("0123456789+-=()", "₀₁₂₃₄₅₆₇₈₉₊₋₌₍₎")
 
 
 def _math_script(content, table):
@@ -74,7 +55,7 @@ def json_ld_of(paper, canonical):
         "@type": "ScholarlyArticle",
         "headline": format_math_text(paper.get("title")),
         "url": canonical,
-        "isPartOf": {"@type": "WebSite", "name": "RSI Papers", "url": sync_papers.SITE_URL + "/"},
+        "isPartOf": {"@type": "WebSite", "name": "RSI Papers", "url": SITE_URL + "/"},
     }
     if paper.get("authors"):
         article["author"] = [{"@type": "Person", "name": name} for name in paper["authors"]]
@@ -89,111 +70,120 @@ def json_ld_of(paper, canonical):
     return json.dumps(article, ensure_ascii=False)
 
 
-def inline_faqs(paper, faqs_dir_entries):
-    """返回 [{'title','source','markdown'}]，markdown 在构建期内联，页面不再发请求。"""
-    entries = faqs_dir_entries or []
-    inlined = []
-    for entry in entries:
-        source = ROOT / entry["source"]
-        markdown = source.read_text(encoding="utf-8") if source.exists() else ""
-        inlined.append({"title": entry.get("title", ""), "source": entry["source"], "markdown": markdown})
-    return inlined
+def inline_script(variables):
+    return "\n".join(f"window.{key} = {json.dumps(value, ensure_ascii=False)};" for key, value in variables.items())
 
 
-def paper_key(record):
-    return sync_papers.paper_key(record)
+def relativize_template(html):
+    """生成页位于子目录，资源引用与站内链接需要 ../ 前缀。"""
+    for src in ("styles.css", "i18n.js", "venue.js", "markdown.js", "faq-utils.js", "paper.js", "faq.js", "track.js"):
+        html = html.replace(f'src="{src}', f'src="../{src}').replace(f'href="{src}', f'href="../{src}')
+    return html.replace('href="./"', 'href="../"').replace('href="./faqs.html"', 'href="../faqs.html"')
 
 
-def build_paper_page(template, paper, index, slug, site_url, faq_entries):
+def build_paper_page(template, paper, slug, site_url):
     canonical = f"{site_url}/papers/{quote(slug)}.html"
     title = format_math_text(plain_text(paper.get("title"))) or "Untitled"
     description = description_of(paper)
-    inline = {
-        "__PAPER_INDEX__": index,
-        "__PAPER__": paper,
-        "__PAPER_FAQS__": inline_faqs(paper, faq_entries),
-    }
-    inline_script = "\n".join(f"window.{key} = {json.dumps(value, ensure_ascii=False)};" for key, value in inline.items())
-
-    html = template
-    # 生成页位于 papers/ 子目录，资源引用与站内链接需要 ../ 前缀
-    for src in ("styles.css", "i18n.js", "venue.js", "markdown.js", "faq-utils.js", "paper.js", "track.js"):
-        html = html.replace(f'src="{src}', f'src="../{src}').replace(f'href="{src}', f'href="../{src}')
-    html = html.replace('href="./"', 'href="../"').replace('href="./faqs.html"', 'href="../faqs.html"')
-    # 模板里的通用 description 会被论文专属 description 替代，避免重复
+    html = relativize_template(template)
     html = html.replace('  <meta name="description" content="RSI 论文详情。">\n', "")
-
-    # 静态 head 信息：具体 title / description / canonical / JSON-LD（覆盖 data-i18n 占位）
     head = (
         f"<title>{escape(title)} · RSI Papers</title>\n"
         f'  <meta name="description" content="{escape(description, {chr(34): "&quot;"})}">\n'
         f'  <link rel="canonical" href="{escape(canonical)}">\n'
         f'  <script type="application/ld+json">{json_ld_of(paper, canonical)}</script>'
     )
-    html = html.replace(
-        '<title data-i18n="detailTitle">论文详情 · RSI Papers</title>',
-        head,
-    )
-    # 内联论文数据与 FAQ 内容
+    html = html.replace('<title data-i18n="detailTitle">论文详情 · RSI Papers</title>', head)
+    script = inline_script({"__PAPER__": paper})
     html = html.replace(
         '<script src="../track.js" defer></script>',
-        f"<script>\n  {inline_script}\n  </script>\n  <script src=\"../track.js\" defer></script>",
+        f"<script>\n  {script}\n  </script>\n  <script src=\"../track.js\" defer></script>",
     )
     return html
 
 
-# ---- FAQ 问题页（与前端 markdown.js / faq-utils.js 的问题切分逻辑保持一致）----
-
-def strip_frontmatter(markdown):
-    return re.sub(r"^---[ \t]*\n[\s\S]*?\n---[ \t]*(?:\n|$)", "", re.sub(r"\r\n?", "\n", markdown), count=1)
-
-
-def parse_fence(line):
-    match = re.match(r"^ {0,3}(`{3,}|~{3,})([^\n]*)$", line)
-    if not match:
-        return None
-    marker = match.group(1)[0]
-    info = match.group(2).strip()
-    if marker == "`" and "`" in info:
-        return None
-    return {"marker": marker, "length": len(match.group(1))}
-
-
-def is_fence_end(line, fence):
-    match = re.match(r"^ {0,3}(`{3,}|~{3,})[ \t]*$", line)
-    return bool(match and match.group(1)[0] == fence["marker"] and len(match.group(1)) >= fence["length"])
-
-
-def split_questions(markdown):
-    """与 splitFaqQuestions() 对齐：按二级 ATX 标题切分，跳过代码块内的标题。"""
-    content = strip_frontmatter(markdown)
-    headings = []
-    fence = None
-    offset = 0
-    for line in content.split("\n"):
-        if fence:
-            if is_fence_end(line, fence):
-                fence = None
-        else:
-            opening = parse_fence(line)
-            if opening:
-                fence = opening
-            else:
-                match = re.match(r"^(#{1,6})[ \t]+(.+?)[ \t]*$", line)
-                if match and len(match.group(1)) == 2:
-                    headings.append({"text": match.group(2), "index": offset, "length": len(line)})
-        offset += len(line) + 1
-    return [
-        {"title": h["text"], "content": content[h["index"] + h["length"]:headings[i + 1]["index"] if i + 1 < len(headings) else len(content)]}
-        for i, h in enumerate(headings)
-    ]
-
+# ---- FAQ 列表内联数据的摘要与配图提取（与 markdown.js 的 plainMarkdownText / firstMarkdownImage 对齐） ----
 
 def plain_markdown(markdown):
-    text = re.sub(r"!\[([^\]]*)\]\([^)]*\)", r"\1", markdown)
-    text = re.sub(r"\[([^\]]*)\]\([^)]*\)", r"\1", text)
-    text = re.sub(r"[`*#>|]", "", text)
+    text = re.sub(r"!\[\[[^\]\n]+\]\]|!\[[^\]\n]*\]\([^\n)]+\)", "", markdown)
+    text = re.sub(r"\[([^\]\n]+)\]\([^)]+\)", r"\1", text)
+    text = re.sub(r"[`*#~]", "", text)
     return plain_text(text)
+
+
+def first_markdown_paragraph(markdown):
+    lines = []
+    for line in str(markdown).replace("\r\n", "\n").split("\n"):
+        if re.match(r"^#{1,6}[ \t]", line) or re.match(r"^[ \t]*(>|[-*+][ \t]|\d+[.)][ \t]|---+|___+|\*\*\*+)", line):
+            continue
+        if not line.strip():
+            if lines:
+                break
+            continue
+        lines.append(line.strip())
+    return plain_markdown(" ".join(lines))
+
+
+IMAGE_TOKEN_RE = re.compile(r"!\[\[([^\]\n]+)\]\]|!\[([^\]\n]*)\]\(([^)\n]+)\)")
+
+
+def resolve_image(source, base_url, attachment_base_url, wiki):
+    base = attachment_base_url if wiki and "/" not in source else base_url
+    url = urljoin(base, source)
+    return url if url.startswith(("http:", "https:")) else ""
+
+
+def first_markdown_image(markdown, base_url):
+    """base_url 为 FAQ 源文件所在目录的站点地址，返回绝对图片地址或空字符串。"""
+    attachment_base_url = urljoin(base_url, "static/")
+    for match in IMAGE_TOKEN_RE.finditer(str(markdown)):
+        if match.group(1) is not None:
+            parts = match.group(1).split("|")
+            source = parts[0].strip()
+            wiki = True
+        else:
+            destination = match.group(3).strip()
+            source = destination[1:-1] if destination.startswith("<") and destination.endswith(">") else destination.split(" ", 1)[0]
+            wiki = False
+        url = resolve_image(source, base_url, attachment_base_url, wiki)
+        if url:
+            return url
+    return ""
+
+
+def faq_source_base_url(site_url, source):
+    directory = source.rsplit("/", 1)[0] if "/" in source else ""
+    return f"{site_url}/" + (f"{directory}/" if directory else "")
+
+
+def question_href(slug, faq_index, question_index):
+    return f"questions/{quote(slug)}-f{faq_index}-q{question_index}.html"
+
+
+def faq_list_payload(papers, site_url):
+    """FAQ 列表页内联的轻量数据：论文索引、名称、问题标题、摘要、页面地址。"""
+    groups = []
+    for index, paper in enumerate(papers):
+        faqs = paper.get("faqs") or []
+        questions = []
+        for faq_index, doc in enumerate(faqs):
+            base_url = faq_source_base_url(site_url, doc["source"])
+            for question_index, question in enumerate(doc["questions"]):
+                questions.append({
+                    "title": question["title"],
+                    "href": question_href(paper["slug"], faq_index, question_index),
+                    "excerpt": first_markdown_paragraph(question["content"])[:300],
+                    "image": first_markdown_image(question["content"], base_url),
+                })
+        if questions:
+            groups.append({
+                "paperIndex": index,
+                "slug": paper["slug"],
+                "title": paper.get("title", ""),
+                "nickname": paper.get("nickname", ""),
+                "questions": questions,
+            })
+    return groups
 
 
 def faq_description(question):
@@ -215,25 +205,12 @@ def faq_json_ld(question, canonical):
     return json.dumps(page, ensure_ascii=False)
 
 
-def build_question_page(template, paper, paper_index, slug, faq_index, question_index, question, entry, site_url):
+def build_question_page(template, paper, slug, faq_index, question_index, question, entry, site_url):
     page_slug = f"{slug}-f{faq_index}-q{question_index}"
     canonical = f"{site_url}/questions/{quote(page_slug)}.html"
     title = plain_text(question["title"]) or "FAQ"
     description = faq_description(question)
-    inline = {
-        "__FAQ_QUESTION__": {
-            "paper": paper,
-            "paperIndex": paper_index,
-            "entry": {"title": entry.get("title", ""), "source": entry["source"], "markdown": entry["markdown"]},
-            "question": question,
-        },
-    }
-    inline_script = "\n".join(f"window.{key} = {json.dumps(value, ensure_ascii=False)};" for key, value in inline.items())
-
-    html = template
-    for src in ("styles.css", "i18n.js", "venue.js", "markdown.js", "faq-utils.js", "faq.js", "track.js"):
-        html = html.replace(f'src="{src}', f'src="../{src}').replace(f'href="{src}', f'href="../{src}')
-    html = html.replace('href="./"', 'href="../"').replace('href="./faqs.html"', 'href="../faqs.html"')
+    html = relativize_template(template)
     html = html.replace('  <meta name="description" content="常见问题详情。">\n', "")
     head = (
         f"<title>{escape(title)} · RSI Papers</title>\n"
@@ -242,11 +219,30 @@ def build_question_page(template, paper, paper_index, slug, faq_index, question_
         f'  <script type="application/ld+json">{faq_json_ld(question, canonical)}</script>'
     )
     html = html.replace('<title data-i18n="faqDetailTitle">问题详情 · RSI Papers</title>', head)
+    script = inline_script({
+        "__FAQ_QUESTION__": {
+            "paper": paper,
+            "paperUrl": f"../papers/{quote(slug)}.html",
+            "entry": {"title": entry["title"], "source": entry["source"]},
+            "question": question,
+        },
+    })
     html = html.replace(
         '<script src="../track.js" defer></script>',
-        f"<script>\n  {inline_script}\n  </script>\n  <script src=\"../track.js\" defer></script>",
+        f"<script>\n  {script}\n  </script>\n  <script src=\"../track.js\" defer></script>",
     )
     return page_slug, html
+
+
+FAQ_LIST_INLINE_RE = re.compile(r"<script>\s*window\.__FAQ_LIST__[\s\S]*?</script>\s*")
+
+
+def build_faq_list_page(template_path, papers, site_url):
+    """在 faqs.html 模板中内联轻量 FAQ 列表数据（幂等，可重复构建）。"""
+    html = template_path.read_text(encoding="utf-8")
+    html = FAQ_LIST_INLINE_RE.sub("", html)
+    script = f"<script>\n  window.__FAQ_LIST__ = {json.dumps(faq_list_payload(papers, site_url), ensure_ascii=False)};\n  </script>\n  "
+    return html.replace('<script src="faqs.js', script + '<script src="faqs.js')
 
 
 def write_sitemap(urls, site_url, output):
@@ -267,21 +263,21 @@ def write_sitemap(urls, site_url, output):
 
 
 def main():
-    parser = argparse.ArgumentParser(description="为每篇论文和每个 FAQ 问题生成独立静态页")
-    parser.add_argument("--site-url", default=sync_papers.SITE_URL, help="站点根地址")
+    parser = argparse.ArgumentParser(description="使用 data/papers.json 渲染论文页、FAQ 页与 sitemap")
+    parser.add_argument("--site-url", default=SITE_URL, help="站点根地址")
     parser.add_argument("--papers", type=Path, default=ROOT / "data" / "papers.json")
-    parser.add_argument("--faqs", type=Path, default=ROOT / "data" / "faqs.json")
     parser.add_argument("--out-dir", type=Path, default=ROOT / "papers")
     parser.add_argument("--questions-dir", type=Path, default=ROOT / "questions")
     args = parser.parse_args()
     site_url = args.site_url.rstrip("/")
 
     papers = json.loads(args.papers.read_text(encoding="utf-8"))
-    papers = papers if isinstance(papers, list) else papers.get("papers", [])
-    faqs_data = json.loads(args.faqs.read_text(encoding="utf-8")) if args.faqs.exists() else {}
-    faqs_by_key = faqs_data.get("faqs", {})
+    if not isinstance(papers, list):
+        raise SystemExit(f"{args.papers}: 顶层必须是论文对象数组")
+    for paper in papers:
+        if not paper.get("slug"):
+            raise SystemExit(f"{args.papers}: 论文 {paper.get('title', '')!r} 缺少 slug，请先运行 scripts/sync_papers.py")
 
-    slugs = unique_slugs(papers)
     template = TEMPLATE.read_text(encoding="utf-8")
     faq_template = (ROOT / "faq.html").read_text(encoding="utf-8")
     args.out_dir.mkdir(parents=True, exist_ok=True)
@@ -289,31 +285,24 @@ def main():
 
     urls = [("", "weekly", "1.0"), ("faqs.html", "weekly", "0.6")]
     question_count = 0
-    faq_papers = []
-    for index, paper in enumerate(papers):
-        slug = slugs[index]
-        page = build_paper_page(template, paper, index, slug, site_url, faqs_by_key.get(paper_key(paper)))
+    for paper in papers:
+        slug = paper["slug"]
+        page = build_paper_page(template, paper, slug, site_url)
         (args.out_dir / f"{slug}.html").write_text(page, encoding="utf-8")
         urls.append((f"papers/{quote(slug)}.html", "monthly", "0.8"))
-        entries = faqs_by_key.get(paper_key(paper)) or []
-        if entries:
-            faq_papers.append({"paperIndex": index, "key": paper_key(paper), "title": paper.get("title", ""), "nickname": paper.get("nickname", "")})
-        for faq_index, entry in enumerate(entries):
-            source = ROOT / entry["source"]
-            markdown = source.read_text(encoding="utf-8") if source.exists() else ""
-            for question_index, question in enumerate(split_questions(markdown)):
+        for faq_index, entry in enumerate(paper.get("faqs") or []):
+            for question_index, question in enumerate(entry["questions"]):
                 page_slug, page = build_question_page(
-                    faq_template, paper, index, slug, faq_index, question_index, question,
-                    {"title": entry.get("title", ""), "source": entry["source"], "markdown": markdown}, site_url,
+                    faq_template, paper, slug, faq_index, question_index, question, entry, site_url,
                 )
                 (args.questions_dir / f"{page_slug}.html").write_text(page, encoding="utf-8")
                 urls.append((f"questions/{quote(page_slug)}.html", "monthly", "0.6"))
                 question_count += 1
 
-    (ROOT / "data" / "paper_slugs.json").write_text(json.dumps(slugs, ensure_ascii=False) + "\n", encoding="utf-8")
-    (ROOT / "data" / "faq_papers.json").write_text(json.dumps(faq_papers, ensure_ascii=False) + "\n", encoding="utf-8")
+    faqs_page = build_faq_list_page(ROOT / "faqs.html", papers, site_url)
+    (ROOT / "faqs.html").write_text(faqs_page, encoding="utf-8")
     write_sitemap(urls, site_url, ROOT / "sitemap.xml")
-    print(f"已生成 {len(slugs)} 个论文详情页、{question_count} 个 FAQ 问题页，并更新 sitemap.xml 与 data/paper_slugs.json")
+    print(f"已生成 {len(papers)} 个论文详情页、{question_count} 个 FAQ 问题页，并更新 faqs.html 与 sitemap.xml")
 
 
 if __name__ == "__main__":
