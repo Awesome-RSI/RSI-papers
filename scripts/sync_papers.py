@@ -4,6 +4,7 @@
 职责：
 - 扫描 papers-markdown/**/*.md，严格解析 YAML Front Matter。
 - 提取正文 "## 摘要" / "## 核心思路" 为 abstract_zh / summary_zh。
+- 提取正文笔记小节（## 创新点 / ## 局限性 / ## 下一步工作 / ## 阅读笔记）为 notes。
 - 检查稳定论文标识重复，为每篇论文生成唯一 slug。
 - 扫描 faqs/**/*.md，解析问题并关联到论文。
 - 全部校验成功后原子写入 data/papers.json；任何失败保留旧文件。
@@ -340,6 +341,23 @@ def clean_section(content):
     return cleaned
 
 
+# 论文笔记小节（Markdown 正文，原样保留进入 papers.json 的 notes 字段）
+NOTE_SECTIONS = ("创新点", "局限性", "下一步工作", "阅读笔记")
+
+
+def clean_note_section(content):
+    """去除列表标记后仍全部为 Paperflow 引导文字的节视为未编写。"""
+    items = []
+    for line in content.split("\n"):
+        stripped = line.strip()
+        if not stripped:
+            continue
+        items.append(re.sub(r"^[-*+]\s+", "", stripped))
+    if not items or all(item.startswith("由人工或 Agent") for item in items):
+        return ""
+    return content.strip("\n").strip()
+
+
 # ---------------------------------------------------------------------------
 # 论文与 FAQ 解析、校验
 # ---------------------------------------------------------------------------
@@ -433,6 +451,13 @@ def parse_paper_markdown(path):
     summary_zh = clean_section(sections.get("核心思路", ""))
     if summary_zh:
         paper["summary_zh"] = summary_zh
+    notes = {}
+    for title in NOTE_SECTIONS:
+        content = clean_note_section(sections.get(title, ""))
+        if content:
+            notes[title] = content
+    if notes:
+        paper["notes"] = notes
     return paper
 
 

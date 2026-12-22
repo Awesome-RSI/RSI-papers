@@ -97,7 +97,7 @@ class ParsePaperMarkdownTest(unittest.TestCase):
         self.assertEqual(paper["title"], "Example Paper: A Study")
         self.assertEqual(paper["abstract_zh"], "这是一篇**示例论文**的中文摘要。")
         self.assertEqual(paper["summary_zh"], "核心思路内容。")
-        self.assertNotIn("创新点", paper)
+        self.assertEqual(paper["notes"], {"创新点": "- 不进入网站数据。"})
         self.assertNotIn("repository", paper["collection_metadata"])
 
     def test_treats_placeholder_section_as_empty(self):
