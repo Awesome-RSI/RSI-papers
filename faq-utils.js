@@ -38,3 +38,19 @@ function splitFaqQuestions(entry) {
 function faqBaseUrl(entry) {
   return new URL(entry.source, window.location.href).href;
 }
+
+// 论文详情页地址：优先使用 build_pages.py 生成的 papers/<slug>.html，回退到 paper.html?id=N
+async function loadPaperSlugs() {
+  try {
+    const response = await fetch("data/paper_slugs.json", { cache: "no-cache" });
+    if (!response.ok) return null;
+    const slugs = await response.json();
+    return Array.isArray(slugs) ? slugs : null;
+  } catch (error) {
+    return null;
+  }
+}
+
+function paperDetailUrl(index, slugs) {
+  return slugs && slugs[index] ? `papers/${encodeURIComponent(slugs[index])}.html` : `paper.html?id=${index}`;
+}

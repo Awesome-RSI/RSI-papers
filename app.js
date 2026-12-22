@@ -1,5 +1,5 @@
 const PAGE_SIZE = 20;
-const state = { papers: [], covers: new Map(), query: "", year: "", venue: "", tag: "", topVenueOnly: false, githubOnly: false, sort: "newest", page: 1 };
+const state = { papers: [], slugs: null, covers: new Map(), query: "", year: "", venue: "", tag: "", topVenueOnly: false, githubOnly: false, sort: "newest", page: 1 };
 
 const elements = {
   list: document.querySelector("#papers"),
@@ -144,7 +144,7 @@ function render() {
       more.textContent = `+${tags.length - 3}`;
       card.querySelector(".paper-tags").append(more);
     }
-    const detailUrl = `paper.html?id=${state.papers.indexOf(paper)}`;
+    const detailUrl = paperDetailUrl(state.papers.indexOf(paper), state.slugs);
     const cover = state.covers.get(paperKey(paper));
     if (cover) {
       const article = card.querySelector(".paper-card");
@@ -261,10 +261,11 @@ async function loadPaperCovers() {
 
 async function loadPapers() {
   try {
-    const response = await fetch("data/papers.json");
+    const [response, slugs] = await Promise.all([fetch("data/papers.json"), loadPaperSlugs()]);
     if (!response.ok) throw new Error(`HTTP ${response.status}`);
     const data = await response.json();
     state.papers = Array.isArray(data) ? data : data.papers || [];
+    state.slugs = slugs;
     renderStats();
   } catch (error) {
     document.querySelector("#empty-title").textContent = t("loadFailed");

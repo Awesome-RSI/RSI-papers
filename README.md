@@ -106,4 +106,12 @@ python3 scripts/sync_faqs.py
 2. 在仓库 **Settings → Pages → Build and deployment** 中，将 **Source** 设为 **GitHub Actions**。
 3. 推送后 `Deploy GitHub Pages` 工作流自动发布。组织站点地址为 `https://awesome-rsi.github.io/RSI-papers/`；使用自定义域名时可在 Pages 设置中配置。
 
+发布工作流会先运行 `scripts/build_pages.py`，为每篇论文生成独立的静态详情页（`papers/<slug>.html`，含专属 title/description/canonical/结构化数据，利于搜索引擎收录），并更新 `sitemap.xml` 与 `data/paper_slugs.json`。本地预览或调试时可手动运行：
+
+```bash
+python3 scripts/build_pages.py
+```
+
+生成产物（`papers/`、`data/paper_slugs.json`）已加入 `.gitignore`，由 CI 在部署时重新生成；`sitemap.xml` 保留在仓库中作为基线。更换站点域名时，修改 `scripts/sync_papers.py` 中的 `SITE_URL`。
+
 若使用 `<你的用户名>.github.io` 仓库，站点则发布到 `https://<你的用户名>.github.io/`。

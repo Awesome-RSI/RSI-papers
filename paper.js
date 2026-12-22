@@ -183,7 +183,8 @@ function renderFaqs() {
     for (const [questionIndex, question] of splitFaqQuestions(faq).entries()) {
       const item = document.createElement("li");
       const link = document.createElement("a");
-      link.href = `faq.html?paper=${currentPaperId}&faq=${faqIndex}&q=${questionIndex}`;
+      // papers/ 子目录下的生成页需要 ../ 回到站点根
+      link.href = `${window.__PAPER__ ? "../" : ""}faq.html?paper=${currentPaperId}&faq=${faqIndex}&q=${questionIndex}`;
       link.textContent = question.title;
       item.append(link);
       list.append(item);
@@ -196,7 +197,8 @@ function renderFaqs() {
 
 async function loadFaqs(paper) {
   try {
-    currentFaqs = await fetchFaqEntries(paper);
+    // 构建期生成的 papers/<slug>.html 已内联 FAQ 内容，无需再请求
+    currentFaqs = window.__PAPER_FAQS__ !== undefined ? window.__PAPER_FAQS__ : await fetchFaqEntries(paper);
   } catch (error) {
     faqLoadFailed = true;
     console.error(error);
@@ -205,6 +207,14 @@ async function loadFaqs(paper) {
 }
 
 async function loadPaper() {
+  // 构建期生成的独立页面：论文数据已内联
+  if (window.__PAPER__) {
+    currentPaper = window.__PAPER__;
+    currentPaperId = Number.isInteger(window.__PAPER_INDEX__) ? window.__PAPER_INDEX__ : -1;
+    renderPaper(currentPaper);
+    loadFaqs(currentPaper);
+    return;
+  }
   try {
     const response = await fetch("data/papers.json");
     if (!response.ok) throw new Error(`HTTP ${response.status}`);

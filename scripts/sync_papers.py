@@ -1,9 +1,7 @@
 #!/usr/bin/env python3
 import argparse
 import json
-from datetime import date
 from pathlib import Path
-from xml.sax.saxutils import escape
 
 SITE_URL = "https://awesome-rsi.github.io/RSI-papers"
 
@@ -88,41 +86,15 @@ def load_papers(source):
     return deduplicate(papers)
 
 
-def write_sitemap(papers, site_url, output):
-    today = date.today().isoformat()
-    urls = [
-        ("", "weekly", "1.0"),
-        ("faqs.html", "weekly", "0.6"),
-    ]
-    urls += [(f"paper.html?id={index}", "monthly", "0.8") for index in range(len(papers))]
-    entries = "\n".join(
-        f"  <url><loc>{escape(site_url + '/' + path)}</loc>"
-        + (f"<lastmod>{today}</lastmod>" if path else "")
-        + f"<changefreq>{freq}</changefreq><priority>{priority}</priority></url>"
-        for path, freq, priority in urls
-    )
-    output.write_text(
-        '<?xml version="1.0" encoding="UTF-8"?>\n'
-        '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
-        f"{entries}\n"
-        "</urlset>\n",
-        encoding="utf-8",
-    )
-    print(f"已生成 {len(urls)} 条 URL 的站点地图到 {output}")
-
-
 def main():
     parser = argparse.ArgumentParser(description="将论文 JSON 元数据同步到网站")
     parser.add_argument("--source", type=Path, default=Path.home() / ".cache" / "papers")
     parser.add_argument("--output", type=Path, default=Path(__file__).resolve().parents[1] / "data" / "papers.json")
-    parser.add_argument("--site-url", default=SITE_URL, help="站点根地址，用于生成 sitemap.xml")
-    parser.add_argument("--sitemap", type=Path, default=Path(__file__).resolve().parents[1] / "sitemap.xml")
     args = parser.parse_args()
     papers = load_papers(args.source)
     args.output.parent.mkdir(parents=True, exist_ok=True)
     args.output.write_text(json.dumps(papers, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print(f"已同步 {len(papers)} 篇论文到 {args.output}")
-    write_sitemap(papers, args.site_url.rstrip("/"), args.sitemap)
 
 
 if __name__ == "__main__":
