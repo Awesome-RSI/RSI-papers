@@ -99,17 +99,28 @@ async function loadAllFaqs() {
     const papers = Array.isArray(data) ? data : data.papers || [];
     paperSlugs = slugs;
 
+    // faqs.json 只请求一次；只有真正含 FAQ 的论文才请求其 Markdown
+    const faqsResponse = await fetch("data/faqs.json", { cache: "no-cache" });
+    if (!faqsResponse.ok) throw new Error(`HTTP ${faqsResponse.status}`);
+    const faqsByKey = (await faqsResponse.json()).faqs || {};
+
     faqItems = [];
     await Promise.all(papers.map(async (paper, paperId) => {
-      let entries;
+      const entries = faqsByKey[paperKey(paper)];
+      if (!entries?.length) return;
+      let loaded;
       try {
-        entries = await fetchFaqEntries(paper);
+        loaded = await Promise.all(entries.map(async (entry) => {
+          const entryResponse = await fetch(entry.source, { cache: "no-cache" });
+          if (!entryResponse.ok) throw new Error(`${entry.source}: HTTP ${entryResponse.status}`);
+          return { ...entry, markdown: await entryResponse.text() };
+        }));
       } catch (error) {
         console.error(error);
         return;
       }
       const questions = [];
-      entries.forEach((entry, faqIndex) => {
+      loaded.forEach((entry, faqIndex) => {
         splitFaqQuestions(entry).forEach((question, questionIndex) => {
           const baseUrl = faqBaseUrl(entry);
           questions.push({
