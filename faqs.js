@@ -2,6 +2,10 @@ const container = document.querySelector("#faqs-list");
 let faqItems = [];
 let activePaperId = null;
 
+function paperLabel(group) {
+  return group.paperNickname || group.nickname || group.paperTitle || group.title || t("unknownTitle");
+}
+
 function renderFilterBar() {
   const bar = document.createElement("div");
   bar.className = "faq-filter-bar";
@@ -11,7 +15,7 @@ function renderFilterBar() {
     chip.className = "faq-filter-chip";
     if (group.paperIndex === activePaperId) chip.classList.add("active");
     chip.setAttribute("aria-pressed", group.paperIndex === activePaperId ? "true" : "false");
-    chip.textContent = `${group.paperNickname} ${group.questions.length}`;
+    chip.textContent = `${paperLabel(group)} ${group.questions.length}`;
     chip.addEventListener("click", () => {
       activePaperId = activePaperId === group.paperIndex ? null : group.paperIndex;
       renderFaqsList();
@@ -69,7 +73,7 @@ function renderFaqsList() {
       const tag = document.createElement("a");
       tag.className = "faq-paper-tag";
       tag.href = paperDetailUrl(group, group.paperIndex);
-      tag.textContent = group.paperNickname;
+      tag.textContent = paperLabel(group);
       body.append(tag);
       row.append(body);
 
