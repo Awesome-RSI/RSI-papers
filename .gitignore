@@ -2,6 +2,7 @@
 papers/
 questions/
 data/paper_slugs.json
+data/faq_papers.json
 
 # Dependencies / build artifacts
 node_modules/

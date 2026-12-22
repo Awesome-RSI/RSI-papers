@@ -272,12 +272,16 @@ def main():
 
     urls = [("", "weekly", "1.0"), ("faqs.html", "weekly", "0.6")]
     question_count = 0
+    faq_papers = []
     for index, paper in enumerate(papers):
         slug = slugs[index]
         page = build_paper_page(template, paper, index, slug, site_url, faqs_by_key.get(paper_key(paper)))
         (args.out_dir / f"{slug}.html").write_text(page, encoding="utf-8")
         urls.append((f"papers/{quote(slug)}.html", "monthly", "0.8"))
-        for faq_index, entry in enumerate(faqs_by_key.get(paper_key(paper)) or []):
+        entries = faqs_by_key.get(paper_key(paper)) or []
+        if entries:
+            faq_papers.append({"paperIndex": index, "key": paper_key(paper), "title": paper.get("title", ""), "nickname": paper.get("nickname", "")})
+        for faq_index, entry in enumerate(entries):
             source = ROOT / entry["source"]
             markdown = source.read_text(encoding="utf-8") if source.exists() else ""
             for question_index, question in enumerate(split_questions(markdown)):
@@ -290,6 +294,7 @@ def main():
                 question_count += 1
 
     (ROOT / "data" / "paper_slugs.json").write_text(json.dumps(slugs, ensure_ascii=False) + "\n", encoding="utf-8")
+    (ROOT / "data" / "faq_papers.json").write_text(json.dumps(faq_papers, ensure_ascii=False) + "\n", encoding="utf-8")
     write_sitemap(urls, site_url, ROOT / "sitemap.xml")
     print(f"已生成 {len(slugs)} 个论文详情页、{question_count} 个 FAQ 问题页，并更新 sitemap.xml 与 data/paper_slugs.json")
 

@@ -93,20 +93,20 @@ function renderFaqsList() {
 
 async function loadAllFaqs() {
   try {
-    const [response, slugs] = await Promise.all([fetch("data/papers.json"), loadPaperSlugs()]);
-    if (!response.ok) throw new Error(`HTTP ${response.status}`);
-    const data = await response.json();
-    const papers = Array.isArray(data) ? data : data.papers || [];
-    paperSlugs = slugs;
-
-    // faqs.json 只请求一次；只有真正含 FAQ 的论文才请求其 Markdown
-    const faqsResponse = await fetch("data/faqs.json", { cache: "no-cache" });
+    // 只加载含 FAQ 的论文索引（KB 级），不下载 1MB 的 papers.json
+    const [indexResponse, faqsResponse] = await Promise.all([
+      fetch("data/faq_papers.json", { cache: "no-cache" }),
+      fetch("data/faqs.json", { cache: "no-cache" }),
+    ]);
+    if (!indexResponse.ok) throw new Error(`HTTP ${indexResponse.status}`);
     if (!faqsResponse.ok) throw new Error(`HTTP ${faqsResponse.status}`);
+    const faqPapers = await indexResponse.json();
     const faqsByKey = (await faqsResponse.json()).faqs || {};
+    paperSlugs = await loadPaperSlugs();
 
     faqItems = [];
-    await Promise.all(papers.map(async (paper, paperId) => {
-      const entries = faqsByKey[paperKey(paper)];
+    await Promise.all(faqPapers.map(async ({ paperIndex, key, title, nickname }) => {
+      const entries = faqsByKey[key];
       if (!entries?.length) return;
       let loaded;
       try {
@@ -125,7 +125,7 @@ async function loadAllFaqs() {
           const baseUrl = faqBaseUrl(entry);
           questions.push({
             title: question.title,
-            href: faqQuestionUrl(paperId, faqIndex, questionIndex, paperSlugs),
+            href: faqQuestionUrl(paperIndex, faqIndex, questionIndex, paperSlugs),
             excerpt: firstMarkdownParagraph(question.content, { baseUrl }),
             image: firstMarkdownImage(question.content, { baseUrl })?.src || "",
           });
@@ -133,9 +133,9 @@ async function loadAllFaqs() {
       });
       if (questions.length) {
         faqItems.push({
-          paperId,
-          paperTitle: paper.title || t("unknownTitle"),
-          paperNickname: paper.nickname || paper.title || t("unknownTitle"),
+          paperId: paperIndex,
+          paperTitle: title || t("unknownTitle"),
+          paperNickname: nickname || title || t("unknownTitle"),
           questions,
         });
       }
