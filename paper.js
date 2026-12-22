@@ -3,6 +3,7 @@ let currentPaper;
 let currentPaperId = -1;
 let currentFaqs = [];
 let faqLoadFailed = false;
+let paperSlugs = null;
 
 function text(value) {
   return value == null ? "" : String(value);
@@ -184,7 +185,7 @@ function renderFaqs() {
       const item = document.createElement("li");
       const link = document.createElement("a");
       // papers/ 子目录下的生成页需要 ../ 回到站点根
-      link.href = `${window.__PAPER__ ? "../" : ""}faq.html?paper=${currentPaperId}&faq=${faqIndex}&q=${questionIndex}`;
+      link.href = `../${faqQuestionUrl(currentPaperId, faqIndex, questionIndex, paperSlugs)}`;
       link.textContent = question.title;
       item.append(link);
       list.append(item);
@@ -211,11 +212,13 @@ async function loadPaper() {
   if (window.__PAPER__) {
     currentPaper = window.__PAPER__;
     currentPaperId = Number.isInteger(window.__PAPER_INDEX__) ? window.__PAPER_INDEX__ : -1;
+    paperSlugs = await loadPaperSlugs();
     renderPaper(currentPaper);
     loadFaqs(currentPaper);
     return;
   }
   try {
+    paperSlugs = await loadPaperSlugs();
     const response = await fetch("data/papers.json");
     if (!response.ok) throw new Error(`HTTP ${response.status}`);
     const data = await response.json();

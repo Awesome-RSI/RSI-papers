@@ -114,7 +114,7 @@ async function loadAllFaqs() {
           const baseUrl = faqBaseUrl(entry);
           questions.push({
             title: question.title,
-            href: `faq.html?paper=${paperId}&faq=${faqIndex}&q=${questionIndex}`,
+            href: faqQuestionUrl(paperId, faqIndex, questionIndex, paperSlugs),
             excerpt: firstMarkdownParagraph(question.content, { baseUrl }),
             image: firstMarkdownImage(question.content, { baseUrl })?.src || "",
           });

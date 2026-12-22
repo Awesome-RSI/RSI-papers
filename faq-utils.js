@@ -54,3 +54,11 @@ async function loadPaperSlugs() {
 function paperDetailUrl(index, slugs) {
   return slugs && slugs[index] ? `papers/${encodeURIComponent(slugs[index])}.html` : `paper.html?id=${index}`;
 }
+
+// FAQ 问题页地址：优先使用 build_pages.py 生成的 questions/<slug>-f<i>-q<j>.html
+function faqQuestionUrl(paperIndex, faqIndex, questionIndex, slugs) {
+  const slug = slugs && slugs[paperIndex];
+  return slug
+    ? `questions/${encodeURIComponent(slug)}-f${faqIndex}-q${questionIndex}.html`
+    : `faq.html?paper=${paperIndex}&faq=${faqIndex}&q=${questionIndex}`;
+}

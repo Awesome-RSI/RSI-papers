@@ -11,6 +11,12 @@ function showError(title, description) {
 }
 
 async function loadQuestion() {
+  // 构建期生成的独立问题页：数据已内联
+  if (window.__FAQ_QUESTION__) {
+    renderState = window.__FAQ_QUESTION__;
+    renderQuestion();
+    return;
+  }
   try {
     const params = new URLSearchParams(window.location.search);
     const paperId = Number(params.get("paper"));
@@ -51,14 +57,18 @@ async function loadQuestion() {
 
 function renderQuestion() {
   const { paper, entry, question } = renderState;
+  const paperIndex = Number.isInteger(renderState.paperIndex)
+    ? renderState.paperIndex
+    : Number(new URLSearchParams(window.location.search).get("paper"));
+  const paperUrl = paperDetailUrl(paperIndex, window.__PAPER_SLUGS__ || null);
   document.title = `${question.title} · RSI Papers`;
   if (typeof trackDetailView === 'function') trackDetailView('faq', question.title);
-  document.querySelector("#faq-back").href = paperDetailUrl(Number(new URLSearchParams(window.location.search).get("paper")), window.__PAPER_SLUGS__ || null) + "#paper-faqs";
+  document.querySelector("#faq-back").href = paperUrl + "#paper-faqs";
 
   const breadcrumb = document.createElement("p");
   breadcrumb.className = "faq-breadcrumb";
   const paperLink = document.createElement("a");
-  paperLink.href = paperDetailUrl(Number(new URLSearchParams(window.location.search).get("paper")), window.__PAPER_SLUGS__ || null);
+  paperLink.href = paperUrl;
   paperLink.textContent = paper.title || t("unknownTitle");
   const docTitle = document.createElement("span");
   docTitle.textContent = entry.title;
