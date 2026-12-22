@@ -97,3 +97,19 @@ document.addEventListener("click", (event) => {
   if (button) setLanguage(button.dataset.lang);
 });
 applyTranslations();
+
+const MATH_SUPERSCRIPTS = { "0":"⁰","1":"¹","2":"²","3":"³","4":"⁴","5":"⁵","6":"⁶","7":"⁷","8":"⁸","9":"⁹","+":"⁺","-":"⁻","=":"⁼","(":"⁽",")":"⁾","n":"ⁿ","i":"ⁱ" };
+const MATH_SUBSCRIPTS = { "0":"₀","1":"₁","2":"₂","3":"₃","4":"₄","5":"₅","6":"₆","7":"₇","8":"₈","9":"₉","+":"₊","-":"₋","=":"₌","(":"₍",")":"₎" };
+
+function mathScript(content, map) {
+  return [...content].map((ch) => map[ch] ?? ch).join("");
+}
+
+function formatMathText(value) {
+  return String(value ?? "").replace(/\$([^$]+)\$/g, (_, expr) => {
+    let out = expr.replace(/\\infty/g, "∞").replace(/\\alpha/g, "α").replace(/\\beta/g, "β");
+    out = out.replace(/\^\{([^}]*)\}|\^(.)/g, (_, a, b) => mathScript(a ?? b, MATH_SUPERSCRIPTS));
+    out = out.replace(/_\{([^}]*)\}|_(.)/g, (_, a, b) => mathScript(a ?? b, MATH_SUBSCRIPTS));
+    return out;
+  });
+}

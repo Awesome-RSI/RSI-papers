@@ -71,7 +71,7 @@ function createTagGroup(values) {
 }
 
 function renderPaper(paper) {
-  const title = text(paper.title) || t("unknownTitle");
+  const title = (typeof formatMathText === "function" ? formatMathText(text(paper.title)) : text(paper.title)) || t("unknownTitle");
   document.title = `${title} · RSI Papers`;
   if (typeof trackDetailView === 'function') trackDetailView('paper', title);
 

@@ -43,6 +43,23 @@ def plain_text(value):
     return re.sub(r"\s+", " ", str(value or "")).strip()
 
 
+MATH_SUPERSCRIPTS = str.maketrans("0123456789+-=()", "⁰¹²³⁴⁵⁶⁷⁸⁹⁺⁻⁼⁽⁾")
+MATH_SUBSCRIPTS = str.maketrans("0123456789+-=()", "₀₁₂₃₄₅₆₇₈₉₊₋₌₍₎")
+
+
+def _math_script(content, table):
+    return content.translate(table)
+
+
+def format_math_text(value):
+    def replace(match):
+        out = match.group(1).replace("\\infty", "∞").replace("\\alpha", "α").replace("\\beta", "β")
+        out = re.sub(r"\^\{([^}]*)\}|\^(.?)", lambda m: _math_script(m.group(1) or m.group(2) or "", MATH_SUPERSCRIPTS), out)
+        out = re.sub(r"_\{([^}]*)\}|_(.?)", lambda m: _math_script(m.group(1) or m.group(2) or "", MATH_SUBSCRIPTS), out)
+        return out
+    return re.sub(r"\$([^$]+)\$", replace, str(value or ""))
+
+
 def description_of(paper):
     for key in ("abstract_zh", "summary_zh", "abstract", "summary"):
         text = plain_text(paper.get(key))
@@ -55,7 +72,7 @@ def json_ld_of(paper, canonical):
     article = {
         "@context": "https://schema.org",
         "@type": "ScholarlyArticle",
-        "headline": paper.get("title"),
+        "headline": format_math_text(paper.get("title")),
         "url": canonical,
         "isPartOf": {"@type": "WebSite", "name": "RSI Papers", "url": sync_papers.SITE_URL + "/"},
     }
@@ -89,7 +106,7 @@ def paper_key(record):
 
 def build_paper_page(template, paper, index, slug, site_url, faq_entries):
     canonical = f"{site_url}/papers/{quote(slug)}.html"
-    title = plain_text(paper.get("title")) or "Untitled"
+    title = format_math_text(plain_text(paper.get("title"))) or "Untitled"
     description = description_of(paper)
     inline = {
         "__PAPER_INDEX__": index,
@@ -102,7 +119,7 @@ def build_paper_page(template, paper, index, slug, site_url, faq_entries):
     # 生成页位于 papers/ 子目录，资源引用与站内链接需要 ../ 前缀
     for src in ("styles.css", "i18n.js", "venue.js", "markdown.js", "faq-utils.js", "paper.js", "track.js"):
         html = html.replace(f'src="{src}', f'src="../{src}').replace(f'href="{src}', f'href="../{src}')
-    html = html.replace('href="./"', 'href="../"')
+    html = html.replace('href="./"', 'href="../"').replace('href="./faqs.html"', 'href="../faqs.html"')
     # 模板里的通用 description 会被论文专属 description 替代，避免重复
     html = html.replace('  <meta name="description" content="RSI 论文详情。">\n', "")
 

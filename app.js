@@ -126,7 +126,7 @@ function render() {
     venueBadge.textContent = paper.venue || t("unknownVenue");
     venueBadge.classList.add("venue-badge", `venue-${venue.kind}`);
     card.querySelector(".paper-citations").textContent = paper.citation_count != null ? t("citations", { count: Number(paper.citation_count).toLocaleString() }) : t("unknownCitations");
-    card.querySelector(".paper-title").textContent = text(paper.title) || t("unknownTitle");
+    card.querySelector(".paper-title").textContent = (typeof formatMathText === "function" ? formatMathText(text(paper.title)) : text(paper.title)) || t("unknownTitle");
     card.querySelector(".paper-authors").textContent = authorsOf(paper, 3);
     card.querySelector(".paper-abstract").textContent = summaryOf(paper);
     const tags = tagsOf(paper);
@@ -154,7 +154,7 @@ function render() {
       link.href = detailUrl;
       link.hidden = false;
       image.src = cover.src;
-      image.alt = cover.alt || text(paper.title);
+      image.alt = cover.alt || (typeof formatMathText === "function" ? formatMathText(text(paper.title)) : text(paper.title));
       image.addEventListener("error", () => {
         article.classList.remove("has-cover");
         link.hidden = true;
