@@ -30,3 +30,31 @@ jobs:
           path: .
       - uses: actions/deploy-pages@v4
         id: deployment
+
+  index:
+    needs: deploy
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+      - name: Diff sitemap for new URLs
+        run: |
+          git show HEAD~1:sitemap.xml > /tmp/old_sitemap.xml 2>/dev/null || touch /tmp/old_sitemap.xml
+          python3 - <<'EOF'
+          import json, re
+          old = set(re.findall(r"<loc>(.*?)</loc>", open("/tmp/old_sitemap.xml").read()))
+          new = set(re.findall(r"<loc>(.*?)</loc>", open("sitemap.xml").read()))
+          json.dump(sorted(new - old), open("new_urls.json", "w"))
+          print(f"new URLs: {len(new - old)}")
+          EOF
+      - name: Submit new URLs to search engines
+        continue-on-error: true
+        env:
+          INDEXNOW_KEY: ${{ secrets.INDEXNOW_KEY }}
+          GOOGLE_SA_JSON: ${{ secrets.GOOGLE_SA_JSON }}
+          BAIDU_TOKEN: ${{ secrets.BAIDU_TOKEN }}
+          BAIDU_SITE: https://awesome-rsi.github.io/RSI-papers/
+        run: |
+          pip install -q google-auth requests
+          python3 scripts/submit_indexing.py new_urls.json
