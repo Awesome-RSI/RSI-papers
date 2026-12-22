@@ -90,6 +90,45 @@ metadata_sources:
 - "pdf"
 - "openalex"
 extracted_at: "2026-12-22T09:44:58Z"
+nickname: "OpenSkill"
+collection_added_at: "2026-09-30"
+venue: "arXiv preprint"
+publication_status: "preprint"
+summary: >-
+  Builds skills and virtual tests from open-world resources, then uses execution diagnostics and targeted retrieval to refine
+  skills before target-task use.
+rsi_taxonomy:
+  artifact:
+  - "Non-parametric"
+  - "Harness code"
+  - "Context"
+  - "Skill"
+  mode:
+  - "Offline"
+  topology:
+  - "Sequential"
+  selection:
+  - "No validation"
+  updater:
+  - "Teacher"
+  source:
+  - "Environment"
+  - "Executable verifier"
+  - "LLM-generated tests"
+  - "LLM feedback"
+  feedback:
+  - "Score"
+  - "Binary"
+  - "Non-binary"
+  - "Non-score"
+  - "Other"
+  frequency:
+  - "Batch"
+  scope:
+  - "Specialized"
+collection_metadata:
+  collection: "awesome-rsi"
+  type: "method"
 ---
 
 ## 摘要

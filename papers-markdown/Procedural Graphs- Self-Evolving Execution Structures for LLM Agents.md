@@ -69,6 +69,45 @@ warnings:
 - "Semantic Scholar 查询失败：HTTP 429（请求受限，请稍后重试或配置 API Key）: {\"message\": \"Too Many Requests. Please wait and try again or\
   \ apply for a key for higher rate limits. https://www.semanticscholar.org/product/api#api-key-form\", \"code\": \"429\"}"
 - "引用数暂不可用；可稍后重试，或通过环境变量配置 API Key"
+nickname: "Procedural Graphs"
+collection_added_at: "2026-09-22"
+venue: "arXiv preprint"
+publication_status: "preprint"
+summary: >-
+  Builds a procedural graph from successful and failed trajectories, validates graph edits before retaining them, and turns
+  relevant subgraphs into step-level guidance for later tasks.
+rsi_taxonomy:
+  artifact:
+  - "Non-parametric"
+  - "Context"
+  - "Memory"
+  - "Skill"
+  mode:
+  - "Offline"
+  topology:
+  - "Sequential"
+  selection:
+  - "Artifact validation"
+  - "Benchmark score"
+  updater:
+  - "Teacher"
+  source:
+  - "Train/dev set"
+  - "Environment"
+  - "LLM feedback"
+  feedback:
+  - "Score"
+  - "Binary"
+  - "Non-binary"
+  - "Non-score"
+  - "Other"
+  frequency:
+  - "Batch"
+  scope:
+  - "Specialized"
+collection_metadata:
+  collection: "awesome-rsi"
+  type: "method"
 ---
 
 ## 摘要

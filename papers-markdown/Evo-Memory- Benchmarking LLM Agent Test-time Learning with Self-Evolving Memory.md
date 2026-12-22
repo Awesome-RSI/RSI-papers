@@ -87,11 +87,28 @@ metadata_sources:
 - "pdf"
 - "openalex"
 extracted_at: "2026-12-22T09:41:07Z"
+nickname: "Evo-Memory"
+collection_added_at: "2026-08-19"
+tags:
+- "Self-Evolution"
+- "Memory"
+- "Continual Learning"
+rsi_taxonomy:
+  artifact:
+  - "Non-parametric"
+  - "Context"
+  - "Memory"
+  mode:
+  - "Online"
+  - "Streaming"
+collection_metadata:
+  collection: "awesome-rsi"
+  type: "benchmark"
 ---
 
 ## 摘要
 
-由人工或 Agent 后续编写的中文摘要。Paperflow 不自动覆盖。
+有状态能力对大语言模型智能体的长程规划与问题求解至关重要，因此记忆是关键组件，但如何管理和演化记忆仍缺少研究。现有评测大多集中在静态对话：系统从对话中被动检索记忆来回答问题，却忽视在不断变化的任务流中积累和复用经验的动态能力。在交互式问题助手或具身智能体等现实环境中，大语言模型需要持续处理任务流，却常常无法从累积交互中学习，丢失宝贵的上下文经验。这需要测试时演化，即模型在部署期间不断检索、整合和更新记忆。Evo-Memory 提供一个全面的流式基准与框架，把数据集组织成顺序任务流，要求模型每次交互后搜索、适配并演化记忆。作者统一实现了 10 余种代表性记忆模块，并在 10 个多轮目标导向、单轮推理和问答数据集上评测；还提出经验检索基线 ExpRAG，以及把推理、任务动作和记忆更新紧密结合的 ReMem 流水线。
 
 ## 核心思路
 

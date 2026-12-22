@@ -68,6 +68,48 @@ warnings:
 - "Semantic Scholar 查询失败：HTTP 429（请求受限，请稍后重试或配置 API Key）: {\"message\": \"Too Many Requests. Please wait and try again or\
   \ apply for a key for higher rate limits. https://www.semanticscholar.org/product/api#api-key-form\", \"code\": \"429\"}"
 - "引用数暂不可用；可稍后重试，或通过环境变量配置 API Key"
+nickname: "Harmony Harness"
+collection_added_at: "2026-11-08"
+venue: "arXiv preprint"
+publication_status: "preprint"
+summary: >-
+  Evolves a coding agent's repository harness for functionality and security by splitting the trade-off into weighted subproblems
+  that each keep an incumbent; a proposer diagnoses the parent's failures and edits tools, skills, or control logic in a general
+  or benchmark-specific scope, and children that pass smoke tests replace neighboring incumbents they beat.
+rsi_taxonomy:
+  artifact:
+  - "Non-parametric"
+  - "Harness code"
+  - "Context"
+  - "Skill"
+  mode:
+  - "Offline"
+  topology:
+  - "Tree"
+  selection:
+  - "Artifact validation"
+  - "Combined metrics"
+  updater:
+  - "Teacher"
+  source:
+  - "Train/dev set"
+  - "Environment"
+  - "Executable verifier"
+  - "LLM feedback"
+  feedback:
+  - "Score"
+  - "Binary"
+  - "Non-binary"
+  - "Non-score"
+  - "Other"
+  frequency:
+  - "Batch"
+  scope:
+  - "General"
+  - "Specialized"
+collection_metadata:
+  collection: "awesome-rsi"
+  type: "method"
 ---
 
 ## 摘要

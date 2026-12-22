@@ -85,6 +85,42 @@ metadata_sources:
 - "pdf"
 - "openalex"
 extracted_at: "2026-12-22T09:40:33Z"
+nickname: "ReasoningBank"
+collection_added_at: "2026-08-31"
+venue: "ICLR 2026"
+publication_status: "accepted"
+summary: >-
+  Distills generalizable reasoning strategies from self-judged successes and failures, retrieves them for later tasks, and
+  uses additional test-time rollouts to improve the memory bank.
+rsi_taxonomy:
+  artifact:
+  - "Non-parametric"
+  - "Context"
+  - "Memory"
+  mode:
+  - "Online"
+  topology:
+  - "Sequential"
+  selection:
+  - "Instance result"
+  updater:
+  - "Joint"
+  source:
+  - "Environment"
+  - "LLM feedback"
+  feedback:
+  - "Score"
+  - "Binary"
+  - "Non-score"
+  - "Other"
+  frequency:
+  - "Trajectory"
+  scope:
+  - "General"
+  - "Specialized"
+collection_metadata:
+  collection: "awesome-rsi"
+  type: "method"
 ---
 
 ## 摘要

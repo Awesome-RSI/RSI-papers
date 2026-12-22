@@ -463,6 +463,19 @@ def assign_slugs(papers):
     return slugs
 
 
+def normalize_paper_key(key):
+    """按稳定标识规则规范化 FAQ 关联字段：DOI/arXiv 统一小写并去除 DOI URL 前缀，标题合并空白。"""
+    if key.startswith("arxiv:"):
+        return "arxiv:" + key[len("arxiv:"):].strip().lower()
+    if key.startswith("doi:"):
+        doi = key[len("doi:"):].strip().lower()
+        doi = doi.removeprefix("https://doi.org/").removeprefix("http://doi.org/")
+        return f"doi:{doi}"
+    if key.startswith("title:"):
+        return "title:" + " ".join(key[len("title:"):].casefold().split())
+    return key
+
+
 def parse_faq_markdown(path):
     content = path.read_text(encoding="utf-8").replace("\r\n", "\n").replace("\r", "\n")
     match = FRONT_MATTER_RE.match(content)
@@ -485,7 +498,7 @@ def parse_faq_markdown(path):
         if not cleaned:
             raise SyncError(f"{path}: 问题 {question_title!r} 缺少答案内容")
         questions.append({"title": question_title, "content": cleaned})
-    return key.strip(), (title.strip() if isinstance(title, str) and title.strip() else "常见问题"), questions
+    return normalize_paper_key(key.strip()), (title.strip() if isinstance(title, str) and title.strip() else "常见问题"), questions
 
 
 def sync(papers_source=PAPERS_SOURCE, faqs_source=FAQS_SOURCE, output=OUTPUT, root=ROOT):
