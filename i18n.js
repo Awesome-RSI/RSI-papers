@@ -29,6 +29,7 @@ const translations = {
     codePlain: "代码", copyCode: "复制", codeCopied: "已复制", codeCopyFailed: "复制失败", codeScroll: "代码块，可横向滚动",
     typeTop: "顶会主会", typeWorkshop: "Workshop", typeFindings: "Findings", typePreprint: "预印本",
     typeJournal: "期刊", typeOther: "其他", builtFor: "Built for open research",
+    siteViews: "本站总访问量 {pv} 次", pageViews: "本页阅读量 {pv} 次",
   },
   en: {
     siteTitle: "RSI Papers · Research Index", detailTitle: "Paper Details · RSI Papers", library: "Papers",
@@ -61,6 +62,7 @@ const translations = {
     codePlain: "Code", copyCode: "Copy", codeCopied: "Copied", codeCopyFailed: "Copy failed", codeScroll: "code block, scroll horizontally for more",
     typeTop: "Top-tier main conference", typeWorkshop: "Workshop", typeFindings: "Findings", typePreprint: "Preprint",
     typeJournal: "Journal", typeOther: "Other", builtFor: "Built for open research",
+    siteViews: "Total visits {pv}", pageViews: "Page views {pv}",
   },
 };
 
