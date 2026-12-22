@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 import argparse
 import json
-from pathlib import Path
+from pathlib import Path, PurePosixPath, PureWindowsPath
 
 SITE_URL = "https://awesome-rsi.github.io/RSI-papers"
 
@@ -13,6 +13,26 @@ FIELDS = (
     "citation_source", "citation_checked_at", "github", "rsi_taxonomy",
     "collection_metadata", "metadata_sources", "extracted_at", "warnings",
 )
+
+
+def is_local_repository_path(value):
+    """识别不应写入公开论文数据的本机仓库路径。"""
+    if not isinstance(value, str):
+        return False
+    return (
+        value.startswith(("~/", "file://"))
+        or PurePosixPath(value).is_absolute()
+        or PureWindowsPath(value).is_absolute()
+    )
+
+
+def sanitize_collection_metadata(metadata):
+    if not isinstance(metadata, dict):
+        return metadata
+    sanitized = dict(metadata)
+    if is_local_repository_path(sanitized.get("repository")):
+        del sanitized["repository"]
+    return sanitized
 
 
 def normalize(record):
@@ -33,6 +53,8 @@ def normalize(record):
         "tags": tags,
         "github": record.get("github") or (record.get("github_links") or [None])[0],
     })
+    if "collection_metadata" in normalized:
+        normalized["collection_metadata"] = sanitize_collection_metadata(normalized["collection_metadata"])
     return {field: normalized[field] for field in FIELDS if normalized.get(field) not in (None, "", [])}
 
 
