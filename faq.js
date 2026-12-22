@@ -51,6 +51,7 @@ async function loadQuestion() {
 function renderQuestion() {
   const { paper, entry, question } = renderState;
   document.title = `${question.title} · RSI Papers`;
+  if (typeof trackDetailView === 'function') trackDetailView('faq', question.title);
   document.querySelector("#faq-back").href = `paper.html?id=${new URLSearchParams(window.location.search).get("paper")}#paper-faqs`;
 
   const breadcrumb = document.createElement("p");

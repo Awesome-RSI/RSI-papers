@@ -72,6 +72,7 @@ function createTagGroup(values) {
 function renderPaper(paper) {
   const title = text(paper.title) || t("unknownTitle");
   document.title = `${title} · RSI Papers`;
+  if (typeof trackDetailView === 'function') trackDetailView('paper', title);
 
   const meta = document.createElement("div");
   meta.className = "paper-meta";
@@ -98,6 +99,7 @@ function renderPaper(paper) {
     link.href = key === "doi" && !text(paper[key]).startsWith("http") ? `https://doi.org/${paper[key]}` : paper[key];
     link.target = "_blank";
     link.rel = "noopener noreferrer";
+    link.dataset.track = "paper_link_" + key;
     link.textContent = label;
     links.append(link);
   }
