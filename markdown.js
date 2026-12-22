@@ -99,6 +99,39 @@ function firstMarkdownImage(markdown, options = {}) {
   return null;
 }
 
+function plainMarkdownText(value) {
+  return String(value)
+    .replace(/!\[\[[^\]\n]+\]\]|!\[[^\]\n]*\]\([^\n)]+\)/g, "")
+    .replace(/\[([^\]\n]+)\]\([^)]+\)/g, "$1")
+    .replace(/[*`#~]/g, "")
+    .trim();
+}
+
+function firstMarkdownParagraph(markdown, options = {}) {
+  const content = String(markdown).replace(/\r\n?/g, "\n").replace(/^---[ \t]*\n[\s\S]*?\n---[ \t]*(?:\n|$)/, "");
+  let fence = null;
+  const lines = [];
+  for (const line of content.split("\n")) {
+    if (fence) {
+      if (isMarkdownFenceEnd(line, fence)) fence = null;
+      continue;
+    }
+    const opening = parseMarkdownFence(line);
+    if (opening) {
+      fence = opening;
+      continue;
+    }
+    if (/^#{1,6}[ \t]/.test(line) || /^[ \t]*(>|[-*+][ \t]|\d+[.)][ \t]|---+|___+|\*\*\*+)/.test(line)) continue;
+    if (!line.trim()) {
+      if (lines.length) break;
+      continue;
+    }
+    lines.push(line.trim());
+  }
+  const text = plainMarkdownText(lines.join(" "));
+  return text ? text : "";
+}
+
 function appendInlineMarkdown(container, value, options = {}) {
   const pattern = /(!\[\[[^\]\n]+\]\]|!\[[^\]\n]*\]\([^\n)]+\)|`[^`\n]+`|\*\*[^*\n]+\*\*|\[[^\]\n]+\]\([^\s)]+\))/g;
   let cursor = 0;

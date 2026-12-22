@@ -180,6 +180,30 @@ footer a { color: var(--ink); text-decoration: none; }
 .markdown-table tbody tr:nth-child(even) { background: #fafbfd; }
 .faq-answer > .markdown-table-wrapper:last-child { margin-bottom: 0; }
 .faq-error { color: var(--muted); font-size: 13px; }
+.faq-question-list { margin: 0; padding: 0; list-style: none; }
+.faq-question-list li { border-bottom: 1px solid var(--line); }
+.faq-question-list a { display: block; padding: 14px 24px 14px 0; color: #173f73; font-size: 14px; font-weight: 600; line-height: 1.6; text-decoration: none; position: relative; }
+.faq-question-list a::after { position: absolute; top: 14px; right: 4px; color: var(--muted); content: "›"; font-size: 18px; font-weight: 400; }
+.faq-question-list a:hover { color: var(--accent); }
+.faqs-page-title { font-size: 28px; }
+.faqs-group { margin-bottom: 40px; }
+.faqs-group > h2 { margin: 0 0 12px; font-size: 15px; font-weight: 600; }
+.faqs-group > h2 a { color: var(--accent); text-decoration: none; }
+.faqs-group > h2 a:hover { text-decoration: underline; }
+.faq-summary-card { display: flex; gap: 18px; padding: 16px 0; border-bottom: 1px solid var(--line); color: inherit; text-decoration: none; }
+.faq-summary-card:hover .faq-summary-body h3 { color: var(--accent); }
+.faq-summary-body { flex: 1; min-width: 0; }
+.faq-summary-body h3 { margin: 0 0 6px; color: #173f73; font-size: 14px; font-weight: 600; line-height: 1.6; }
+.faq-summary-body p { margin: 0; color: #4f5966; font-size: 13px; line-height: 1.7; }
+.faq-summary-thumb { flex: 0 0 200px; max-width: 40%; }
+.faq-summary-thumb img { width: 100%; height: auto; border: 1px solid var(--line); border-radius: 6px; background: var(--soft); }
+@media (max-width: 600px) {
+  .faq-summary-card { flex-direction: column; }
+  .faq-summary-thumb { flex: none; max-width: 100%; }
+}
+.faq-breadcrumb { margin: 0 0 8px; font-size: 12px; color: var(--muted); }
+.faq-breadcrumb a { color: var(--accent); text-decoration: none; }
+.faq-question-title { font-size: 24px; margin: 0 0 20px; line-height: 1.5; }
 .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
 @media (min-width: 1240px) {
   footer { margin-left: max(32px, calc((100vw - 1240px) / 2)); margin-right: max(32px, calc((100vw - 1240px) / 2)); }
