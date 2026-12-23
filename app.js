@@ -269,19 +269,55 @@ function resetAndRender() {
   render();
 }
 
-document.querySelector("#search").addEventListener("input", (event) => { state.query = event.target.value.trim(); resetAndRender(); });
-document.querySelector("#year-options").addEventListener("change", (event) => { state.year = event.target.value; resetAndRender(); });
-document.querySelector("#venue-filter").addEventListener("change", (event) => { state.venue = event.target.value; resetAndRender(); });
-document.querySelector("#tag-filter").addEventListener("change", (event) => { state.tag = event.target.value; resetAndRender(); });
-document.querySelector("#top-venue-only").addEventListener("change", (event) => { state.topVenueOnly = event.target.checked; resetAndRender(); });
-document.querySelector("#github-only").addEventListener("change", (event) => { state.githubOnly = event.target.checked; resetAndRender(); });
-document.querySelector("#sort").addEventListener("change", (event) => { state.sort = event.target.value; resetAndRender(); });
+let searchTrackTimer;
+document.querySelector("#search").addEventListener("input", (event) => {
+  state.query = event.target.value.trim();
+  resetAndRender();
+  clearTimeout(searchTrackTimer);
+  const term = state.query;
+  if (!term) return;
+  searchTrackTimer = setTimeout(() => {
+    if (typeof trackEvent === "function") trackEvent("search", { search_term: term, results_count: filteredPapers().length });
+  }, 800);
+});
+document.querySelector("#year-options").addEventListener("change", (event) => { state.year = event.target.value; resetAndRender(); trackFilter("year", event.target.value); });
+document.querySelector("#venue-filter").addEventListener("change", (event) => { state.venue = event.target.value; resetAndRender(); trackFilter("venue", event.target.value); });
+document.querySelector("#tag-filter").addEventListener("change", (event) => { state.tag = event.target.value; resetAndRender(); trackFilter("tag", event.target.value); });
+document.querySelector("#top-venue-only").addEventListener("change", (event) => { state.topVenueOnly = event.target.checked; resetAndRender(); trackFilter("top_venue_only", String(event.target.checked)); });
+document.querySelector("#github-only").addEventListener("change", (event) => { state.githubOnly = event.target.checked; resetAndRender(); trackFilter("github_only", String(event.target.checked)); });
+document.querySelector("#sort").addEventListener("change", (event) => {
+  state.sort = event.target.value;
+  resetAndRender();
+  if (typeof trackEvent === "function") trackEvent("sort_change", { sort: event.target.value });
+});
+function trackFilter(filterType, filterValue) {
+  if (typeof trackEvent !== "function") return;
+  trackEvent("filter_use", { filter_type: filterType, filter_value: filterValue || "all", results_count: filteredPapers().length });
+}
 elements.pagination.addEventListener("click", (event) => {
   const button = event.target.closest("button[data-page]");
   if (!button || button.disabled) return;
   state.page = Number(button.dataset.page);
   render();
+  if (typeof trackEvent === "function") trackEvent("pagination", { page: state.page });
   document.querySelector(".library-heading").scrollIntoView({ block: "start" });
+});
+// 论文卡片点击：记录选择了哪篇论文、点了哪个入口
+elements.list.addEventListener("click", (event) => {
+  if (typeof trackEvent !== "function") return;
+  const link = event.target.closest("a");
+  if (!link) return;
+  const card = link.closest(".paper-card");
+  const index = [...elements.list.querySelectorAll(".paper-card")].indexOf(card);
+  const paper = filteredPapers().slice((state.page - 1) * PAGE_SIZE, state.page * PAGE_SIZE)[index];
+  const params = paper ? { item_title: text(paper.nickname || paper.title), venue: text(paper.venue), list_position: index + 1 } : {};
+  if (link.classList.contains("paper-title") || link.classList.contains("details-button") || link.classList.contains("paper-cover")) {
+    trackEvent("select_item", params);
+  } else if (link.classList.contains("paper-pdf")) {
+    trackEvent("paper_card_pdf", params);
+  } else if (link.classList.contains("paper-github")) {
+    trackEvent("paper_card_github", params);
+  }
 });
 document.addEventListener("keydown", (event) => {
   if (event.key === "/" && !["INPUT", "TEXTAREA", "SELECT"].includes(document.activeElement.tagName)) {

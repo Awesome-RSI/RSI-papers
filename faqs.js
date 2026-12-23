@@ -19,6 +19,7 @@ function renderFilterBar() {
     chip.addEventListener("click", () => {
       activePaperId = activePaperId === group.paperIndex ? null : group.paperIndex;
       renderFaqsList();
+      if (typeof trackEvent === "function") trackEvent("faq_filter", { paper: paperLabel(group), active: activePaperId != null ? "true" : "false" });
     });
     bar.append(chip);
   }

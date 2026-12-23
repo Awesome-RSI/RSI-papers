@@ -362,15 +362,18 @@ function createMarkdownCodeBlock(lines, fence = { info: "" }) {
   button.addEventListener("click", async () => {
     clearTimeout(button.copyResetTimer);
     button.disabled = true;
+    let copied = false;
     try {
       await writeMarkdownCode(code.textContent);
       button.textContent = markdownLabel("codeCopied", "已复制");
       button.setAttribute("data-state", "copied");
+      copied = true;
     } catch {
       button.textContent = markdownLabel("codeCopyFailed", "复制失败");
       button.setAttribute("data-state", "error");
     } finally {
       button.disabled = false;
+      if (typeof trackEvent === "function") trackEvent("copy_code", { result: copied ? "copied" : "failed" });
       button.copyResetTimer = setTimeout(() => {
         button.textContent = markdownLabel("copyCode", "复制");
         button.removeAttribute("data-state");

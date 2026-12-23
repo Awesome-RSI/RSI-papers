@@ -101,6 +101,7 @@ function setLanguage(language) {
   currentLanguage = language;
   localStorage.setItem("rsi-language", language);
   applyTranslations();
+  if (typeof trackEvent === "function") trackEvent("language_change", { language });
   document.dispatchEvent(new CustomEvent("languagechange", { detail: language }));
 }
 

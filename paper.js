@@ -190,15 +190,18 @@ function createCitationDetails(paper) {
   copy.setAttribute("aria-live", "polite");
   copy.addEventListener("click", async () => {
     copy.disabled = true;
+    let copied = false;
     try {
       await copyToClipboard(bibtexOf(paper));
       copy.textContent = t("codeCopied");
       copy.dataset.state = "copied";
+      copied = true;
     } catch {
       copy.textContent = t("codeCopyFailed");
       copy.dataset.state = "error";
     } finally {
       copy.disabled = false;
+      if (typeof trackEvent === "function") trackEvent("copy_citation", { item_title: text(paper.nickname || paper.title), result: copied ? "copied" : "failed" });
       window.setTimeout(() => {
         copy.textContent = t("copyCitation");
         delete copy.dataset.state;
@@ -258,6 +261,7 @@ function createMarkdownSection(title, markdown, id, expanded = false) {
     const collapsed = section.classList.toggle("is-collapsed");
     toggle.textContent = collapsed ? t("expand") : t("collapse");
     toggle.setAttribute("aria-expanded", collapsed ? "false" : "true");
+    if (typeof trackEvent === "function") trackEvent("section_toggle", { section: title, expanded: collapsed ? "false" : "true" });
   });
   header.append(heading, toggle);
   section.append(header);
