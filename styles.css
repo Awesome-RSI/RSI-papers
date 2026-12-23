@@ -175,6 +175,12 @@ footer a { color: var(--ink); text-decoration: none; }
 .markdown-body blockquote { margin: 0 0 12px; padding: 2px 0 2px 14px; border-left: 3px solid var(--line); color: var(--muted); }
 .markdown-body code { padding: 2px 5px; border-radius: 3px; background: #f2f4f7; font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace; font-size: 0.9em; }
 .markdown-body .markdown-image { display: block; max-width: 100%; height: auto; margin: 16px auto; border: 1px solid var(--line); border-radius: 6px; background: var(--soft); }
+.markdown-body .math { font-family: "STIX Two Math", "Cambria Math", Georgia, "Times New Roman", serif; font-style: italic; white-space: nowrap; }
+.markdown-body .math-block { margin: 14px 0; text-align: center; font-size: 1.1em; overflow-x: auto; overflow-y: hidden; white-space: normal; }
+.markdown-body .math sup, .markdown-body .math sub { font-style: normal; font-size: 0.72em; line-height: 0; }
+.markdown-body .math .math-cal { font-family: "Snell Roundhand", "Apple Chancery", "Segoe Script", cursive; font-style: normal; }
+.markdown-body .math .math-frac { display: inline-flex; flex-direction: column; align-items: center; vertical-align: middle; margin: 0 2px; font-style: normal; font-size: 0.85em; line-height: 1.2; }
+.markdown-body .math .math-frac-line { width: 100%; height: 1px; background: currentColor; margin: 1px 0; }
 .markdown-body .markdown-code-block pre { max-width: 100%; margin: 0; overflow-x: auto; padding: 16px; border-radius: 0; background: transparent; tab-size: 4; -webkit-overflow-scrolling: touch; }
 .markdown-body .markdown-code-block pre code { display: block; padding: 0; background: transparent; color: #263244; font-size: 12px; line-height: 1.7; overflow-wrap: normal; white-space: pre; }
 .faq-document + .faq-document { margin-top: 28px; }

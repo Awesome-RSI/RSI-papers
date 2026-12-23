@@ -52,6 +52,50 @@ function isMarkdownFenceEnd(line, fence) {
   return Boolean(match && match[1][0] === fence.marker && match[1].length >= fence.length);
 }
 
+// ---------------------------------------------------------------------------
+// 轻量 TeX 数学渲染：$$...$$ 块级公式与 $...$ 行内公式
+// ---------------------------------------------------------------------------
+const MATH_SYMBOLS = {
+  rightarrow: "→", leftarrow: "←", leftrightarrow: "↔", Rightarrow: "⇒", Leftarrow: "⇐", Leftrightarrow: "⇔", to: "→", mapsto: "↦",
+  times: "×", cdot: "·", div: "÷", pm: "±", mp: "∓", oplus: "⊕", otimes: "⊗",
+  leq: "≤", le: "≤", geq: "≥", ge: "≥", neq: "≠", ne: "≠", approx: "≈", equiv: "≡", sim: "∼", simeq: "≃", propto: "∝",
+  in: "∈", notin: "∉", ni: "∋", subset: "⊂", supset: "⊃", subseteq: "⊆", supseteq: "⊇", cup: "∪", cap: "∩", setminus: "∖", emptyset: "∅",
+  forall: "∀", exists: "∃", nexists: "∄", neg: "¬", land: "∧", lor: "∨", implies: "⇒", iff: "⇔",
+  infinity: "∞", nabla: "∇", partial: "∂", circ: "∘", bullet: "∙", star: "⋆", oplus: "⊕",
+  sum: "∑", prod: "∏", coprod: "∐", int: "∫", iint: "∬", iiint: "∭", oint: "∮", bigcup: "⋃", bigcap: "⋂", bigoplus: "⨁", bigotimes: "⨂",
+  ldots: "…", cdots: "⋯", vdots: "⋮", ddots: "⋱", dots: "…",
+  lceil: "⌈", rceil: "⌉", lfloor: "⌊", rfloor: "⌋", langle: "⟨", rangle: "⟩", vert: "|", Vert: "‖",
+  alpha: "α", beta: "β", gamma: "γ", delta: "δ", epsilon: "ε", varepsilon: "ε", zeta: "ζ", eta: "η", theta: "θ", vartheta: "ϑ",
+  iota: "ι", kappa: "κ", lambda: "λ", mu: "μ", nu: "ν", xi: "ξ", pi: "π", varpi: "ϖ", rho: "ρ", varrho: "ϱ",
+  sigma: "σ", varsigma: "ς", tau: "τ", upsilon: "υ", phi: "φ", varphi: "ϕ", chi: "χ", psi: "ψ", omega: "ω",
+  Gamma: "Γ", Delta: "Δ", Theta: "Θ", Lambda: "Λ", Xi: "Ξ", Pi: "Π", Sigma: "Σ", Upsilon: "Υ", Phi: "Φ", Psi: "Ψ", Omega: "Ω",
+};
+const MATH_DOUBLE_STRUCK = { R: "ℝ", N: "ℕ", C: "ℂ", Q: "ℚ", Z: "ℤ", P: "ℙ", H: "ℍ" };
+
+function formatMathHtml(tex) {
+  let out = String(tex).replace(/\s+/g, " ").trim();
+  out = out.replace(/\\(?:text|mathrm|mathbf|mathit|mathsf|mathop|operatorname|boldsymbol)\s*\{([^{}]*)\}/g, "$1");
+  out = out.replace(/\\frac\s*\{([^{}]*)\}\s*\{([^{}]*)\}/g, "<span class=\"math-frac\"><span>$1</span><span class=\"math-frac-line\"></span><span>$2</span></span>");
+  out = out.replace(/\\sqrt\s*\{([^{}]*)\}/g, "√($1)");
+  out = out.replace(/\\mathbb\s*\{([A-Za-z])\}/g, (_, letter) => MATH_DOUBLE_STRUCK[letter] || letter);
+  out = out.replace(/\\mathcal\s*\{([A-Za-z])\}/g, "<span class=\"math-cal\">$1</span>");
+  out = out.replace(/\\(?:left|right|big|Big|bigg|Bigg)([|()[\]])/g, "$1");
+  out = out.replace(/\\(?:quad|qquad)\b/g, " ").replace(/\\[,;!: ]/g, " ").replace(/\\([{}%&#_^$])/g, "$1");
+  out = out.replace(/\\([A-Za-z]+)/g, (whole, name) => MATH_SYMBOLS[name] ?? whole);
+  out = out.replace(/\\[,;! ]/g, " ");
+  out = out.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+  out = out.replace(/\^\{([^}]*)\}/g, "<sup>$1</sup>").replace(/\^(\S)/g, "<sup>$1</sup>");
+  out = out.replace(/_\{([^}]*)\}/g, "<sub>$1</sub>").replace(/_(\S)/g, "<sub>$1</sub>");
+  return out;
+}
+
+function createMathElement(tex, display) {
+  const element = document.createElement(display ? "div" : "span");
+  element.className = display ? "math math-block" : "math";
+  element.innerHTML = formatMathHtml(tex);
+  return element;
+}
+
 function findMarkdownHeadings(markdown, depth = 2) {
   const content = String(markdown).replace(/\r\n?/g, "\n");
   const headings = [];
@@ -133,7 +177,7 @@ function firstMarkdownParagraph(markdown, options = {}) {
 }
 
 function appendInlineMarkdown(container, value, options = {}) {
-  const pattern = /(!\[\[[^\]\n]+\]\]|!\[[^\]\n]*\]\([^\n)]+\)|`[^`\n]+`|\*\*[^*\n]+\*\*|\[[^\]\n]+\]\([^\s)]+\))/g;
+  const pattern = /(!\[\[[^\]\n]+\]\]|!\[[^\]\n]*\]\([^\n)]+\)|`[^`\n]+`|\*\*[^*\n]+\*\*|\$[^$\n]+\$|\[[^\]\n]+\]\([^\s)]+\))/g;
   let cursor = 0;
   for (const match of String(value).matchAll(pattern)) {
     if (match.index > cursor) container.append(document.createTextNode(value.slice(cursor, match.index)));
@@ -150,6 +194,8 @@ function appendInlineMarkdown(container, value, options = {}) {
       const strong = document.createElement("strong");
       strong.textContent = token.slice(2, -2);
       container.append(strong);
+    } else if (token.startsWith("$")) {
+      container.append(createMathElement(token.slice(1, -1), false));
     } else {
       const parts = token.match(/^\[([^\]]+)\]\(([^)]+)\)$/);
       const link = document.createElement("a");
@@ -379,6 +425,23 @@ function renderMarkdown(markdown, container, options = {}) {
       flushBlocks();
       code = [];
       codeFence = openingFence;
+      continue;
+    }
+    const inlineBlockMath = line.match(/^\$\$\s*(.+?)\s*\$\$\s*$/);
+    if (inlineBlockMath) {
+      flushBlocks();
+      fragment.append(createMathElement(inlineBlockMath[1], true));
+      continue;
+    }
+    if (/^\$\$\s*$/.test(line)) {
+      flushBlocks();
+      const tex = [];
+      index += 1;
+      while (index < lines.length && !/^\$\$\s*$/.test(lines[index])) {
+        tex.push(lines[index]);
+        index += 1;
+      }
+      fragment.append(createMathElement(tex.join(" "), true));
       continue;
     }
     if (!line.trim()) {
