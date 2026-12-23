@@ -5,6 +5,8 @@ let currentFaqs = [];
 let detailMain;
 
 const NOTE_LABEL_KEYS = {
+  "问题与背景": "noteBackground",
+  "主要工作": "noteMainWork",
   "创新点": "noteHighlights",
   "局限性": "noteLimitations",
   "下一步工作": "noteFutureWork",
@@ -243,8 +245,23 @@ function createIdentity(paper) {
   return identity;
 }
 
-function createMarkdownSection(title, markdown, id) {
-  const section = createSection(title, id);
+function createMarkdownSection(title, markdown, id, expanded = false) {
+  const section = element("section", "detail-section");
+  section.id = id;
+  section.dataset.sectionTitle = title;
+  const header = element("div", "detail-section-header");
+  const heading = element("h2", "", title);
+  const toggle = element("button", "detail-section-toggle", expanded ? t("collapse") : t("expand"));
+  toggle.type = "button";
+  toggle.setAttribute("aria-expanded", expanded ? "true" : "false");
+  toggle.addEventListener("click", () => {
+    const collapsed = section.classList.toggle("is-collapsed");
+    toggle.textContent = collapsed ? t("expand") : t("collapse");
+    toggle.setAttribute("aria-expanded", collapsed ? "false" : "true");
+  });
+  header.append(heading, toggle);
+  section.append(header);
+  if (!expanded) section.classList.add("is-collapsed");
   const body = element("div", "markdown-body");
   if (typeof renderMarkdown === "function") renderMarkdown(markdown, body);
   else body.textContent = markdown;
@@ -379,6 +396,18 @@ function createTableOfContents(main) {
     list.append(item);
   }
   nav.append(list);
+  list.addEventListener("click", (event) => {
+    const link = event.target.closest('a[href^="#"]');
+    if (!link) return;
+    const target = main.querySelector(link.getAttribute("href"));
+    if (!target || !target.classList.contains("is-collapsed")) return;
+    target.classList.remove("is-collapsed");
+    const toggle = target.querySelector(":scope > .detail-section-header .detail-section-toggle");
+    if (toggle) {
+      toggle.textContent = t("collapse");
+      toggle.setAttribute("aria-expanded", "true");
+    }
+  });
   return nav;
 }
 
@@ -445,15 +474,10 @@ function renderPaper(paper) {
   }
 
   if (hasSubstantiveMarkdown(paper.abstract_zh)) {
-    main.append(createMarkdownSection(t("abstractZh"), paper.abstract_zh, "abstract-zh"));
+    main.append(createMarkdownSection(t("abstractZh"), paper.abstract_zh, "abstract-zh", true));
   }
   if (hasSubstantiveMarkdown(paper.summary_zh)) {
     main.append(createMarkdownSection(t("summaryZh"), paper.summary_zh, "key-idea"));
-  }
-  if (hasSubstantiveMarkdown(paper.abstract)) {
-    const section = createSection(t("abstract"), "abstract");
-    section.append(element("p", "detail-abstract", formatted(paper.abstract)));
-    main.append(section);
   }
 
   let noteIndex = 0;
@@ -475,6 +499,17 @@ function renderPaper(paper) {
   aside.append(createBasicInfoCard(paper));
   const toc = createTableOfContents(main);
   if (toc) aside.append(toc);
+  if (window.location.hash) {
+    const target = main.querySelector(window.location.hash);
+    if (target?.classList.contains("is-collapsed")) {
+      target.classList.remove("is-collapsed");
+      const toggle = target.querySelector(":scope > .detail-section-header .detail-section-toggle");
+      if (toggle) {
+        toggle.textContent = t("collapse");
+        toggle.setAttribute("aria-expanded", "true");
+      }
+    }
+  }
   for (const card of [
     createTopicsCard(paper),
     createRepositoriesCard(paper),

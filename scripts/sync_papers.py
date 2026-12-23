@@ -31,6 +31,7 @@ FIELDS = (
     "research_keywords", "arxiv_categories", "arxiv_id", "citation_count",
     "citation_source", "citation_checked_at", "github", "rsi_taxonomy",
     "collection_metadata", "metadata_sources", "extracted_at", "warnings",
+    "notes",
 )
 
 STRING_FIELDS = {
@@ -342,7 +343,7 @@ def clean_section(content):
 
 
 # 论文笔记小节（Markdown 正文，原样保留进入 papers.json 的 notes 字段）
-NOTE_SECTIONS = ("创新点", "局限性", "下一步工作", "阅读笔记")
+NOTE_SECTIONS = ("问题与背景", "主要工作", "创新点", "局限性", "下一步工作", "阅读笔记")
 
 
 def clean_note_section(content):
@@ -452,8 +453,10 @@ def parse_paper_markdown(path):
     if summary_zh:
         paper["summary_zh"] = summary_zh
     notes = {}
-    for title in NOTE_SECTIONS:
-        content = clean_note_section(sections.get(title, ""))
+    for title, section_content in sections.items():
+        if title not in NOTE_SECTIONS:
+            continue
+        content = clean_note_section(section_content)
         if content:
             notes[title] = content
     if notes:
