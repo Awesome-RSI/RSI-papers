@@ -98,7 +98,7 @@ title: Attention Is All You Need 常见问题
 python3 scripts/build_pages.py
 ```
 
-生成产物（`papers/`、`questions/`）已加入 `.gitignore`，由 CI 在部署时重新生成；`sitemap.xml` 保留在仓库中作为基线。更换站点域名时，修改 `scripts/build_pages.py` 中的 `SITE_URL`。
+生成产物（`papers/`、`questions/`）已加入 `.gitignore`，由 CI 在部署时重新生成；`sitemap.xml` 保留在仓库中作为基线。构建会通过 `SITE_URL` 环境变量生成对应域名的 Sitemap、robots.txt、canonical 和结构化数据，GitHub Pages、Netlify 和 Vercel 的地址分别在 `.github/workflows/pages.yml`、`netlify.toml` 和 `vercel.json` 中配置。
 
 若使用 `<你的用户名>.github.io` 仓库，站点则发布到 `https://<你的用户名>.github.io/`。
 

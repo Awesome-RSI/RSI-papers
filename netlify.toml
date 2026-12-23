@@ -6,3 +6,4 @@
 
 [build.environment]
   PYTHON_VERSION = "3.12"
+  SITE_URL = "https://rsi-papers.netlify.app"

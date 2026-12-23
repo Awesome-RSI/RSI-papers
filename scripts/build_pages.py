@@ -5,10 +5,11 @@
 - papers/<slug>.html：论文详情页（内联 window.__PAPER__）
 - questions/<slug>-f<i>-q<j>.html：FAQ 问题页（内联 window.__FAQ_QUESTION__）
 - faqs.html：FAQ 列表页（内联轻量 window.__FAQ_LIST__ 后原地重写）
-- sitemap.xml
+- sitemap.xml 和 robots.txt
 """
 import argparse
 import json
+import os
 import re
 from datetime import date
 from pathlib import Path
@@ -49,13 +50,13 @@ def description_of(paper):
     return ""
 
 
-def json_ld_of(paper, canonical):
+def json_ld_of(paper, canonical, site_url):
     article = {
         "@context": "https://schema.org",
         "@type": "ScholarlyArticle",
         "headline": format_math_text(paper.get("title")),
         "url": canonical,
-        "isPartOf": {"@type": "WebSite", "name": "RSI Papers", "url": SITE_URL + "/"},
+        "isPartOf": {"@type": "WebSite", "name": "RSI Papers", "url": site_url + "/"},
     }
     if paper.get("authors"):
         article["author"] = [{"@type": "Person", "name": name} for name in paper["authors"]]
@@ -91,7 +92,7 @@ def build_paper_page(template, paper, slug, site_url):
         f"<title>{escape(title)} · RSI Papers</title>\n"
         f'  <meta name="description" content="{escape(description, {chr(34): "&quot;"})}">\n'
         f'  <link rel="canonical" href="{escape(canonical)}">\n'
-        f'  <script type="application/ld+json">{json_ld_of(paper, canonical)}</script>'
+        f'  <script type="application/ld+json">{json_ld_of(paper, canonical, site_url)}</script>'
     )
     html = html.replace('<title data-i18n="detailTitle">论文详情 · RSI Papers</title>', head)
     script = inline_script({"__PAPER__": paper})
@@ -262,9 +263,17 @@ def write_sitemap(urls, site_url, output):
     )
 
 
+def write_robots(site_url, output):
+    output.write_text(
+        "User-agent: *\nAllow: /\n\n"
+        f"Sitemap: {site_url}/sitemap.xml\n",
+        encoding="utf-8",
+    )
+
+
 def main():
     parser = argparse.ArgumentParser(description="使用 data/papers.json 渲染论文页、FAQ 页与 sitemap")
-    parser.add_argument("--site-url", default=SITE_URL, help="站点根地址")
+    parser.add_argument("--site-url", default=os.environ.get("SITE_URL", SITE_URL), help="站点根地址，默认读取 SITE_URL 环境变量")
     parser.add_argument("--papers", type=Path, default=ROOT / "data" / "papers.json")
     parser.add_argument("--out-dir", type=Path, default=ROOT / "papers")
     parser.add_argument("--questions-dir", type=Path, default=ROOT / "questions")
@@ -302,7 +311,8 @@ def main():
     faqs_page = build_faq_list_page(ROOT / "faqs.html", papers, site_url)
     (ROOT / "faqs.html").write_text(faqs_page, encoding="utf-8")
     write_sitemap(urls, site_url, ROOT / "sitemap.xml")
-    print(f"已生成 {len(papers)} 个论文详情页、{question_count} 个 FAQ 问题页，并更新 faqs.html 与 sitemap.xml")
+    write_robots(site_url, ROOT / "robots.txt")
+    print(f"已生成 {len(papers)} 个论文详情页、{question_count} 个 FAQ 问题页，并更新 faqs.html、sitemap.xml 与 robots.txt（{site_url}）")
 
 
 if __name__ == "__main__":
