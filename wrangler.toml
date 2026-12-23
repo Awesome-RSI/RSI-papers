@@ -1,6 +1,0 @@
-# Cloudflare Pages 配置
-# 构建命令与 Netlify/Vercel 一致：
-#   python3 scripts/build_pages.py && python3 scripts/stage_netlify.py
-# 在 Pages 项目的构建设置中填入上述命令即可。
-name = "rsi-papers"
-pages_build_output_dir = "dist"
