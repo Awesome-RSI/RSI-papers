@@ -1,0 +1,8 @@
+[build]
+  # 与 GitHub Pages 流程一致：先跑 build_pages.py 生成 papers/、questions/、sitemap.xml，
+  # 再暂存到 dist/ 发布（Netlify 的 publish 目录不能是仓库根目录下的 .gitignore 内容集合）。
+  command = "python3 scripts/build_pages.py && python3 scripts/stage_netlify.py"
+  publish = "dist"
+
+[build.environment]
+  PYTHON_VERSION = "3.12"
