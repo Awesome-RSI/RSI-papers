@@ -1,0 +1,6 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "buildCommand": "python3 scripts/build_pages.py && python3 scripts/stage_netlify.py",
+  "outputDirectory": "dist",
+  "cleanUrls": true
+}
