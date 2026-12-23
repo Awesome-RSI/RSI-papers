@@ -15,7 +15,7 @@ EXCLUDE_DIRS = {
     "dream-rsi-official", "scripts", "tests", "docs", "__pycache__",
 }
 EXCLUDE_FILES = {".DS_Store", ".gitignore", "link_check_report.txt", "package.json",
-                 "package-lock.json", "netlify.toml", "vercel.json"}
+                 "package-lock.json", "netlify.toml", "vercel.json", "wrangler.toml"}
 
 
 def main():
