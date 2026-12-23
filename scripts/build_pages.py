@@ -95,6 +95,7 @@ def build_paper_page(template, paper, slug, site_url):
         f'  <script type="application/ld+json">{json_ld_of(paper, canonical, site_url)}</script>'
     )
     html = html.replace('<title data-i18n="detailTitle">论文详情 · RSI Papers</title>', head)
+    html = html.replace('<h1 data-i18n="detailTitle">论文详情</h1>', f'<h1>{escape(title)}</h1>')
     script = inline_script({"__PAPER__": paper})
     html = html.replace(
         '<script src="../track.js" defer></script>',
@@ -220,6 +221,10 @@ def build_question_page(template, paper, slug, faq_index, question_index, questi
         f'  <script type="application/ld+json">{faq_json_ld(question, canonical)}</script>'
     )
     html = html.replace('<title data-i18n="faqDetailTitle">问题详情 · RSI Papers</title>', head)
+    html = html.replace(
+        '<h1 data-i18n="faqDetailTitle">问题详情</h1>',
+        f'<h1 class="faq-question-title">{escape(title)}</h1>',
+    )
     script = inline_script({
         "__FAQ_QUESTION__": {
             "paper": paper,
