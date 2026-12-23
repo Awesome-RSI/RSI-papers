@@ -243,10 +243,39 @@ def build_question_page(template, paper, slug, faq_index, question_index, questi
 FAQ_LIST_INLINE_RE = re.compile(r"<script>\s*window\.__FAQ_LIST__[\s\S]*?</script>\s*")
 
 
+def fill_static_links(html, nav_id, label, links):
+    items = "\n".join(
+        f'      <li><a href="{escape(href)}">{escape(title)}</a></li>'
+        for href, title in links
+    )
+    navigation = f'<nav id="{nav_id}" class="sr-only" aria-label="{label}">\n    <ul>\n{items}\n    </ul>\n  </nav>'
+    return re.sub(
+        rf'<nav id="{nav_id}" class="sr-only"[\s\S]*?</nav>',
+        lambda _: navigation,
+        html,
+    )
+
+
+def build_index_page(template_path, papers):
+    html = template_path.read_text(encoding="utf-8")
+    links = [
+        (f'papers/{quote(paper["slug"])}.html', format_math_text(plain_text(paper.get("title"))))
+        for paper in papers
+    ]
+    return fill_static_links(html, "paper-links", "全部论文", links)
+
+
 def build_faq_list_page(template_path, papers, site_url):
     """在 faqs.html 模板中内联轻量 FAQ 列表数据（幂等，可重复构建）。"""
     html = template_path.read_text(encoding="utf-8")
     html = FAQ_LIST_INLINE_RE.sub("", html)
+    links = []
+    for paper in papers:
+        for faq_index, entry in enumerate(paper.get("faqs") or []):
+            for question_index, question in enumerate(entry["questions"]):
+                page_slug = f'{paper["slug"]}-f{faq_index}-q{question_index}'
+                links.append((f'questions/{quote(page_slug)}.html', plain_text(question["title"])))
+    html = fill_static_links(html, "faq-links", "全部常见问题", links)
     script = f"<script>\n  window.__FAQ_LIST__ = {json.dumps(faq_list_payload(papers, site_url), ensure_ascii=False)};\n  </script>\n  "
     return html.replace('<script src="faqs.js', script + '<script src="faqs.js')
 
@@ -313,6 +342,8 @@ def main():
                 urls.append((f"questions/{quote(page_slug)}.html", "monthly", "0.6"))
                 question_count += 1
 
+    index_page = build_index_page(ROOT / "index.html", papers)
+    (ROOT / "index.html").write_text(index_page, encoding="utf-8")
     faqs_page = build_faq_list_page(ROOT / "faqs.html", papers, site_url)
     (ROOT / "faqs.html").write_text(faqs_page, encoding="utf-8")
     write_sitemap(urls, site_url, ROOT / "sitemap.xml")

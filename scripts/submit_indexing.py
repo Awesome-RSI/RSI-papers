@@ -35,8 +35,8 @@ def post_json(url, payload, headers=None, timeout=30):
 
 
 def submit_indexnow(urls, key):
-    endpoint = "https://api.indexnow.org/indexnow"
-    payload = {"host": HOST, "key": key, "urlList": urls}
+    endpoint = "https://www.bing.com/indexnow"
+    payload = {"host": HOST, "key": key, "keyLocation": f"{SITEMAP_PREFIX}{key}.txt", "urlList": urls}
     try:
         status, body = post_json(endpoint, payload)
         log(f"IndexNow: HTTP {status} {body}")
