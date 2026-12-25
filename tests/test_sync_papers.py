@@ -153,8 +153,9 @@ class ParsePaperMarkdownTest(unittest.TestCase):
 
         snapshot = sync(self.source, self.faqs, self.output, root=self.root)
 
-        self.assertEqual(list(snapshot[0].keys()), ["title", "slug"])
+        self.assertEqual(list(snapshot[0].keys()), ["title", "slug", "markdown_updated_at"])
         self.assertNotIn("faqs", snapshot[0])
+        self.assertRegex(snapshot[0]["markdown_updated_at"], r"^\d{4}-\d{2}-\d{2}T")
 
 
 if __name__ == "__main__":

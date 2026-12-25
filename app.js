@@ -1,5 +1,5 @@
 const PAGE_SIZE = 20;
-const state = { papers: [], covers: new Map(), query: "", year: "", venue: "", tag: "", topVenueOnly: false, githubOnly: false, sort: "newest", page: 1 };
+const state = { papers: [], covers: new Map(), query: "", year: "", venue: "", tag: "", topVenueOnly: false, githubOnly: false, sort: "recently_updated", page: 1 };
 
 const elements = {
   list: document.querySelector("#papers"),
@@ -68,6 +68,7 @@ function filteredPapers() {
       if (state.sort === "venue") return text(a.venue || "￿").localeCompare(text(b.venue || "￿")) || titleOrder;
       if (state.sort === "citations") return (Number(b.citation_count) || 0) - (Number(a.citation_count) || 0) || titleOrder;
       if (state.sort === "recently_added") return dateValue(b, "collection_added_at") - dateValue(a, "collection_added_at") || titleOrder;
+      if (state.sort === "recently_updated") return dateValue(b, "markdown_updated_at") - dateValue(a, "markdown_updated_at") || titleOrder;
       const difference = dateValue(b, "published_at") - dateValue(a, "published_at");
       return (state.sort === "oldest" ? -difference : difference) || titleOrder;
     });

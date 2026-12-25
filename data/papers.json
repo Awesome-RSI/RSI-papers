@@ -88,7 +88,8 @@
       "Semantic Scholar 查询失败：HTTP 429（请求受限，请稍后重试或配置 API Key）: {\"message\": \"Too Many Requests. Please wait and try again or apply for a key for higher rate limits. https://www.semanticscholar.org/product/api#api-key-form\", \"code\": \"429\"}",
       "引用数暂不可用；可稍后重试，或通过环境变量配置 API Key"
     ],
-    "slug": "a-wrong-turn-does-not-ruin-the-journey-deviation-guided-skill-self-evolution-for-llm-agents"
+    "slug": "a-wrong-turn-does-not-ruin-the-journey-deviation-guided-skill-self-evolution-for-llm-agents",
+    "markdown_updated_at": "2026-12-22T20:07:22+09:00"
   },
   {
     "title": "A-MEM: Agentic Memory for LLM Agents",
@@ -185,7 +186,8 @@
       "Semantic Scholar 查询失败：HTTP 429（请求受限，请稍后重试或配置 API Key）: {\"message\": \"Too Many Requests. Please wait and try again or apply for a key for higher rate limits. https://www.semanticscholar.org/product/api#api-key-form\", \"code\": \"429\"}",
       "引用数暂不可用；可稍后重试，或通过环境变量配置 API Key"
     ],
-    "slug": "a-mem-agentic-memory-for-llm-agents"
+    "slug": "a-mem-agentic-memory-for-llm-agents",
+    "markdown_updated_at": "2026-12-22T20:07:22+09:00"
   },
   {
     "title": "AeroRSI: Recursive Self-Improvement for Aerial Vision-Language Navigation",
@@ -285,7 +287,8 @@
       "Semantic Scholar 查询失败：HTTP 429（请求受限，请稍后重试或配置 API Key）: {\"message\": \"Too Many Requests. Please wait and try again or apply for a key for higher rate limits. https://www.semanticscholar.org/product/api#api-key-form\", \"code\": \"429\"}",
       "引用数暂不可用；可稍后重试，或通过环境变量配置 API Key"
     ],
-    "slug": "aerorsi-recursive-self-improvement-for-aerial-vision-language-navigation"
+    "slug": "aerorsi-recursive-self-improvement-for-aerial-vision-language-navigation",
+    "markdown_updated_at": "2026-12-22T20:07:22+09:00"
   },
   {
     "title": "Agent Plasticity: Measuring Self-Improvement Through Experience",
@@ -370,7 +373,8 @@
     "warnings": [
       "OpenAlex 查询失败：HTTP 429（请求受限，请稍后重试或配置 API Key）: {\"error\":\"Rate limit exceeded\",\"message\":\"Insufficient budget. This request has no API key, so it counts against the free daily budget shared by everyone on your network's IP address, and that budget is used up ($0 remaining; resets at 18:29 UTC). Use your own key instead: add ?api_key=YOUR_KEY to t"
     ],
-    "slug": "agent-plasticity-measuring-self-improvement-through-experience"
+    "slug": "agent-plasticity-measuring-self-improvement-through-experience",
+    "markdown_updated_at": "2026-12-22T20:07:22+09:00"
   },
   {
     "title": "Agent Workflow Memory",
@@ -459,7 +463,8 @@
       "Semantic Scholar 查询失败：HTTP 429（请求受限，请稍后重试或配置 API Key）: {\"message\": \"Too Many Requests. Please wait and try again or apply for a key for higher rate limits. https://www.semanticscholar.org/product/api#api-key-form\", \"code\": \"429\"}",
       "引用数暂不可用；可稍后重试，或通过环境变量配置 API Key"
     ],
-    "slug": "agent-workflow-memory"
+    "slug": "agent-workflow-memory",
+    "markdown_updated_at": "2026-12-22T20:07:22+09:00"
   },
   {
     "title": "Agent^2 RL-Bench: Can LLM Agents Engineer Agentic RL Post-Training?",
@@ -542,7 +547,8 @@
     "warnings": [
       "OpenAlex 查询失败：HTTP 429（请求受限，请稍后重试或配置 API Key）: {\"error\":\"Rate limit exceeded\",\"message\":\"Insufficient budget. This request has no API key, so it counts against the free daily budget shared by everyone on your network's IP address, and that budget is used up ($0 remaining; resets at 18:29 UTC). Use your own key instead: add ?api_key=YOUR_KEY to t"
     ],
-    "slug": "agent-2-rl-bench-can-llm-agents-engineer-agentic-rl-post-training"
+    "slug": "agent-2-rl-bench-can-llm-agents-engineer-agentic-rl-post-training",
+    "markdown_updated_at": "2026-12-22T20:07:22+09:00"
   },
   {
     "title": "Agentic Context Engineering: Evolving Contexts for Self-Improving Language Models",
@@ -661,7 +667,8 @@
       "Semantic Scholar 查询失败：HTTP 429（请求受限，请稍后重试或配置 API Key）: {\"message\": \"Too Many Requests. Please wait and try again or apply for a key for higher rate limits. https://www.semanticscholar.org/product/api#api-key-form\", \"code\": \"429\"}",
       "引用数暂不可用；可稍后重试，或通过环境变量配置 API Key"
     ],
-    "slug": "agentic-context-engineering-evolving-contexts-for-self-improving-language-models"
+    "slug": "agentic-context-engineering-evolving-contexts-for-self-improving-language-models",
+    "markdown_updated_at": "2026-12-22T20:07:22+09:00"
   },
   {
     "title": "Agentic Harness Engineering: Observability-Driven Automatic Evolution of Coding-Agent Harnesses",
@@ -772,7 +779,8 @@
       "Semantic Scholar 查询失败：HTTP 429（请求受限，请稍后重试或配置 API Key）: {\"message\": \"Too Many Requests. Please wait and try again or apply for a key for higher rate limits. https://www.semanticscholar.org/product/api#api-key-form\", \"code\": \"429\"}",
       "引用数暂不可用；可稍后重试，或通过环境变量配置 API Key"
     ],
-    "slug": "agentic-harness-engineering-observability-driven-automatic-evolution-of-coding-agent-harnesses"
+    "slug": "agentic-harness-engineering-observability-driven-automatic-evolution-of-coding-agent-harnesses",
+    "markdown_updated_at": "2026-12-22T20:07:22+09:00"
   },
   {
     "title": "AgentStream: How Well Do Self-Evolving LLM Agents Perform Under Streaming Tasks?",
@@ -853,7 +861,8 @@
     "warnings": [
       "OpenAlex 查询失败：HTTP 429（请求受限，请稍后重试或配置 API Key）: {\"error\":\"Rate limit exceeded\",\"message\":\"Insufficient budget. This request has no API key, so it counts against the free daily budget shared by everyone on your network's IP address, and that budget is used up ($0 remaining; resets at 18:29 UTC). Use your own key instead: add ?api_key=YOUR_KEY to t"
     ],
-    "slug": "agentstream-how-well-do-self-evolving-llm-agents-perform-under-streaming-tasks"
+    "slug": "agentstream-how-well-do-self-evolving-llm-agents-perform-under-streaming-tasks",
+    "markdown_updated_at": "2026-12-22T20:07:22+09:00"
   },
   {
     "title": "AgonAlpha: Autonomous Alpha Discovery via Prompt Economy and Scalable Agentic Search",
@@ -953,7 +962,8 @@
       "Semantic Scholar 查询失败：HTTP 429（请求受限，请稍后重试或配置 API Key）: {\"message\": \"Too Many Requests. Please wait and try again or apply for a key for higher rate limits. https://www.semanticscholar.org/product/api#api-key-form\", \"code\": \"429\"}",
       "引用数暂不可用；可稍后重试，或通过环境变量配置 API Key"
     ],
-    "slug": "agonalpha-autonomous-alpha-discovery-via-prompt-economy-and-scalable-agentic-search"
+    "slug": "agonalpha-autonomous-alpha-discovery-via-prompt-economy-and-scalable-agentic-search",
+    "markdown_updated_at": "2026-12-22T20:07:22+09:00"
   },
   {
     "title": "AlgoEvo: Self-Evolving Agentic Search for Automated Algorithm Discovery",
@@ -1053,7 +1063,8 @@
       "Semantic Scholar 查询失败：HTTP 429（请求受限，请稍后重试或配置 API Key）: {\"message\": \"Too Many Requests. Please wait and try again or apply for a key for higher rate limits. https://www.semanticscholar.org/product/api#api-key-form\", \"code\": \"429\"}",
       "引用数暂不可用；可稍后重试，或通过环境变量配置 API Key"
     ],
-    "slug": "algoevo-self-evolving-agentic-search-for-automated-algorithm-discovery"
+    "slug": "algoevo-self-evolving-agentic-search-for-automated-algorithm-discovery",
+    "markdown_updated_at": "2026-12-22T20:07:22+09:00"
   },
   {
     "title": "AnchorGUI: Asymmetric Memory for Dual-Scale Learning in GUI Navigation",
@@ -1146,7 +1157,8 @@
       "Semantic Scholar 查询失败：HTTP 429（请求受限，请稍后重试或配置 API Key）: {\"message\": \"Too Many Requests. Please wait and try again or apply for a key for higher rate limits. https://www.semanticscholar.org/product/api#api-key-form\", \"code\": \"429\"}",
       "引用数暂不可用；可稍后重试，或通过环境变量配置 API Key"
     ],
-    "slug": "anchorgui-asymmetric-memory-for-dual-scale-learning-in-gui-navigation"
+    "slug": "anchorgui-asymmetric-memory-for-dual-scale-learning-in-gui-navigation",
+    "markdown_updated_at": "2026-12-22T20:07:22+09:00"
   },
   {
     "title": "Aspire: Can Models Self-Evolve from Vague Goals?",
@@ -1235,7 +1247,8 @@
     "warnings": [
       "OpenAlex 查询失败：HTTP 429（请求受限，请稍后重试或配置 API Key）: {\"error\":\"Rate limit exceeded\",\"message\":\"Insufficient budget. This request has no API key, so it counts against the free daily budget shared by everyone on your network's IP address, and that budget is used up ($0 remaining; resets at 18:29 UTC). Use your own key instead: add ?api_key=YOUR_KEY to t"
     ],
-    "slug": "aspire-can-models-self-evolve-from-vague-goals"
+    "slug": "aspire-can-models-self-evolve-from-vague-goals",
+    "markdown_updated_at": "2026-12-22T20:07:22+09:00"
   },
   {
     "title": "AutoLab: Can Frontier Models Solve Long-Horizon Auto Research and Engineering Tasks?",
@@ -1338,7 +1351,8 @@
     "warnings": [
       "OpenAlex 查询失败：HTTP 429（请求受限，请稍后重试或配置 API Key）: {\"error\":\"Rate limit exceeded\",\"message\":\"Insufficient budget. This request has no API key, so it counts against the free daily budget shared by everyone on your network's IP address, and that budget is used up ($0 remaining; resets at 18:29 UTC). Use your own key instead: add ?api_key=YOUR_KEY to t"
     ],
-    "slug": "autolab-can-frontier-models-solve-long-horizon-auto-research-and-engineering-tasks"
+    "slug": "autolab-can-frontier-models-solve-long-horizon-auto-research-and-engineering-tasks",
+    "markdown_updated_at": "2026-12-22T20:07:22+09:00"
   },
   {
     "title": "AutoSR: Automatic Symbolic Regression by Searching Research States",
@@ -1441,7 +1455,8 @@
       "Semantic Scholar 查询失败：HTTP 429（请求受限，请稍后重试或配置 API Key）: {\"message\": \"Too Many Requests. Please wait and try again or apply for a key for higher rate limits. https://www.semanticscholar.org/product/api#api-key-form\", \"code\": \"429\"}",
       "引用数暂不可用；可稍后重试，或通过环境变量配置 API Key"
     ],
-    "slug": "autosr-automatic-symbolic-regression-by-searching-research-states"
+    "slug": "autosr-automatic-symbolic-regression-by-searching-research-states",
+    "markdown_updated_at": "2026-12-22T20:07:22+09:00"
   },
   {
     "title": "Better at Tasks, Better at Self-Improvement? Controlling Collateral Regressions in Recursive Self-Improvement via Error Books",
@@ -1538,7 +1553,8 @@
       "Semantic Scholar 查询失败：HTTP 429（请求受限，请稍后重试或配置 API Key）: {\"message\": \"Too Many Requests. Please wait and try again or apply for a key for higher rate limits. https://www.semanticscholar.org/product/api#api-key-form\", \"code\": \"429\"}",
       "引用数暂不可用；可稍后重试，或通过环境变量配置 API Key"
     ],
-    "slug": "better-at-tasks-better-at-self-improvement-controlling-collateral-regressions-in-recursive-self-improvement-via-error-books"
+    "slug": "better-at-tasks-better-at-self-improvement-controlling-collateral-regressions-in-recursive-self-improvement-via-error-books",
+    "markdown_updated_at": "2026-12-22T20:07:22+09:00"
   },
   {
     "title": "Building Self-Evolving Agents via Experience-Driven Lifelong Learning: A Framework and Benchmark",
@@ -1633,7 +1649,8 @@
     "warnings": [
       "OpenAlex 查询失败：HTTP 429（请求受限，请稍后重试或配置 API Key）: {\"error\":\"Rate limit exceeded\",\"message\":\"Insufficient budget. This request has no API key, so it counts against the free daily budget shared by everyone on your network's IP address, and that budget is used up ($0 remaining; resets at 18:29 UTC). Use your own key instead: add ?api_key=YOUR_KEY to t"
     ],
-    "slug": "building-self-evolving-agents-via-experience-driven-lifelong-learning-a-framework-and-benchmark"
+    "slug": "building-self-evolving-agents-via-experience-driven-lifelong-learning-a-framework-and-benchmark",
+    "markdown_updated_at": "2026-12-22T20:07:22+09:00"
   },
   {
     "title": "Can Generalist Agents Automate Data Curation?",
@@ -1724,7 +1741,8 @@
     "warnings": [
       "OpenAlex 查询失败：HTTP 429（请求受限，请稍后重试或配置 API Key）: {\"error\":\"Rate limit exceeded\",\"message\":\"Insufficient budget. This request has no API key, so it counts against the free daily budget shared by everyone on your network's IP address, and that budget is used up ($0 remaining; resets at 18:29 UTC). Use your own key instead: add ?api_key=YOUR_KEY to t"
     ],
-    "slug": "can-generalist-agents-automate-data-curation"
+    "slug": "can-generalist-agents-automate-data-curation",
+    "markdown_updated_at": "2026-12-22T20:07:22+09:00"
   },
   {
     "title": "CHIME: Credit-Aware Hierarchical Memory Evolution for Long-Horizon Agentic Planning",
@@ -1827,7 +1845,8 @@
       "Semantic Scholar 查询失败：HTTP 429（请求受限，请稍后重试或配置 API Key）: {\"message\": \"Too Many Requests. Please wait and try again or apply for a key for higher rate limits. https://www.semanticscholar.org/product/api#api-key-form\", \"code\": \"429\"}",
       "引用数暂不可用；可稍后重试，或通过环境变量配置 API Key"
     ],
-    "slug": "chime-credit-aware-hierarchical-memory-evolution-for-long-horizon-agentic-planning"
+    "slug": "chime-credit-aware-hierarchical-memory-evolution-for-long-horizon-agentic-planning",
+    "markdown_updated_at": "2026-12-22T20:07:22+09:00"
   },
   {
     "title": "COBRA-Skills: Contextual Bandit-Guided Evolution for Agent Skill Optimization",
@@ -1926,7 +1945,8 @@
       "Semantic Scholar 查询失败：HTTP 429（请求受限，请稍后重试或配置 API Key）: {\"message\": \"Too Many Requests. Please wait and try again or apply for a key for higher rate limits. https://www.semanticscholar.org/product/api#api-key-form\", \"code\": \"429\"}",
       "引用数暂不可用；可稍后重试，或通过环境变量配置 API Key"
     ],
-    "slug": "cobra-skills-contextual-bandit-guided-evolution-for-agent-skill-optimization"
+    "slug": "cobra-skills-contextual-bandit-guided-evolution-for-agent-skill-optimization",
+    "markdown_updated_at": "2026-12-22T20:07:22+09:00"
   },
   {
     "title": "Code-to-Harness: Distilling Black-Box Optimizers from Self-Play",
@@ -2020,7 +2040,8 @@
       "Semantic Scholar 查询失败：HTTP 429（请求受限，请稍后重试或配置 API Key）: {\"message\": \"Too Many Requests. Please wait and try again or apply for a key for higher rate limits. https://www.semanticscholar.org/product/api#api-key-form\", \"code\": \"429\"}",
       "引用数暂不可用；可稍后重试，或通过环境变量配置 API Key"
     ],
-    "slug": "code-to-harness-distilling-black-box-optimizers-from-self-play"
+    "slug": "code-to-harness-distilling-black-box-optimizers-from-self-play",
+    "markdown_updated_at": "2026-12-22T20:07:22+09:00"
   },
   {
     "title": "Compile Away Uncertainty: Self-Evolving Agent Skills via Programmatic Compilation",
@@ -2126,7 +2147,8 @@
       "Semantic Scholar 查询失败：HTTP 429（请求受限，请稍后重试或配置 API Key）: {\"message\": \"Too Many Requests. Please wait and try again or apply for a key for higher rate limits. https://www.semanticscholar.org/product/api#api-key-form\", \"code\": \"429\"}",
       "引用数暂不可用；可稍后重试，或通过环境变量配置 API Key"
     ],
-    "slug": "compile-away-uncertainty-self-evolving-agent-skills-via-programmatic-compilation"
+    "slug": "compile-away-uncertainty-self-evolving-agent-skills-via-programmatic-compilation",
+    "markdown_updated_at": "2026-12-22T20:07:22+09:00"
   },
   {
     "title": "Continual Harness: Online Adaptation for Self-Improving Foundation Agents",
@@ -2231,7 +2253,8 @@
       "Semantic Scholar 查询失败：HTTP 429（请求受限，请稍后重试或配置 API Key）: {\"message\": \"Too Many Requests. Please wait and try again or apply for a key for higher rate limits. https://www.semanticscholar.org/product/api#api-key-form\", \"code\": \"429\"}",
       "引用数暂不可用；可稍后重试，或通过环境变量配置 API Key"
     ],
-    "slug": "continual-harness-online-adaptation-for-self-improving-foundation-agents"
+    "slug": "continual-harness-online-adaptation-for-self-improving-foundation-agents",
+    "markdown_updated_at": "2026-12-22T20:07:22+09:00"
   },
   {
     "title": "Continual Learning Bench: Evaluating Frontier AI Systems in Real-World Stateful Environments",
@@ -2306,7 +2329,8 @@
     "warnings": [
       "OpenAlex 查询失败：HTTP 429（请求受限，请稍后重试或配置 API Key）: {\"error\":\"Rate limit exceeded\",\"message\":\"Insufficient budget. This request has no API key, so it counts against the free daily budget shared by everyone on your network's IP address, and that budget is used up ($0 remaining; resets at 18:29 UTC). Use your own key instead: add ?api_key=YOUR_KEY to t"
     ],
-    "slug": "continual-learning-bench-evaluating-frontier-ai-systems-in-real-world-stateful-environments"
+    "slug": "continual-learning-bench-evaluating-frontier-ai-systems-in-real-world-stateful-environments",
+    "markdown_updated_at": "2026-12-22T20:07:22+09:00"
   },
   {
     "title": "ContinualSkillBench: Can LLM Agents Truly Evolve Their Capabilities?",
@@ -2389,7 +2413,8 @@
     "warnings": [
       "OpenAlex 查询失败：HTTP 429（请求受限，请稍后重试或配置 API Key）: {\"error\":\"Rate limit exceeded\",\"message\":\"Insufficient budget. This request has no API key, so it counts against the free daily budget shared by everyone on your network's IP address, and that budget is used up ($0 remaining; resets at 18:29 UTC). Use your own key instead: add ?api_key=YOUR_KEY to t"
     ],
-    "slug": "continualskillbench-can-llm-agents-truly-evolve-their-capabilities"
+    "slug": "continualskillbench-can-llm-agents-truly-evolve-their-capabilities",
+    "markdown_updated_at": "2026-12-22T20:07:22+09:00"
   },
   {
     "title": "Cradle: Empowering Foundation Agents Towards General Computer Control",
@@ -2510,7 +2535,8 @@
       "Semantic Scholar 查询失败：HTTP 429（请求受限，请稍后重试或配置 API Key）: {\"message\": \"Too Many Requests. Please wait and try again or apply for a key for higher rate limits. https://www.semanticscholar.org/product/api#api-key-form\", \"code\": \"429\"}",
       "引用数暂不可用；可稍后重试，或通过环境变量配置 API Key"
     ],
-    "slug": "cradle-empowering-foundation-agents-towards-general-computer-control"
+    "slug": "cradle-empowering-foundation-agents-towards-general-computer-control",
+    "markdown_updated_at": "2026-12-22T20:07:22+09:00"
   },
   {
     "title": "CytoCoScientist: Double-Loop RSI by Evolving and Auditing Autonomous Biological Research",
@@ -2642,7 +2668,8 @@
       "Semantic Scholar 查询失败：HTTP 429（请求受限，请稍后重试或配置 API Key）: {\"message\": \"Too Many Requests. Please wait and try again or apply for a key for higher rate limits. https://www.semanticscholar.org/product/api#api-key-form\", \"code\": \"429\"}",
       "引用数暂不可用；可稍后重试，或通过环境变量配置 API Key"
     ],
-    "slug": "cytocoscientist-double-loop-rsi-by-evolving-and-auditing-autonomous-biological-research"
+    "slug": "cytocoscientist-double-loop-rsi-by-evolving-and-auditing-autonomous-biological-research",
+    "markdown_updated_at": "2026-12-22T20:07:22+09:00"
   },
   {
     "title": "Darwin Godel Machine: Open-Ended Evolution of Self-Improving Agents",
@@ -2739,7 +2766,8 @@
       "Semantic Scholar 查询失败：HTTP 429（请求受限，请稍后重试或配置 API Key）: {\"message\": \"Too Many Requests. Please wait and try again or apply for a key for higher rate limits. https://www.semanticscholar.org/product/api#api-key-form\", \"code\": \"429\"}",
       "引用数暂不可用；可稍后重试，或通过环境变量配置 API Key"
     ],
-    "slug": "darwin-godel-machine-open-ended-evolution-of-self-improving-agents"
+    "slug": "darwin-godel-machine-open-ended-evolution-of-self-improving-agents",
+    "markdown_updated_at": "2026-12-22T20:07:22+09:00"
   },
   {
     "title": "DarwinX: Evolving Agent Harnesses Through Natural Selection",
@@ -2851,7 +2879,8 @@
       "Semantic Scholar 查询失败：HTTP 429（请求受限，请稍后重试或配置 API Key）: {\"message\": \"Too Many Requests. Please wait and try again or apply for a key for higher rate limits. https://www.semanticscholar.org/product/api#api-key-form\", \"code\": \"429\"}",
       "引用数暂不可用；可稍后重试，或通过环境变量配置 API Key"
     ],
-    "slug": "darwinx-evolving-agent-harnesses-through-natural-selection"
+    "slug": "darwinx-evolving-agent-harnesses-through-natural-selection",
+    "markdown_updated_at": "2026-12-22T20:07:22+09:00"
   },
   {
     "title": "DemoEvolve: Demonstration-Guided Harness Evolution under Sparse Feedback",
@@ -2944,7 +2973,8 @@
       "Semantic Scholar 查询失败：HTTP 429（请求受限，请稍后重试或配置 API Key）: {\"message\": \"Too Many Requests. Please wait and try again or apply for a key for higher rate limits. https://www.semanticscholar.org/product/api#api-key-form\", \"code\": \"429\"}",
       "引用数暂不可用；可稍后重试，或通过环境变量配置 API Key"
     ],
-    "slug": "demoevolve-demonstration-guided-harness-evolution-under-sparse-feedback"
+    "slug": "demoevolve-demonstration-guided-harness-evolution-under-sparse-feedback",
+    "markdown_updated_at": "2026-12-22T20:07:22+09:00"
   },
   {
     "title": "Designer-RSI: Evolving Procedural Memory from User Traffic for Graphic Design Agent",
@@ -3038,7 +3068,8 @@
       "Semantic Scholar 查询失败：HTTP 429（请求受限，请稍后重试或配置 API Key）: {\"message\": \"Too Many Requests. Please wait and try again or apply for a key for higher rate limits. https://www.semanticscholar.org/product/api#api-key-form\", \"code\": \"429\"}",
       "引用数暂不可用；可稍后重试，或通过环境变量配置 API Key"
     ],
-    "slug": "designer-rsi-evolving-procedural-memory-from-user-traffic-for-graphic-design-agent"
+    "slug": "designer-rsi-evolving-procedural-memory-from-user-traffic-for-graphic-design-agent",
+    "markdown_updated_at": "2026-12-22T20:07:22+09:00"
   },
   {
     "title": "DIVE: Unlocking Self-Improvement in Frozen Language Models Through Diversity-Driven Skill Evolution",
@@ -3132,7 +3163,8 @@
       "Semantic Scholar 查询失败：HTTP 429（请求受限，请稍后重试或配置 API Key）: {\"message\": \"Too Many Requests. Please wait and try again or apply for a key for higher rate limits. https://www.semanticscholar.org/product/api#api-key-form\", \"code\": \"429\"}",
       "引用数暂不可用；可稍后重试，或通过环境变量配置 API Key"
     ],
-    "slug": "dive-unlocking-self-improvement-in-frozen-language-models-through-diversity-driven-skill-evolution"
+    "slug": "dive-unlocking-self-improvement-in-frozen-language-models-through-diversity-driven-skill-evolution",
+    "markdown_updated_at": "2026-12-22T20:07:22+09:00"
   },
   {
     "title": "Dream-RSI: Recursive Self-Improvement through Evolving Worlds",
@@ -3245,6 +3277,7 @@
       "引用数暂不可用；可稍后重试，或通过环境变量配置 API Key"
     ],
     "slug": "dream-rsi-recursive-self-improvement-through-evolving-worlds",
+    "markdown_updated_at": "2026-12-22T21:01:45+09:00",
     "faqs": [
       {
         "source": "faqs/DreamRSI.md.md",
@@ -3362,7 +3395,8 @@
       "Semantic Scholar 查询失败：HTTP 429（请求受限，请稍后重试或配置 API Key）: {\"message\": \"Too Many Requests. Please wait and try again or apply for a key for higher rate limits. https://www.semanticscholar.org/product/api#api-key-form\", \"code\": \"429\"}",
       "引用数暂不可用；可稍后重试，或通过环境变量配置 API Key"
     ],
-    "slug": "dynamic-cheatsheet-test-time-learning-with-adaptive-memory"
+    "slug": "dynamic-cheatsheet-test-time-learning-with-adaptive-memory",
+    "markdown_updated_at": "2026-12-22T20:07:22+09:00"
   },
   {
     "title": "Ecdysis: Efficient and Effective Training of Runtime Harnesses for LLM Agents",
@@ -3471,7 +3505,8 @@
       "Semantic Scholar 查询失败：HTTP 429（请求受限，请稍后重试或配置 API Key）: {\"message\": \"Too Many Requests. Please wait and try again or apply for a key for higher rate limits. https://www.semanticscholar.org/product/api#api-key-form\", \"code\": \"429\"}",
       "引用数暂不可用；可稍后重试，或通过环境变量配置 API Key"
     ],
-    "slug": "ecdysis-efficient-and-effective-training-of-runtime-harnesses-for-llm-agents"
+    "slug": "ecdysis-efficient-and-effective-training-of-runtime-harnesses-for-llm-agents",
+    "markdown_updated_at": "2026-12-22T19:48:24+09:00"
   },
   {
     "title": "ECG-RSI: Recursive Self-Improvement through Targeted Electrocardiogram Waveform Evolution",
@@ -3579,7 +3614,8 @@
       "Semantic Scholar 查询失败：HTTP 429（请求受限，请稍后重试或配置 API Key）: {\"message\": \"Too Many Requests. Please wait and try again or apply for a key for higher rate limits. https://www.semanticscholar.org/product/api#api-key-form\", \"code\": \"429\"}",
       "引用数暂不可用；可稍后重试，或通过环境变量配置 API Key"
     ],
-    "slug": "ecg-rsi-recursive-self-improvement-through-targeted-electrocardiogram-waveform-evolution"
+    "slug": "ecg-rsi-recursive-self-improvement-through-targeted-electrocardiogram-waveform-evolution",
+    "markdown_updated_at": "2026-12-22T20:07:22+09:00"
   },
   {
     "title": "EdgeBench: Unveiling Scaling Laws of Learning from Real-World Environments",
@@ -3693,7 +3729,8 @@
       "openalex"
     ],
     "extracted_at": "2026-12-22T09:45:43Z",
-    "slug": "edgebench-unveiling-scaling-laws-of-learning-from-real-world-environments"
+    "slug": "edgebench-unveiling-scaling-laws-of-learning-from-real-world-environments",
+    "markdown_updated_at": "2026-12-22T19:48:24+09:00"
   },
   {
     "title": "Embodied-Harness: Towards Recursive Self-Improvement for Robotic Manipulation",
@@ -3792,7 +3829,8 @@
       "Semantic Scholar 查询失败：HTTP 429（请求受限，请稍后重试或配置 API Key）: {\"message\": \"Too Many Requests. Please wait and try again or apply for a key for higher rate limits. https://www.semanticscholar.org/product/api#api-key-form\", \"code\": \"429\"}",
       "引用数暂不可用；可稍后重试，或通过环境变量配置 API Key"
     ],
-    "slug": "embodied-harness-towards-recursive-self-improvement-for-robotic-manipulation"
+    "slug": "embodied-harness-towards-recursive-self-improvement-for-robotic-manipulation",
+    "markdown_updated_at": "2026-12-22T19:48:24+09:00"
   },
   {
     "title": "EmbodiRSI: Recursive Self-Improvement for Data-Efficient Robot Adaptation",
@@ -3882,7 +3920,8 @@
       "Semantic Scholar 查询失败：HTTP 429（请求受限，请稍后重试或配置 API Key）: {\"message\": \"Too Many Requests. Please wait and try again or apply for a key for higher rate limits. https://www.semanticscholar.org/product/api#api-key-form\", \"code\": \"429\"}",
       "引用数暂不可用；可稍后重试，或通过环境变量配置 API Key"
     ],
-    "slug": "embodirsi-recursive-self-improvement-for-data-efficient-robot-adaptation"
+    "slug": "embodirsi-recursive-self-improvement-for-data-efficient-robot-adaptation",
+    "markdown_updated_at": "2026-12-22T19:48:24+09:00"
   },
   {
     "title": "EnvHarness: Awakening Static Worlds for Agent Learning",
@@ -4001,7 +4040,8 @@
       "openalex"
     ],
     "extracted_at": "2026-12-22T09:48:10Z",
-    "slug": "envharness-awakening-static-worlds-for-agent-learning"
+    "slug": "envharness-awakening-static-worlds-for-agent-learning",
+    "markdown_updated_at": "2026-12-22T19:48:24+09:00"
   },
   {
     "title": "EnvOpt: Automated Optimization for Agent Environments",
@@ -4098,7 +4138,8 @@
       "Semantic Scholar 查询失败：HTTP 429（请求受限，请稍后重试或配置 API Key）: {\"message\": \"Too Many Requests. Please wait and try again or apply for a key for higher rate limits. https://www.semanticscholar.org/product/api#api-key-form\", \"code\": \"429\"}",
       "引用数暂不可用；可稍后重试，或通过环境变量配置 API Key"
     ],
-    "slug": "envopt-automated-optimization-for-agent-environments"
+    "slug": "envopt-automated-optimization-for-agent-environments",
+    "markdown_updated_at": "2026-12-22T19:48:24+09:00"
   },
   {
     "title": "Escher-Loop: Mutual Evolution by Closed-Loop Self-Referential Optimization",
@@ -4194,7 +4235,8 @@
     "warnings": [
       "未识别到机构；该论文可能未使用编号机构格式，且外部数据库无机构数据"
     ],
-    "slug": "escher-loop-mutual-evolution-by-closed-loop-self-referential-optimization"
+    "slug": "escher-loop-mutual-evolution-by-closed-loop-self-referential-optimization",
+    "markdown_updated_at": "2026-12-22T19:48:24+09:00"
   },
   {
     "title": "Evaluating Memory in LLM Agents via Incremental Multi-Turn Interactions",
@@ -4277,7 +4319,8 @@
     "warnings": [
       "未识别到机构；该论文可能未使用编号机构格式，且外部数据库无机构数据"
     ],
-    "slug": "evaluating-memory-in-llm-agents-via-incremental-multi-turn-interactions"
+    "slug": "evaluating-memory-in-llm-agents-via-incremental-multi-turn-interactions",
+    "markdown_updated_at": "2026-12-22T19:48:24+09:00"
   },
   {
     "title": "Evaluation-Free Recursive Self-Improvement for Coding Agents",
@@ -4373,7 +4416,8 @@
       "Semantic Scholar 查询失败：HTTP 429（请求受限，请稍后重试或配置 API Key）: {\"message\": \"Too Many Requests. Please wait and try again or apply for a key for higher rate limits. https://www.semanticscholar.org/product/api#api-key-form\", \"code\": \"429\"}",
       "引用数暂不可用；可稍后重试，或通过环境变量配置 API Key"
     ],
-    "slug": "evaluation-free-recursive-self-improvement-for-coding-agents"
+    "slug": "evaluation-free-recursive-self-improvement-for-coding-agents",
+    "markdown_updated_at": "2026-12-22T19:48:24+09:00"
   },
   {
     "title": "EVISKILL: Grounding Skill Evolution in Replayable Evidence",
@@ -4467,7 +4511,8 @@
       "Semantic Scholar 查询失败：HTTP 429（请求受限，请稍后重试或配置 API Key）: {\"message\": \"Too Many Requests. Please wait and try again or apply for a key for higher rate limits. https://www.semanticscholar.org/product/api#api-key-form\", \"code\": \"429\"}",
       "引用数暂不可用；可稍后重试，或通过环境变量配置 API Key"
     ],
-    "slug": "eviskill-grounding-skill-evolution-in-replayable-evidence"
+    "slug": "eviskill-grounding-skill-evolution-in-replayable-evidence",
+    "markdown_updated_at": "2026-12-22T19:48:24+09:00"
   },
   {
     "title": "Evo-Bench: Can Language Models Improve Agent Harness?",
@@ -4546,7 +4591,8 @@
       "openalex"
     ],
     "extracted_at": "2026-12-22T09:47:38Z",
-    "slug": "evo-bench-can-language-models-improve-agent-harness"
+    "slug": "evo-bench-can-language-models-improve-agent-harness",
+    "markdown_updated_at": "2026-12-22T19:48:24+09:00"
   },
   {
     "title": "Evo-Harness: Context-to-Harness Skill Compilation for Self-Evolving Agents",
@@ -4661,7 +4707,8 @@
       "openalex"
     ],
     "extracted_at": "2026-12-22T09:47:56Z",
-    "slug": "evo-harness-context-to-harness-skill-compilation-for-self-evolving-agents"
+    "slug": "evo-harness-context-to-harness-skill-compilation-for-self-evolving-agents",
+    "markdown_updated_at": "2026-12-22T19:48:24+09:00"
   },
   {
     "title": "Evo-Memory: Benchmarking LLM Agent Test-time Learning with Self-Evolving Memory",
@@ -4755,7 +4802,8 @@
       "openalex"
     ],
     "extracted_at": "2026-12-22T09:41:07Z",
-    "slug": "evo-memory-benchmarking-llm-agent-test-time-learning-with-self-evolving-memory"
+    "slug": "evo-memory-benchmarking-llm-agent-test-time-learning-with-self-evolving-memory",
+    "markdown_updated_at": "2026-12-22T19:48:24+09:00"
   },
   {
     "title": "EvoAgentBench: Benchmarking Agent Self-Evolution via Ability Transfer",
@@ -4837,7 +4885,8 @@
       "openalex"
     ],
     "extracted_at": "2026-12-22T09:45:52Z",
-    "slug": "evoagentbench-benchmarking-agent-self-evolution-via-ability-transfer"
+    "slug": "evoagentbench-benchmarking-agent-self-evolution-via-ability-transfer",
+    "markdown_updated_at": "2026-12-22T19:48:24+09:00"
   },
   {
     "title": "EvoAlloc: A Self-Evolving Resource Allocation Agent for Efficient Program Evolution",
@@ -4929,7 +4978,8 @@
       "引用数暂不可用；可稍后重试，或通过环境变量配置 API Key",
       "未识别到机构；该论文可能未使用编号机构格式，且外部数据库无机构数据"
     ],
-    "slug": "evoalloc-a-self-evolving-resource-allocation-agent-for-efficient-program-evolution"
+    "slug": "evoalloc-a-self-evolving-resource-allocation-agent-for-efficient-program-evolution",
+    "markdown_updated_at": "2026-12-22T19:48:24+09:00"
   },
   {
     "title": "EvoBelief: Falsifiable World Models for Self-Improving LLM Agents",
@@ -5019,7 +5069,8 @@
       "Semantic Scholar 查询失败：HTTP 429（请求受限，请稍后重试或配置 API Key）: {\"message\": \"Too Many Requests. Please wait and try again or apply for a key for higher rate limits. https://www.semanticscholar.org/product/api#api-key-form\", \"code\": \"429\"}",
       "引用数暂不可用；可稍后重试，或通过环境变量配置 API Key"
     ],
-    "slug": "evobelief-falsifiable-world-models-for-self-improving-llm-agents"
+    "slug": "evobelief-falsifiable-world-models-for-self-improving-llm-agents",
+    "markdown_updated_at": "2026-12-22T19:48:24+09:00"
   },
   {
     "title": "EvoDisco: Strategy Discovery for Evolving Agent Memory",
@@ -5116,7 +5167,8 @@
       "Semantic Scholar 查询失败：HTTP 429（请求受限，请稍后重试或配置 API Key）: {\"message\": \"Too Many Requests. Please wait and try again or apply for a key for higher rate limits. https://www.semanticscholar.org/product/api#api-key-form\", \"code\": \"429\"}",
       "引用数暂不可用；可稍后重试，或通过环境变量配置 API Key"
     ],
-    "slug": "evodisco-strategy-discovery-for-evolving-agent-memory"
+    "slug": "evodisco-strategy-discovery-for-evolving-agent-memory",
+    "markdown_updated_at": "2026-12-22T19:48:24+09:00"
   },
   {
     "title": "EvoGroup: A Self-Evolving Harness for Group Agents in Shared Contexts",
@@ -5216,7 +5268,8 @@
     "warnings": [
       "OpenAlex 查询失败：HTTP 429（请求受限，请稍后重试或配置 API Key）: {\"error\":\"Rate limit exceeded\",\"message\":\"Insufficient budget. This request has no API key, so it counts against the free daily budget shared by everyone on your network's IP address, and that budget is used up ($0 remaining; resets at 18:29 UTC). Use your own key instead: add ?api_key=YOUR_KEY to t"
     ],
-    "slug": "evogroup-a-self-evolving-harness-for-group-agents-in-shared-contexts"
+    "slug": "evogroup-a-self-evolving-harness-for-group-agents-in-shared-contexts",
+    "markdown_updated_at": "2026-12-22T19:48:24+09:00"
   },
   {
     "title": "EvoGuard: Mitigating Degradation in Online Skill Evolution",
@@ -5312,7 +5365,8 @@
       "Semantic Scholar 查询失败：HTTP 429（请求受限，请稍后重试或配置 API Key）: {\"message\": \"Too Many Requests. Please wait and try again or apply for a key for higher rate limits. https://www.semanticscholar.org/product/api#api-key-form\", \"code\": \"429\"}",
       "引用数暂不可用；可稍后重试，或通过环境变量配置 API Key"
     ],
-    "slug": "evoguard-mitigating-degradation-in-online-skill-evolution"
+    "slug": "evoguard-mitigating-degradation-in-online-skill-evolution",
+    "markdown_updated_at": "2026-12-22T19:48:24+09:00"
   },
   {
     "title": "Evolve Where It Matters: Coverage-Guided Self-Evolution of Agent Skills",
@@ -5407,7 +5461,8 @@
     "warnings": [
       "OpenAlex 查询失败：HTTP 429（请求受限，请稍后重试或配置 API Key）: {\"error\":\"Rate limit exceeded\",\"message\":\"Insufficient budget. This request has no API key, so it counts against the free daily budget shared by everyone on your network's IP address, and that budget is used up ($0 remaining; resets at 18:29 UTC). Use your own key instead: add ?api_key=YOUR_KEY to t"
     ],
-    "slug": "evolve-where-it-matters-coverage-guided-self-evolution-of-agent-skills"
+    "slug": "evolve-where-it-matters-coverage-guided-self-evolution-of-agent-skills",
+    "markdown_updated_at": "2026-12-22T19:48:24+09:00"
   },
   {
     "title": "EvolveNet: Collaborative Harness Evolution for Agent Self-Improvement",
@@ -5510,7 +5565,8 @@
       "openalex"
     ],
     "extracted_at": "2026-12-22T09:47:05Z",
-    "slug": "evolvenet-collaborative-harness-evolution-for-agent-self-improvement"
+    "slug": "evolvenet-collaborative-harness-evolution-for-agent-self-improvement",
+    "markdown_updated_at": "2026-12-22T19:48:24+09:00"
   },
   {
     "title": "EvolveTrade: Experience-Driven Policy Refinement for Self-Evolving LLM Trading Agents",
@@ -5598,7 +5654,8 @@
       "Semantic Scholar 查询失败：HTTP 429（请求受限，请稍后重试或配置 API Key）: {\"message\": \"Too Many Requests. Please wait and try again or apply for a key for higher rate limits. https://www.semanticscholar.org/product/api#api-key-form\", \"code\": \"429\"}",
       "引用数暂不可用；可稍后重试，或通过环境变量配置 API Key"
     ],
-    "slug": "evolvetrade-experience-driven-policy-refinement-for-self-evolving-llm-trading-agents"
+    "slug": "evolvetrade-experience-driven-policy-refinement-for-self-evolving-llm-trading-agents",
+    "markdown_updated_at": "2026-12-22T19:48:24+09:00"
   },
   {
     "title": "EvoMemBench: Benchmarking Agent Memory from a Self-Evolving Perspective",
@@ -5685,7 +5742,8 @@
       "openalex"
     ],
     "extracted_at": "2026-12-22T09:43:31Z",
-    "slug": "evomembench-benchmarking-agent-memory-from-a-self-evolving-perspective"
+    "slug": "evomembench-benchmarking-agent-memory-from-a-self-evolving-perspective",
+    "markdown_updated_at": "2026-12-22T19:48:24+09:00"
   },
   {
     "title": "EvoOntology: A Self-Evolving Ontology Layer for Data Agents",
@@ -5781,7 +5839,8 @@
       "Semantic Scholar 查询失败：HTTP 429（请求受限，请稍后重试或配置 API Key）: {\"message\": \"Too Many Requests. Please wait and try again or apply for a key for higher rate limits. https://www.semanticscholar.org/product/api#api-key-form\", \"code\": \"429\"}",
       "引用数暂不可用；可稍后重试，或通过环境变量配置 API Key"
     ],
-    "slug": "evoontology-a-self-evolving-ontology-layer-for-data-agents"
+    "slug": "evoontology-a-self-evolving-ontology-layer-for-data-agents",
+    "markdown_updated_at": "2026-12-22T19:48:24+09:00"
   },
   {
     "title": "EvoSkill3D: Benchmarking Skill-Centric Recursive Self-Improvement in 3D Coding Agents",
@@ -5897,7 +5956,8 @@
       "引用数暂不可用；可稍后重试，或通过环境变量配置 API Key",
       "未识别到机构；该论文可能未使用编号机构格式，且外部数据库无机构数据"
     ],
-    "slug": "evoskill3d-benchmarking-skill-centric-recursive-self-improvement-in-3d-coding-agents"
+    "slug": "evoskill3d-benchmarking-skill-centric-recursive-self-improvement-in-3d-coding-agents",
+    "markdown_updated_at": "2026-12-22T19:48:24+09:00"
   },
   {
     "title": "EvoTER: Evolving Embodied Agents via Tool-Use Experience and Reflection",
@@ -5990,7 +6050,8 @@
       "引用数暂不可用；可稍后重试，或通过环境变量配置 API Key",
       "未识别到机构；该论文可能未使用编号机构格式，且外部数据库无机构数据"
     ],
-    "slug": "evoter-evolving-embodied-agents-via-tool-use-experience-and-reflection"
+    "slug": "evoter-evolving-embodied-agents-via-tool-use-experience-and-reflection",
+    "markdown_updated_at": "2026-12-22T19:48:24+09:00"
   },
   {
     "title": "EvoX: Meta-Evolution for Automated Discovery",
@@ -6044,6 +6105,7 @@
       "引用数暂不可用；可稍后重试，或通过环境变量配置 API Key"
     ],
     "slug": "evox-meta-evolution-for-automated-discovery",
+    "markdown_updated_at": "2026-12-22T20:45:59+09:00",
     "faqs": [
       {
         "source": "faqs/EvoX.md",
@@ -6160,7 +6222,8 @@
       "Semantic Scholar 查询失败：HTTP 429（请求受限，请稍后重试或配置 API Key）: {\"message\": \"Too Many Requests. Please wait and try again or apply for a key for higher rate limits. https://www.semanticscholar.org/product/api#api-key-form\", \"code\": \"429\"}",
       "引用数暂不可用；可稍后重试，或通过环境变量配置 API Key"
     ],
-    "slug": "exo-an-architecture-for-self-improving-systems-at-runtime"
+    "slug": "exo-an-architecture-for-self-improving-systems-at-runtime",
+    "markdown_updated_at": "2026-12-22T19:48:24+09:00"
   },
   {
     "title": "Experience Funnel: A State-Policy Alternating Loop for Self-Evolving Agents",
@@ -6256,7 +6319,8 @@
       "Semantic Scholar 查询失败：HTTP 429（请求受限，请稍后重试或配置 API Key）: {\"message\": \"Too Many Requests. Please wait and try again or apply for a key for higher rate limits. https://www.semanticscholar.org/product/api#api-key-form\", \"code\": \"429\"}",
       "引用数暂不可用；可稍后重试，或通过环境变量配置 API Key"
     ],
-    "slug": "experience-funnel-a-state-policy-alternating-loop-for-self-evolving-agents"
+    "slug": "experience-funnel-a-state-policy-alternating-loop-for-self-evolving-agents",
+    "markdown_updated_at": "2026-12-22T19:48:24+09:00"
   },
   {
     "title": "ExperienceCompiler: Grounding Agent Experience in Verified Instances",
@@ -6346,7 +6410,8 @@
       "引用数暂不可用；可稍后重试，或通过环境变量配置 API Key",
       "未识别到机构；该论文可能未使用编号机构格式，且外部数据库无机构数据"
     ],
-    "slug": "experiencecompiler-grounding-agent-experience-in-verified-instances"
+    "slug": "experiencecompiler-grounding-agent-experience-in-verified-instances",
+    "markdown_updated_at": "2026-12-22T19:48:24+09:00"
   },
   {
     "title": "ExpHarness: Model-Agnostic Experience Learning through a Trainable Harness",
@@ -6458,7 +6523,8 @@
       "openalex"
     ],
     "extracted_at": "2026-12-22T09:44:05Z",
-    "slug": "expharness-model-agnostic-experience-learning-through-a-trainable-harness"
+    "slug": "expharness-model-agnostic-experience-learning-through-a-trainable-harness",
+    "markdown_updated_at": "2026-12-22T19:48:24+09:00"
   },
   {
     "title": "FinEvo-Bench: A Longitudinal Benchmark for Self-Evolving Agents in Professional Financial Workflows",
@@ -6532,7 +6598,8 @@
       "openalex"
     ],
     "extracted_at": "2026-12-22T09:47:14Z",
-    "slug": "finevo-bench-a-longitudinal-benchmark-for-self-evolving-agents-in-professional-financial-workflows"
+    "slug": "finevo-bench-a-longitudinal-benchmark-for-self-evolving-agents-in-professional-financial-workflows",
+    "markdown_updated_at": "2026-12-22T19:48:24+09:00"
   },
   {
     "title": "ForeDreamer: A Self-Evolving Dual-Agent Memory Architecture for Future Event Prediction",
@@ -6637,7 +6704,8 @@
       "openalex"
     ],
     "extracted_at": "2026-12-22T09:48:17Z",
-    "slug": "foredreamer-a-self-evolving-dual-agent-memory-architecture-for-future-event-prediction"
+    "slug": "foredreamer-a-self-evolving-dual-agent-memory-architecture-for-future-event-prediction",
+    "markdown_updated_at": "2026-12-22T19:48:24+09:00"
   },
   {
     "title": "From Failed Trajectories to Reliable LLM Agents: Diagnosing and Repairing Harness Flaws",
@@ -6752,7 +6820,8 @@
       "openalex"
     ],
     "extracted_at": "2026-12-22T09:44:53Z",
-    "slug": "from-failed-trajectories-to-reliable-llm-agents-diagnosing-and-repairing-harness-flaws"
+    "slug": "from-failed-trajectories-to-reliable-llm-agents-diagnosing-and-repairing-harness-flaws",
+    "markdown_updated_at": "2026-12-22T19:48:24+09:00"
   },
   {
     "title": "From VLM Planners to Robotic Agents: Self-Evolving Harnesses for History-Dependent Manipulation",
@@ -6859,7 +6928,8 @@
     "warnings": [
       "OpenAlex 查询失败：HTTP 429（请求受限，请稍后重试或配置 API Key）: {\"error\":\"Rate limit exceeded\",\"message\":\"Insufficient budget. This request has no API key, so it counts against the free daily budget shared by everyone on your network's IP address, and that budget is used up ($0 remaining; resets at 18:29 UTC). Use your own key instead: add ?api_key=YOUR_KEY to t"
     ],
-    "slug": "from-vlm-planners-to-robotic-agents-self-evolving-harnesses-for-history-dependent-manipulation"
+    "slug": "from-vlm-planners-to-robotic-agents-self-evolving-harnesses-for-history-dependent-manipulation",
+    "markdown_updated_at": "2026-12-22T19:48:24+09:00"
   },
   {
     "title": "G-Zero: Self-Play for Open-Ended Generation from Zero Data",
@@ -6965,7 +7035,8 @@
       "openalex"
     ],
     "extracted_at": "2026-12-22T09:43:16Z",
-    "slug": "g-zero-self-play-for-open-ended-generation-from-zero-data"
+    "slug": "g-zero-self-play-for-open-ended-generation-from-zero-data",
+    "markdown_updated_at": "2026-12-22T19:48:24+09:00"
   },
   {
     "title": "Gated Recursive Self-Improvement for Robot Policies: From Self-Practice to Program Adaptation",
@@ -7085,7 +7156,8 @@
       "引用数暂不可用；可稍后重试，或通过环境变量配置 API Key",
       "未识别到机构；该论文可能未使用编号机构格式，且外部数据库无机构数据"
     ],
-    "slug": "gated-recursive-self-improvement-for-robot-policies-from-self-practice-to-program-adaptation"
+    "slug": "gated-recursive-self-improvement-for-robot-policies-from-self-practice-to-program-adaptation",
+    "markdown_updated_at": "2026-12-22T19:48:24+09:00"
   },
   {
     "title": "GDPevo: Evaluating Agent Self-Evolution on Real Business Tasks",
@@ -7165,7 +7237,8 @@
       "openalex"
     ],
     "extracted_at": "2026-12-22T09:46:47Z",
-    "slug": "gdpevo-evaluating-agent-self-evolution-on-real-business-tasks"
+    "slug": "gdpevo-evaluating-agent-self-evolution-on-real-business-tasks",
+    "markdown_updated_at": "2026-12-22T19:48:24+09:00"
   },
   {
     "title": "GEPA: Reflective Prompt Evolution Can Outperform Reinforcement Learning",
@@ -7284,7 +7357,8 @@
       "openalex"
     ],
     "extracted_at": "2026-12-22T09:40:01Z",
-    "slug": "gepa-reflective-prompt-evolution-can-outperform-reinforcement-learning"
+    "slug": "gepa-reflective-prompt-evolution-can-outperform-reinforcement-learning",
+    "markdown_updated_at": "2026-12-22T19:48:24+09:00"
   },
   {
     "title": "GraphSkillAA: Attribution-Guided Skill-Graph Updating with Targeted Validation and Rollback",
@@ -7372,7 +7446,8 @@
       "Semantic Scholar 查询失败：HTTP 429（请求受限，请稍后重试或配置 API Key）: {\"message\": \"Too Many Requests. Please wait and try again or apply for a key for higher rate limits. https://www.semanticscholar.org/product/api#api-key-form\", \"code\": \"429\"}",
       "引用数暂不可用；可稍后重试，或通过环境变量配置 API Key"
     ],
-    "slug": "graphskillaa-attribution-guided-skill-graph-updating-with-targeted-validation-and-rollback"
+    "slug": "graphskillaa-attribution-guided-skill-graph-updating-with-targeted-validation-and-rollback",
+    "markdown_updated_at": "2026-12-22T19:48:24+09:00"
   },
   {
     "title": "Group-Evolving Agents: Open-Ended Self-Improvement via Experience Sharing",
@@ -7472,7 +7547,8 @@
     "warnings": [
       "未识别到机构；该论文可能未使用编号机构格式，且外部数据库无机构数据"
     ],
-    "slug": "group-evolving-agents-open-ended-self-improvement-via-experience-sharing"
+    "slug": "group-evolving-agents-open-ended-self-improvement-via-experience-sharing",
+    "markdown_updated_at": "2026-12-22T19:48:24+09:00"
   },
   {
     "title": "Grow the Harness, Not the Context: From Strategy-Free Scaffolds to Reusable Specialist Agents",
@@ -7568,7 +7644,8 @@
       "Semantic Scholar 查询失败：HTTP 429（请求受限，请稍后重试或配置 API Key）: {\"message\": \"Too Many Requests. Please wait and try again or apply for a key for higher rate limits. https://www.semanticscholar.org/product/api#api-key-form\", \"code\": \"429\"}",
       "引用数暂不可用；可稍后重试，或通过环境变量配置 API Key"
     ],
-    "slug": "grow-the-harness-not-the-context-from-strategy-free-scaffolds-to-reusable-specialist-agents"
+    "slug": "grow-the-harness-not-the-context-from-strategy-free-scaffolds-to-reusable-specialist-agents",
+    "markdown_updated_at": "2026-12-22T19:48:24+09:00"
   },
   {
     "title": "Guided Self-Evolving LLMs with Minimal Human Supervision",
@@ -7665,7 +7742,8 @@
       "openalex"
     ],
     "extracted_at": "2026-12-22T09:41:13Z",
-    "slug": "guided-self-evolving-llms-with-minimal-human-supervision"
+    "slug": "guided-self-evolving-llms-with-minimal-human-supervision",
+    "markdown_updated_at": "2026-12-22T19:48:24+09:00"
   },
   {
     "title": "Gödel Agent: A Self-Referential Agent Framework for Recursive Self-Improvement",
@@ -7763,7 +7841,8 @@
       "openalex"
     ],
     "extracted_at": "2026-12-22T09:39:10Z",
-    "slug": "g-del-agent-a-self-referential-agent-framework-for-recursive-self-improvement"
+    "slug": "g-del-agent-a-self-referential-agent-framework-for-recursive-self-improvement",
+    "markdown_updated_at": "2026-12-22T19:48:24+09:00"
   },
   {
     "title": "Gödel Forest: Balancing Search Depth and Breadth for Data-Centric Recursive Self-Improvement",
@@ -7859,7 +7938,8 @@
       "Semantic Scholar 查询失败：HTTP 429（请求受限，请稍后重试或配置 API Key）: {\"message\": \"Too Many Requests. Please wait and try again or apply for a key for higher rate limits. https://www.semanticscholar.org/product/api#api-key-form\", \"code\": \"429\"}",
       "引用数暂不可用；可稍后重试，或通过环境变量配置 API Key"
     ],
-    "slug": "g-del-forest-balancing-search-depth-and-breadth-for-data-centric-recursive-self-improvement"
+    "slug": "g-del-forest-balancing-search-depth-and-breadth-for-data-centric-recursive-self-improvement",
+    "markdown_updated_at": "2026-12-22T19:48:24+09:00"
   },
   {
     "title": "HandRSI: Recursive Self-Improvement for Hand Pose Estimation",
@@ -7949,7 +8029,8 @@
       "Semantic Scholar 查询失败：HTTP 429（请求受限，请稍后重试或配置 API Key）: {\"message\": \"Too Many Requests. Please wait and try again or apply for a key for higher rate limits. https://www.semanticscholar.org/product/api#api-key-form\", \"code\": \"429\"}",
       "引用数暂不可用；可稍后重试，或通过环境变量配置 API Key"
     ],
-    "slug": "handrsi-recursive-self-improvement-for-hand-pose-estimation"
+    "slug": "handrsi-recursive-self-improvement-for-hand-pose-estimation",
+    "markdown_updated_at": "2026-12-22T19:48:24+09:00"
   },
   {
     "title": "Harmony Harness: Multi-Objective Self-Evolution of Agent Harnesses",
@@ -8047,7 +8128,8 @@
       "Semantic Scholar 查询失败：HTTP 429（请求受限，请稍后重试或配置 API Key）: {\"message\": \"Too Many Requests. Please wait and try again or apply for a key for higher rate limits. https://www.semanticscholar.org/product/api#api-key-form\", \"code\": \"429\"}",
       "引用数暂不可用；可稍后重试，或通过环境变量配置 API Key"
     ],
-    "slug": "harmony-harness-multi-objective-self-evolution-of-agent-harnesses"
+    "slug": "harmony-harness-multi-objective-self-evolution-of-agent-harnesses",
+    "markdown_updated_at": "2026-12-22T19:48:24+09:00"
   },
   {
     "title": "Harness as a Language: A Minimalist Agent Framework With Maximal Expressivity",
@@ -8155,7 +8237,8 @@
       "Semantic Scholar 查询失败：HTTP 429（请求受限，请稍后重试或配置 API Key）: {\"message\": \"Too Many Requests. Please wait and try again or apply for a key for higher rate limits. https://www.semanticscholar.org/product/api#api-key-form\", \"code\": \"429\"}",
       "引用数暂不可用；可稍后重试，或通过环境变量配置 API Key"
     ],
-    "slug": "harness-as-a-language-a-minimalist-agent-framework-with-maximal-expressivity"
+    "slug": "harness-as-a-language-a-minimalist-agent-framework-with-maximal-expressivity",
+    "markdown_updated_at": "2026-12-22T19:48:24+09:00"
   },
   {
     "title": "Harness-of-Harness: Multi-Day Autonomous Software Development with Continual Improvement",
@@ -8254,7 +8337,8 @@
       "引用数暂不可用；可稍后重试，或通过环境变量配置 API Key",
       "未识别到机构；该论文可能未使用编号机构格式，且外部数据库无机构数据"
     ],
-    "slug": "harness-of-harness-multi-day-autonomous-software-development-with-continual-improvement"
+    "slug": "harness-of-harness-multi-day-autonomous-software-development-with-continual-improvement",
+    "markdown_updated_at": "2026-12-22T19:48:24+09:00"
   },
   {
     "title": "Harness-Zero: Harness Distillation via Agent-as-Harness",
@@ -8371,7 +8455,8 @@
       "Semantic Scholar 查询失败：HTTP 429（请求受限，请稍后重试或配置 API Key）: {\"message\": \"Too Many Requests. Please wait and try again or apply for a key for higher rate limits. https://www.semanticscholar.org/product/api#api-key-form\", \"code\": \"429\"}",
       "引用数暂不可用；可稍后重试，或通过环境变量配置 API Key"
     ],
-    "slug": "harness-zero-harness-distillation-via-agent-as-harness"
+    "slug": "harness-zero-harness-distillation-via-agent-as-harness",
+    "markdown_updated_at": "2026-12-22T19:48:24+09:00"
   },
   {
     "title": "Harness^2: Recursive Agent Harnessing for an Open World",
@@ -8477,7 +8562,8 @@
       "Semantic Scholar 查询失败：HTTP 429（请求受限，请稍后重试或配置 API Key）: {\"message\": \"Too Many Requests. Please wait and try again or apply for a key for higher rate limits. https://www.semanticscholar.org/product/api#api-key-form\", \"code\": \"429\"}",
       "引用数暂不可用；可稍后重试，或通过环境变量配置 API Key"
     ],
-    "slug": "harness-2-recursive-agent-harnessing-for-an-open-world"
+    "slug": "harness-2-recursive-agent-harnessing-for-an-open-world",
+    "markdown_updated_at": "2026-12-22T19:48:24+09:00"
   },
   {
     "title": "HarnessBank: Semantic Gene-Bank Search with Gated Verification for Agent-Harness Self-Evolution",
@@ -8572,7 +8658,8 @@
       "openalex"
     ],
     "extracted_at": "2026-12-22T09:46:03Z",
-    "slug": "harnessbank-semantic-gene-bank-search-with-gated-verification-for-agent-harness-self-evolution"
+    "slug": "harnessbank-semantic-gene-bank-search-with-gated-verification-for-agent-harness-self-evolution",
+    "markdown_updated_at": "2026-12-22T19:48:24+09:00"
   },
   {
     "title": "HarnessDev: Can LLMs Create and Evolve Their Own Agent Harness?",
@@ -8661,7 +8748,8 @@
       "Semantic Scholar 查询失败：HTTP 429（请求受限，请稍后重试或配置 API Key）: {\"message\": \"Too Many Requests. Please wait and try again or apply for a key for higher rate limits. https://www.semanticscholar.org/product/api#api-key-form\", \"code\": \"429\"}",
       "引用数暂不可用；可稍后重试，或通过环境变量配置 API Key"
     ],
-    "slug": "harnessdev-can-llms-create-and-evolve-their-own-agent-harness"
+    "slug": "harnessdev-can-llms-create-and-evolve-their-own-agent-harness",
+    "markdown_updated_at": "2026-12-22T19:48:24+09:00"
   },
   {
     "title": "HarnessEvolve: Learning from Reference Trajectories for Reliable Agent Self-Evolution",
@@ -8759,7 +8847,8 @@
       "引用数暂不可用；可稍后重试，或通过环境变量配置 API Key",
       "未识别到机构；该论文可能未使用编号机构格式，且外部数据库无机构数据"
     ],
-    "slug": "harnessevolve-learning-from-reference-trajectories-for-reliable-agent-self-evolution"
+    "slug": "harnessevolve-learning-from-reference-trajectories-for-reliable-agent-self-evolution",
+    "markdown_updated_at": "2026-12-22T19:48:24+09:00"
   },
   {
     "title": "HarnessKG: Evolving Hypergraph Memory for LLM Context Engineering",
@@ -8854,7 +8943,8 @@
       "Semantic Scholar 查询失败：HTTP 429（请求受限，请稍后重试或配置 API Key）: {\"message\": \"Too Many Requests. Please wait and try again or apply for a key for higher rate limits. https://www.semanticscholar.org/product/api#api-key-form\", \"code\": \"429\"}",
       "引用数暂不可用；可稍后重试，或通过环境变量配置 API Key"
     ],
-    "slug": "harnesskg-evolving-hypergraph-memory-for-llm-context-engineering"
+    "slug": "harnesskg-evolving-hypergraph-memory-for-llm-context-engineering",
+    "markdown_updated_at": "2026-12-22T19:48:24+09:00"
   },
   {
     "title": "HarnessMinusMinus: A Technical Report on Efficient Agent Harnesses",
@@ -8950,7 +9040,8 @@
       "Semantic Scholar 查询失败：HTTP 429（请求受限，请稍后重试或配置 API Key）: {\"message\": \"Too Many Requests. Please wait and try again or apply for a key for higher rate limits. https://www.semanticscholar.org/product/api#api-key-form\", \"code\": \"429\"}",
       "引用数暂不可用；可稍后重试，或通过环境变量配置 API Key"
     ],
-    "slug": "harnessminusminus-a-technical-report-on-efficient-agent-harnesses"
+    "slug": "harnessminusminus-a-technical-report-on-efficient-agent-harnesses",
+    "markdown_updated_at": "2026-12-22T19:48:24+09:00"
   },
   {
     "title": "HarnessOpt-Bench: Evaluating LLMs at Harness Optimization",
@@ -9029,7 +9120,8 @@
     "warnings": [
       "未识别到机构；该论文可能未使用编号机构格式，且外部数据库无机构数据"
     ],
-    "slug": "harnessopt-bench-evaluating-llms-at-harness-optimization"
+    "slug": "harnessopt-bench-evaluating-llms-at-harness-optimization",
+    "markdown_updated_at": "2026-12-22T19:48:24+09:00"
   },
   {
     "title": "HarnessPAI: An Evolving Harness for Physical AI",
@@ -9161,7 +9253,8 @@
       "引用数暂不可用；可稍后重试，或通过环境变量配置 API Key",
       "未识别到机构；该论文可能未使用编号机构格式，且外部数据库无机构数据"
     ],
-    "slug": "harnesspai-an-evolving-harness-for-physical-ai"
+    "slug": "harnesspai-an-evolving-harness-for-physical-ai",
+    "markdown_updated_at": "2026-12-22T19:48:24+09:00"
   },
   {
     "title": "HarnessPro: Recursive Harness Self-Improvement with Pareto Optimization for Performance-Cost Trade-offs",
@@ -9266,7 +9359,8 @@
       "Semantic Scholar 查询失败：HTTP 429（请求受限，请稍后重试或配置 API Key）: {\"message\": \"Too Many Requests. Please wait and try again or apply for a key for higher rate limits. https://www.semanticscholar.org/product/api#api-key-form\", \"code\": \"429\"}",
       "引用数暂不可用；可稍后重试，或通过环境变量配置 API Key"
     ],
-    "slug": "harnesspro-recursive-harness-self-improvement-with-pareto-optimization-for-performance-cost-trade-offs"
+    "slug": "harnesspro-recursive-harness-self-improvement-with-pareto-optimization-for-performance-cost-trade-offs",
+    "markdown_updated_at": "2026-12-22T19:48:24+09:00"
   },
   {
     "title": "HarnessX: A Composable, Adaptive, and Evolvable Agent Harness Foundry",
@@ -9380,7 +9474,8 @@
     "warnings": [
       "未识别到机构；该论文可能未使用编号机构格式，且外部数据库无机构数据"
     ],
-    "slug": "harnessx-a-composable-adaptive-and-evolvable-agent-harness-foundry"
+    "slug": "harnessx-a-composable-adaptive-and-evolvable-agent-harness-foundry",
+    "markdown_updated_at": "2026-12-22T19:48:24+09:00"
   },
   {
     "title": "HeLa-Mem: Hebbian Learning and Associative Memory for LLM Agents",
@@ -9478,7 +9573,8 @@
       "openalex"
     ],
     "extracted_at": "2026-12-22T09:42:30Z",
-    "slug": "hela-mem-hebbian-learning-and-associative-memory-for-llm-agents"
+    "slug": "hela-mem-hebbian-learning-and-associative-memory-for-llm-agents",
+    "markdown_updated_at": "2026-12-22T19:48:24+09:00"
   },
   {
     "title": "Huxley-Gödel Machine: Human-Level Coding Agent Development by an Approximation of the Optimal Self-Improving Machine",
@@ -9580,7 +9676,8 @@
     "warnings": [
       "未识别到机构；该论文可能未使用编号机构格式，且外部数据库无机构数据"
     ],
-    "slug": "huxley-g-del-machine-human-level-coding-agent-development-by-an-approximation-of-the-optimal-self-improving-machine"
+    "slug": "huxley-g-del-machine-human-level-coding-agent-development-by-an-approximation-of-the-optimal-self-improving-machine",
+    "markdown_updated_at": "2026-12-22T19:48:24+09:00"
   },
   {
     "title": "Hyperagents",
@@ -9689,7 +9786,8 @@
       "openalex"
     ],
     "extracted_at": "2026-12-22T09:41:54Z",
-    "slug": "hyperagents"
+    "slug": "hyperagents",
+    "markdown_updated_at": "2026-12-22T19:48:24+09:00"
   },
   {
     "title": "HyperSkill: Self-Evolving LLM Agents via Hypergraph-Structured Skill Memory",
@@ -9784,7 +9882,8 @@
       "openalex"
     ],
     "extracted_at": "2026-12-22T09:48:00Z",
-    "slug": "hyperskill-self-evolving-llm-agents-via-hypergraph-structured-skill-memory"
+    "slug": "hyperskill-self-evolving-llm-agents-via-hypergraph-structured-skill-memory",
+    "markdown_updated_at": "2026-12-22T19:48:24+09:00"
   },
   {
     "title": "ISM:Self-Improving Strategy Memory for Continual Mathematical Reasoning",
@@ -9882,7 +9981,8 @@
     "warnings": [
       "未识别到机构；该论文可能未使用编号机构格式，且外部数据库无机构数据"
     ],
-    "slug": "ism-self-improving-strategy-memory-for-continual-mathematical-reasoning"
+    "slug": "ism-self-improving-strategy-memory-for-continual-mathematical-reasoning",
+    "markdown_updated_at": "2026-12-22T19:48:24+09:00"
   },
   {
     "title": "Knowledge-Centric Self-Improvement",
@@ -9996,7 +10096,8 @@
     "warnings": [
       "未识别到机构；该论文可能未使用编号机构格式，且外部数据库无机构数据"
     ],
-    "slug": "knowledge-centric-self-improvement"
+    "slug": "knowledge-centric-self-improvement",
+    "markdown_updated_at": "2026-12-22T19:48:24+09:00"
   },
   {
     "title": "Learning from Repair Experience: Self-Evolving Agents for Automated Vulnerability Repair",
@@ -10098,7 +10199,8 @@
       "openalex"
     ],
     "extracted_at": "2026-12-22T09:43:59Z",
-    "slug": "learning-from-repair-experience-self-evolving-agents-for-automated-vulnerability-repair"
+    "slug": "learning-from-repair-experience-self-evolving-agents-for-automated-vulnerability-repair",
+    "markdown_updated_at": "2026-12-22T19:48:24+09:00"
   },
   {
     "title": "Learning from Research: Toward Lifelong Agent Harness Evolution",
@@ -10194,7 +10296,8 @@
       "Semantic Scholar 查询失败：HTTP 429（请求受限，请稍后重试或配置 API Key）: {\"message\": \"Too Many Requests. Please wait and try again or apply for a key for higher rate limits. https://www.semanticscholar.org/product/api#api-key-form\", \"code\": \"429\"}",
       "引用数暂不可用；可稍后重试，或通过环境变量配置 API Key"
     ],
-    "slug": "learning-from-research-toward-lifelong-agent-harness-evolution"
+    "slug": "learning-from-research-toward-lifelong-agent-harness-evolution",
+    "markdown_updated_at": "2026-12-22T19:48:24+09:00"
   },
   {
     "title": "Learning from Revision Consequences: Hindsight Meta-Experience Distillation for Self-Improving Agents",
@@ -10286,7 +10389,8 @@
       "引用数暂不可用；可稍后重试，或通过环境变量配置 API Key",
       "未识别到机构；该论文可能未使用编号机构格式，且外部数据库无机构数据"
     ],
-    "slug": "learning-from-revision-consequences-hindsight-meta-experience-distillation-for-self-improving-agents"
+    "slug": "learning-from-revision-consequences-hindsight-meta-experience-distillation-for-self-improving-agents",
+    "markdown_updated_at": "2026-12-22T19:48:24+09:00"
   },
   {
     "title": "LifelongAgentBench: Evaluating LLM Agents as Lifelong Learners",
@@ -10371,7 +10475,8 @@
     "warnings": [
       "未识别到机构；该论文可能未使用编号机构格式，且外部数据库无机构数据"
     ],
-    "slug": "lifelongagentbench-evaluating-llm-agents-as-lifelong-learners"
+    "slug": "lifelongagentbench-evaluating-llm-agents-as-lifelong-learners",
+    "markdown_updated_at": "2026-12-22T19:48:24+09:00"
   },
   {
     "title": "LLMs Improving LLMs: Agentic Discovery for Test-Time Scaling",
@@ -10480,7 +10585,8 @@
       "openalex"
     ],
     "extracted_at": "2026-12-22T09:43:03Z",
-    "slug": "llms-improving-llms-agentic-discovery-for-test-time-scaling"
+    "slug": "llms-improving-llms-agentic-discovery-for-test-time-scaling",
+    "markdown_updated_at": "2026-12-22T19:48:24+09:00"
   },
   {
     "title": "MediSkill-Evo: Process-Constrained Self-Evolution for Evidence-Grounded Clinical Interaction",
@@ -10579,7 +10685,8 @@
       "openalex"
     ],
     "extracted_at": "2026-12-22T09:48:27Z",
-    "slug": "mediskill-evo-process-constrained-self-evolution-for-evidence-grounded-clinical-interaction"
+    "slug": "mediskill-evo-process-constrained-self-evolution-for-evidence-grounded-clinical-interaction",
+    "markdown_updated_at": "2026-12-22T19:48:24+09:00"
   },
   {
     "title": "Mem$^2$Evolve: Towards Self-Evolving Agents via Co-Evolutionary Capability Expansion and Experience Distillation",
@@ -10703,7 +10810,8 @@
       "openalex"
     ],
     "extracted_at": "2026-12-22T09:42:22Z",
-    "slug": "mem-2-evolve-towards-self-evolving-agents-via-co-evolutionary-capability-expansion-and-experience-distillation"
+    "slug": "mem-2-evolve-towards-self-evolving-agents-via-co-evolutionary-capability-expansion-and-experience-distillation",
+    "markdown_updated_at": "2026-12-22T19:48:24+09:00"
   },
   {
     "title": "MemoryBench: A Benchmark for Memory and Continual Learning in LLM Systems",
@@ -10780,7 +10888,8 @@
     "warnings": [
       "未识别到机构；该论文可能未使用编号机构格式，且外部数据库无机构数据"
     ],
-    "slug": "memorybench-a-benchmark-for-memory-and-continual-learning-in-llm-systems"
+    "slug": "memorybench-a-benchmark-for-memory-and-continual-learning-in-llm-systems",
+    "markdown_updated_at": "2026-12-22T19:48:24+09:00"
   },
   {
     "title": "Memp: Exploring Agent Procedural Memory",
@@ -10885,7 +10994,8 @@
       "openalex"
     ],
     "extracted_at": "2026-12-22T09:40:15Z",
-    "slug": "memp-exploring-agent-procedural-memory"
+    "slug": "memp-exploring-agent-procedural-memory",
+    "markdown_updated_at": "2026-12-22T19:48:24+09:00"
   },
   {
     "title": "Mendel Gödel Machine: Recursive Self-Improving Coding Agents via Comparative Evolution",
@@ -10990,7 +11100,8 @@
     "warnings": [
       "未识别到机构；该论文可能未使用编号机构格式，且外部数据库无机构数据"
     ],
-    "slug": "mendel-g-del-machine-recursive-self-improving-coding-agents-via-comparative-evolution"
+    "slug": "mendel-g-del-machine-recursive-self-improving-coding-agents-via-comparative-evolution",
+    "markdown_updated_at": "2026-12-22T19:48:24+09:00"
   },
   {
     "title": "MESH-Harness: Self-Improving Agent Harnesses via Bandit-Guided Compositional Evolution",
@@ -11090,7 +11201,8 @@
       "Semantic Scholar 查询失败：HTTP 429（请求受限，请稍后重试或配置 API Key）: {\"message\": \"Too Many Requests. Please wait and try again or apply for a key for higher rate limits. https://www.semanticscholar.org/product/api#api-key-form\", \"code\": \"429\"}",
       "引用数暂不可用；可稍后重试，或通过环境变量配置 API Key"
     ],
-    "slug": "mesh-harness-self-improving-agent-harnesses-via-bandit-guided-compositional-evolution"
+    "slug": "mesh-harness-self-improving-agent-harnesses-via-bandit-guided-compositional-evolution",
+    "markdown_updated_at": "2026-12-22T19:48:24+09:00"
   },
   {
     "title": "Meta Context Engineering via Agentic Skill Evolution",
@@ -11202,7 +11314,8 @@
       "openalex"
     ],
     "extracted_at": "2026-12-22T09:41:19Z",
-    "slug": "meta-context-engineering-via-agentic-skill-evolution"
+    "slug": "meta-context-engineering-via-agentic-skill-evolution",
+    "markdown_updated_at": "2026-12-22T19:48:24+09:00"
   },
   {
     "title": "Meta$^2$: Precomputing Reusable Knowledge for Online Harness Evolution in Long-Horizon Agents",
@@ -11293,7 +11406,8 @@
       "Semantic Scholar 查询失败：HTTP 429（请求受限，请稍后重试或配置 API Key）: {\"message\": \"Too Many Requests. Please wait and try again or apply for a key for higher rate limits. https://www.semanticscholar.org/product/api#api-key-form\", \"code\": \"429\"}",
       "引用数暂不可用；可稍后重试，或通过环境变量配置 API Key"
     ],
-    "slug": "meta-2-precomputing-reusable-knowledge-for-online-harness-evolution-in-long-horizon-agents"
+    "slug": "meta-2-precomputing-reusable-knowledge-for-online-harness-evolution-in-long-horizon-agents",
+    "markdown_updated_at": "2026-12-22T19:48:24+09:00"
   },
   {
     "title": "Meta-Harness: End-to-End Optimization of Model Harnesses",
@@ -11398,7 +11512,8 @@
     "warnings": [
       "未识别到机构；该论文可能未使用编号机构格式，且外部数据库无机构数据"
     ],
-    "slug": "meta-harness-end-to-end-optimization-of-model-harnesses"
+    "slug": "meta-harness-end-to-end-optimization-of-model-harnesses",
+    "markdown_updated_at": "2026-12-22T19:48:24+09:00"
   },
   {
     "title": "MetaAct: Self-Evolving Executable Action Constraints for Embodied Language Agents",
@@ -11505,7 +11620,8 @@
     "warnings": [
       "OpenAlex 查询失败：HTTP 429（请求受限，请稍后重试或配置 API Key）: {\"error\":\"Rate limit exceeded\",\"message\":\"Insufficient budget. This request has no API key, so it counts against the free daily budget shared by everyone on your network's IP address, and that budget is used up ($0 remaining; resets at 18:29 UTC). Use your own key instead: add ?api_key=YOUR_KEY to t"
     ],
-    "slug": "metaact-self-evolving-executable-action-constraints-for-embodied-language-agents"
+    "slug": "metaact-self-evolving-executable-action-constraints-for-embodied-language-agents",
+    "markdown_updated_at": "2026-12-22T19:48:24+09:00"
   },
   {
     "title": "MLS-Bench: A Holistic and Rigorous Assessment of AI Systems on Building Better AI",
@@ -11617,7 +11733,8 @@
     "warnings": [
       "未识别到机构；该论文可能未使用编号机构格式，且外部数据库无机构数据"
     ],
-    "slug": "mls-bench-a-holistic-and-rigorous-assessment-of-ai-systems-on-building-better-ai"
+    "slug": "mls-bench-a-holistic-and-rigorous-assessment-of-ai-systems-on-building-better-ai",
+    "markdown_updated_at": "2026-12-22T19:48:24+09:00"
   },
   {
     "title": "MM-Zero: Self-Evolving Multi-Model Vision Language Models From Zero Data",
@@ -11726,7 +11843,8 @@
       "openalex"
     ],
     "extracted_at": "2026-12-22T09:41:49Z",
-    "slug": "mm-zero-self-evolving-multi-model-vision-language-models-from-zero-data"
+    "slug": "mm-zero-self-evolving-multi-model-vision-language-models-from-zero-data",
+    "markdown_updated_at": "2026-12-22T19:48:24+09:00"
   },
   {
     "title": "ModularRSI: Modular and Generalizable Recursive Harness Self-Improvement",
@@ -11834,7 +11952,8 @@
       "Semantic Scholar 查询失败：HTTP 429（请求受限，请稍后重试或配置 API Key）: {\"message\": \"Too Many Requests. Please wait and try again or apply for a key for higher rate limits. https://www.semanticscholar.org/product/api#api-key-form\", \"code\": \"429\"}",
       "引用数暂不可用；可稍后重试，或通过环境变量配置 API Key"
     ],
-    "slug": "modularrsi-modular-and-generalizable-recursive-harness-self-improvement"
+    "slug": "modularrsi-modular-and-generalizable-recursive-harness-self-improvement",
+    "markdown_updated_at": "2026-12-22T19:48:24+09:00"
   },
   {
     "title": "MoMHa: Multi-Objective Optimization of LLM Harnesses over Accuracy, Safety, and Tokens",
@@ -11920,7 +12039,8 @@
       "引用数暂不可用；可稍后重试，或通过环境变量配置 API Key",
       "未识别到机构；该论文可能未使用编号机构格式，且外部数据库无机构数据"
     ],
-    "slug": "momha-multi-objective-optimization-of-llm-harnesses-over-accuracy-safety-and-tokens"
+    "slug": "momha-multi-objective-optimization-of-llm-harnesses-over-accuracy-safety-and-tokens",
+    "markdown_updated_at": "2026-12-22T19:48:24+09:00"
   },
   {
     "title": "MOSS: Self-Evolution through Source-Level Rewriting in Autonomous Agent Systems",
@@ -12026,7 +12146,8 @@
       "openalex"
     ],
     "extracted_at": "2026-12-22T09:43:36Z",
-    "slug": "moss-self-evolution-through-source-level-rewriting-in-autonomous-agent-systems"
+    "slug": "moss-self-evolution-through-source-level-rewriting-in-autonomous-agent-systems",
+    "markdown_updated_at": "2026-12-22T19:48:24+09:00"
   },
   {
     "title": "MULTILOOP: Evolving Multi-Agent Harnesses for Complex Information-Seeking Tasks",
@@ -12123,7 +12244,8 @@
       "Semantic Scholar 查询失败：HTTP 429（请求受限，请稍后重试或配置 API Key）: {\"message\": \"Too Many Requests. Please wait and try again or apply for a key for higher rate limits. https://www.semanticscholar.org/product/api#api-key-form\", \"code\": \"429\"}",
       "引用数暂不可用；可稍后重试，或通过环境变量配置 API Key"
     ],
-    "slug": "multiloop-evolving-multi-agent-harnesses-for-complex-information-seeking-tasks"
+    "slug": "multiloop-evolving-multi-agent-harnesses-for-complex-information-seeking-tasks",
+    "markdown_updated_at": "2026-12-22T19:48:24+09:00"
   },
   {
     "title": "NavHarness: Towards Lifelong Embodied Navigation",
@@ -12221,7 +12343,8 @@
       "Semantic Scholar 查询失败：HTTP 429（请求受限，请稍后重试或配置 API Key）: {\"message\": \"Too Many Requests. Please wait and try again or apply for a key for higher rate limits. https://www.semanticscholar.org/product/api#api-key-form\", \"code\": \"429\"}",
       "引用数暂不可用；可稍后重试，或通过环境变量配置 API Key"
     ],
-    "slug": "navharness-towards-lifelong-embodied-navigation"
+    "slug": "navharness-towards-lifelong-embodied-navigation",
+    "markdown_updated_at": "2026-12-22T19:48:24+09:00"
   },
   {
     "title": "NavRSI: Navigating Multi-Objective Recursive Self-Improvement of Agent Harnesses",
@@ -12320,7 +12443,8 @@
       "Semantic Scholar 查询失败：HTTP 429（请求受限，请稍后重试或配置 API Key）: {\"message\": \"Too Many Requests. Please wait and try again or apply for a key for higher rate limits. https://www.semanticscholar.org/product/api#api-key-form\", \"code\": \"429\"}",
       "引用数暂不可用；可稍后重试，或通过环境变量配置 API Key"
     ],
-    "slug": "navrsi-navigating-multi-objective-recursive-self-improvement-of-agent-harnesses"
+    "slug": "navrsi-navigating-multi-objective-recursive-self-improvement-of-agent-harnesses",
+    "markdown_updated_at": "2026-12-22T19:48:24+09:00"
   },
   {
     "title": "NeoHorse-1: Towards Recursive Self-Improvement via Agentic Post-Training with Routing Harness",
@@ -12457,7 +12581,8 @@
       "引用数暂不可用；可稍后重试，或通过环境变量配置 API Key",
       "未识别到机构；该论文可能未使用编号机构格式，且外部数据库无机构数据"
     ],
-    "slug": "neohorse-1-towards-recursive-self-improvement-via-agentic-post-training-with-routing-harness"
+    "slug": "neohorse-1-towards-recursive-self-improvement-via-agentic-post-training-with-routing-harness",
+    "markdown_updated_at": "2026-12-22T19:48:24+09:00"
   },
   {
     "title": "NovaHarness: Recursive Self-Improvement of Financial Agent Harnesses",
@@ -12559,6 +12684,7 @@
       "未识别到机构；该论文可能未使用编号机构格式，且外部数据库无机构数据"
     ],
     "slug": "novaharness-recursive-self-improvement-of-financial-agent-harnesses",
+    "markdown_updated_at": "2026-12-22T19:48:24+09:00",
     "faqs": [
       {
         "source": "faqs/arxiv-2612.07186.md",
@@ -12697,7 +12823,8 @@
       "openalex"
     ],
     "extracted_at": "2026-12-22T09:44:58Z",
-    "slug": "openskill-open-world-self-evolution-for-llm-agents"
+    "slug": "openskill-open-world-self-evolution-for-llm-agents",
+    "markdown_updated_at": "2026-12-22T19:48:24+09:00"
   },
   {
     "title": "P^2O: Joint Policy and Prompt Optimization",
@@ -12810,7 +12937,8 @@
       "openalex"
     ],
     "extracted_at": "2026-12-22T09:42:04Z",
-    "slug": "p-2o-joint-policy-and-prompt-optimization"
+    "slug": "p-2o-joint-policy-and-prompt-optimization",
+    "markdown_updated_at": "2026-12-22T19:48:24+09:00"
   },
   {
     "title": "PANDO: Efficient Multimodal AI Agents via Online Skill Distillation",
@@ -12903,7 +13031,8 @@
     "warnings": [
       "未识别到机构；该论文可能未使用编号机构格式，且外部数据库无机构数据"
     ],
-    "slug": "pando-efficient-multimodal-ai-agents-via-online-skill-distillation"
+    "slug": "pando-efficient-multimodal-ai-agents-via-online-skill-distillation",
+    "markdown_updated_at": "2026-12-22T19:48:24+09:00"
   },
   {
     "title": "ParetoSaddler: Pareto-Guided Optimization of Agent Harnesses for Quality and Cost",
@@ -13019,7 +13148,8 @@
     "warnings": [
       "OpenAlex 查询失败：HTTP 429（请求受限，请稍后重试或配置 API Key）: {\"error\":\"Rate limit exceeded\",\"message\":\"Insufficient budget. This request has no API key, so it counts against the free daily budget shared by everyone on your network's IP address, and that budget is used up ($0 remaining; resets at 18:29 UTC). Use your own key instead: add ?api_key=YOUR_KEY to t"
     ],
-    "slug": "paretosaddler-pareto-guided-optimization-of-agent-harnesses-for-quality-and-cost"
+    "slug": "paretosaddler-pareto-guided-optimization-of-agent-harnesses-for-quality-and-cost",
+    "markdown_updated_at": "2026-12-22T19:48:24+09:00"
   },
   {
     "title": "PAST-Bench: Benchmarking the Foundations of Recursive Self-Improvement in Personal Agents",
@@ -13103,7 +13233,8 @@
     "warnings": [
       "未识别到机构；该论文可能未使用编号机构格式，且外部数据库无机构数据"
     ],
-    "slug": "past-bench-benchmarking-the-foundations-of-recursive-self-improvement-in-personal-agents"
+    "slug": "past-bench-benchmarking-the-foundations-of-recursive-self-improvement-in-personal-agents",
+    "markdown_updated_at": "2026-12-22T19:48:24+09:00"
   },
   {
     "title": "PATH-Bench: Path-Dependent Evaluation of Lifelong Agents",
@@ -13190,7 +13321,8 @@
       "openalex"
     ],
     "extracted_at": "2026-12-22T09:46:40Z",
-    "slug": "path-bench-path-dependent-evaluation-of-lifelong-agents"
+    "slug": "path-bench-path-dependent-evaluation-of-lifelong-agents",
+    "markdown_updated_at": "2026-12-22T19:48:24+09:00"
   },
   {
     "title": "PILOT in the Loop: Live Self-Improvement for Long-Horizon Agents",
@@ -13299,7 +13431,8 @@
     "warnings": [
       "未识别到机构；该论文可能未使用编号机构格式，且外部数据库无机构数据"
     ],
-    "slug": "pilot-in-the-loop-live-self-improvement-for-long-horizon-agents"
+    "slug": "pilot-in-the-loop-live-self-improvement-for-long-horizon-agents",
+    "markdown_updated_at": "2026-12-22T19:48:24+09:00"
   },
   {
     "title": "PostTrainBench: Can LLM Agents Automate LLM Post-Training?",
@@ -13388,7 +13521,8 @@
     "warnings": [
       "未识别到机构；该论文可能未使用编号机构格式，且外部数据库无机构数据"
     ],
-    "slug": "posttrainbench-can-llm-agents-automate-llm-post-training"
+    "slug": "posttrainbench-can-llm-agents-automate-llm-post-training",
+    "markdown_updated_at": "2026-12-22T19:48:24+09:00"
   },
   {
     "title": "Prime Agent: A Self-Improving RLM Harness",
@@ -13496,7 +13630,8 @@
     "warnings": [
       "未识别到机构；该论文可能未使用编号机构格式，且外部数据库无机构数据"
     ],
-    "slug": "prime-agent-a-self-improving-rlm-harness"
+    "slug": "prime-agent-a-self-improving-rlm-harness",
+    "markdown_updated_at": "2026-12-22T19:48:24+09:00"
   },
   {
     "title": "Procedural Graphs: Self-Evolving Execution Structures for LLM Agents",
@@ -13592,7 +13727,8 @@
       "Semantic Scholar 查询失败：HTTP 429（请求受限，请稍后重试或配置 API Key）: {\"message\": \"Too Many Requests. Please wait and try again or apply for a key for higher rate limits. https://www.semanticscholar.org/product/api#api-key-form\", \"code\": \"429\"}",
       "引用数暂不可用；可稍后重试，或通过环境变量配置 API Key"
     ],
-    "slug": "procedural-graphs-self-evolving-execution-structures-for-llm-agents"
+    "slug": "procedural-graphs-self-evolving-execution-structures-for-llm-agents",
+    "markdown_updated_at": "2026-12-22T19:48:24+09:00"
   },
   {
     "title": "Program-Aided Patchable Skill Evolution",
@@ -13689,7 +13825,8 @@
       "Semantic Scholar 查询失败：HTTP 429（请求受限，请稍后重试或配置 API Key）: {\"message\": \"Too Many Requests. Please wait and try again or apply for a key for higher rate limits. https://www.semanticscholar.org/product/api#api-key-form\", \"code\": \"429\"}",
       "引用数暂不可用；可稍后重试，或通过环境变量配置 API Key"
     ],
-    "slug": "program-aided-patchable-skill-evolution"
+    "slug": "program-aided-patchable-skill-evolution",
+    "markdown_updated_at": "2026-12-22T19:48:24+09:00"
   },
   {
     "title": "R-Zero: Self-Evolving Reasoning LLM from Zero Data",
@@ -13752,7 +13889,8 @@
       "openalex"
     ],
     "extracted_at": "2026-12-22T09:40:10Z",
-    "slug": "r-zero-self-evolving-reasoning-llm-from-zero-data"
+    "slug": "r-zero-self-evolving-reasoning-llm-from-zero-data",
+    "markdown_updated_at": "2026-12-22T19:48:24+09:00"
   },
   {
     "title": "ReasoningBank: Scaling Agent Self-Evolving with Reasoning Memory",
@@ -13865,7 +14003,8 @@
       "openalex"
     ],
     "extracted_at": "2026-12-22T09:40:33Z",
-    "slug": "reasoningbank-scaling-agent-self-evolving-with-reasoning-memory"
+    "slug": "reasoningbank-scaling-agent-self-evolving-with-reasoning-memory",
+    "markdown_updated_at": "2026-12-22T19:48:24+09:00"
   },
   {
     "title": "RecurNav: A Vision-Language Navigation Harness with Recursively Evolving Spatio-temporal Memory",
@@ -13967,7 +14106,8 @@
       "Semantic Scholar 查询失败：HTTP 429（请求受限，请稍后重试或配置 API Key）: {\"message\": \"Too Many Requests. Please wait and try again or apply for a key for higher rate limits. https://www.semanticscholar.org/product/api#api-key-form\", \"code\": \"429\"}",
       "引用数暂不可用；可稍后重试，或通过环境变量配置 API Key"
     ],
-    "slug": "recurnav-a-vision-language-navigation-harness-with-recursively-evolving-spatio-temporal-memory"
+    "slug": "recurnav-a-vision-language-navigation-harness-with-recursively-evolving-spatio-temporal-memory",
+    "markdown_updated_at": "2026-12-22T19:48:24+09:00"
   },
   {
     "title": "Recursive Experiential-Working Memory Evolution for Long-Horizon Agent Harnesses",
@@ -14070,7 +14210,8 @@
       "openalex"
     ],
     "extracted_at": "2026-12-22T09:48:46Z",
-    "slug": "recursive-experiential-working-memory-evolution-for-long-horizon-agent-harnesses"
+    "slug": "recursive-experiential-working-memory-evolution-for-long-horizon-agent-harnesses",
+    "markdown_updated_at": "2026-12-22T19:48:24+09:00"
   },
   {
     "title": "Recursive Harness Self-Improvement",
@@ -14165,7 +14306,8 @@
       "openalex"
     ],
     "extracted_at": "2026-12-22T09:46:08Z",
-    "slug": "recursive-harness-self-improvement"
+    "slug": "recursive-harness-self-improvement",
+    "markdown_updated_at": "2026-12-22T19:48:24+09:00"
   },
   {
     "title": "Recursive self-improvement of AI research agents",
@@ -14261,7 +14403,8 @@
       "Semantic Scholar 查询失败：HTTP 429（请求受限，请稍后重试或配置 API Key）: {\"message\": \"Too Many Requests. Please wait and try again or apply for a key for higher rate limits. https://www.semanticscholar.org/product/api#api-key-form\", \"code\": \"429\"}",
       "引用数暂不可用；可稍后重试，或通过环境变量配置 API Key"
     ],
-    "slug": "recursive-self-improvement-of-ai-research-agents"
+    "slug": "recursive-self-improvement-of-ai-research-agents",
+    "markdown_updated_at": "2026-12-22T19:48:24+09:00"
   },
   {
     "title": "Recursive Self-Improvement via On-Policy Distillation for Reasoning",
@@ -14353,7 +14496,8 @@
       "Semantic Scholar 查询失败：HTTP 429（请求受限，请稍后重试或配置 API Key）: {\"message\": \"Too Many Requests. Please wait and try again or apply for a key for higher rate limits. https://www.semanticscholar.org/product/api#api-key-form\", \"code\": \"429\"}",
       "引用数暂不可用；可稍后重试，或通过环境变量配置 API Key"
     ],
-    "slug": "recursive-self-improvement-via-on-policy-distillation-for-reasoning"
+    "slug": "recursive-self-improvement-via-on-policy-distillation-for-reasoning",
+    "markdown_updated_at": "2026-12-22T19:48:24+09:00"
   },
   {
     "title": "Reflect, Revise, Reuse: Training-Free Skill Evolution for GUI Agents",
@@ -14448,7 +14592,8 @@
       "Semantic Scholar 查询失败：HTTP 429（请求受限，请稍后重试或配置 API Key）: {\"message\": \"Too Many Requests. Please wait and try again or apply for a key for higher rate limits. https://www.semanticscholar.org/product/api#api-key-form\", \"code\": \"429\"}",
       "引用数暂不可用；可稍后重试，或通过环境变量配置 API Key"
     ],
-    "slug": "reflect-revise-reuse-training-free-skill-evolution-for-gui-agents"
+    "slug": "reflect-revise-reuse-training-free-skill-evolution-for-gui-agents",
+    "markdown_updated_at": "2026-12-22T19:48:24+09:00"
   },
   {
     "title": "RemoteEvolver: Expanding Earth Observation Capabilities through Agent Harness Evolution",
@@ -14552,7 +14697,8 @@
       "引用数暂不可用；可稍后重试，或通过环境变量配置 API Key",
       "未识别到机构；该论文可能未使用编号机构格式，且外部数据库无机构数据"
     ],
-    "slug": "remoteevolver-expanding-earth-observation-capabilities-through-agent-harness-evolution"
+    "slug": "remoteevolver-expanding-earth-observation-capabilities-through-agent-harness-evolution",
+    "markdown_updated_at": "2026-12-22T19:48:24+09:00"
   },
   {
     "title": "ReSAIL: Mitigating Collapse in Iterative Agent Self-Distillation",
@@ -14647,7 +14793,8 @@
       "Semantic Scholar 查询失败：HTTP 429（请求受限，请稍后重试或配置 API Key）: {\"message\": \"Too Many Requests. Please wait and try again or apply for a key for higher rate limits. https://www.semanticscholar.org/product/api#api-key-form\", \"code\": \"429\"}",
       "引用数暂不可用；可稍后重试，或通过环境变量配置 API Key"
     ],
-    "slug": "resail-mitigating-collapse-in-iterative-agent-self-distillation"
+    "slug": "resail-mitigating-collapse-in-iterative-agent-self-distillation",
+    "markdown_updated_at": "2026-12-22T19:48:24+09:00"
   },
   {
     "title": "ReSight: Task-Driven Self-Improving Memory for Embodied Agents",
@@ -14745,7 +14892,8 @@
       "Semantic Scholar 查询失败：HTTP 429（请求受限，请稍后重试或配置 API Key）: {\"message\": \"Too Many Requests. Please wait and try again or apply for a key for higher rate limits. https://www.semanticscholar.org/product/api#api-key-form\", \"code\": \"429\"}",
       "引用数暂不可用；可稍后重试，或通过环境变量配置 API Key"
     ],
-    "slug": "resight-task-driven-self-improving-memory-for-embodied-agents"
+    "slug": "resight-task-driven-self-improving-memory-for-embodied-agents",
+    "markdown_updated_at": "2026-12-22T19:48:24+09:00"
   },
   {
     "title": "ReSkill: Selective Self-Improvement for Robot Manipulation",
@@ -14837,7 +14985,8 @@
       "Semantic Scholar 查询失败：HTTP 429（请求受限，请稍后重试或配置 API Key）: {\"message\": \"Too Many Requests. Please wait and try again or apply for a key for higher rate limits. https://www.semanticscholar.org/product/api#api-key-form\", \"code\": \"429\"}",
       "引用数暂不可用；可稍后重试，或通过环境变量配置 API Key"
     ],
-    "slug": "reskill-selective-self-improvement-for-robot-manipulation"
+    "slug": "reskill-selective-self-improvement-for-robot-manipulation",
+    "markdown_updated_at": "2026-12-22T19:48:24+09:00"
   },
   {
     "title": "RISE: Recursive Improvement via Self-Extrapolating Policy Distillation",
@@ -14927,7 +15076,8 @@
       "引用数暂不可用；可稍后重试，或通过环境变量配置 API Key",
       "未识别到机构；该论文可能未使用编号机构格式，且外部数据库无机构数据"
     ],
-    "slug": "rise-recursive-improvement-via-self-extrapolating-policy-distillation"
+    "slug": "rise-recursive-improvement-via-self-extrapolating-policy-distillation",
+    "markdown_updated_at": "2026-12-22T19:48:24+09:00"
   },
   {
     "title": "RoboACE: Adversarial Co-Evolution for Robot Self-Improvement",
@@ -15028,7 +15178,8 @@
       "引用数暂不可用；可稍后重试，或通过环境变量配置 API Key",
       "未识别到机构；该论文可能未使用编号机构格式，且外部数据库无机构数据"
     ],
-    "slug": "roboace-adversarial-co-evolution-for-robot-self-improvement"
+    "slug": "roboace-adversarial-co-evolution-for-robot-self-improvement",
+    "markdown_updated_at": "2026-12-22T19:48:24+09:00"
   },
   {
     "title": "RoboEvo$^2$: Recursive Robot Self-Improvement via Harness-Policy Co-Evolution",
@@ -15143,7 +15294,8 @@
       "Semantic Scholar 查询失败：HTTP 429（请求受限，请稍后重试或配置 API Key）: {\"message\": \"Too Many Requests. Please wait and try again or apply for a key for higher rate limits. https://www.semanticscholar.org/product/api#api-key-form\", \"code\": \"429\"}",
       "引用数暂不可用；可稍后重试，或通过环境变量配置 API Key"
     ],
-    "slug": "roboevo-2-recursive-robot-self-improvement-via-harness-policy-co-evolution"
+    "slug": "roboevo-2-recursive-robot-self-improvement-via-harness-policy-co-evolution",
+    "markdown_updated_at": "2026-12-22T19:48:24+09:00"
   },
   {
     "title": "RoboRSI: Stable, efficient, and reusable robot self-evolution in complex real-world environments",
@@ -15252,7 +15404,8 @@
       "引用数暂不可用；可稍后重试，或通过环境变量配置 API Key",
       "未识别到机构；该论文可能未使用编号机构格式，且外部数据库无机构数据"
     ],
-    "slug": "roborsi-stable-efficient-and-reusable-robot-self-evolution-in-complex-real-world-environments"
+    "slug": "roborsi-stable-efficient-and-reusable-robot-self-evolution-in-complex-real-world-environments",
+    "markdown_updated_at": "2026-12-22T19:48:24+09:00"
   },
   {
     "title": "RRSI: Regularized Recursive Self-Improvement of Agent Harnesses",
@@ -15367,7 +15520,8 @@
       "引用数暂不可用；可稍后重试，或通过环境变量配置 API Key",
       "未识别到机构；该论文可能未使用编号机构格式，且外部数据库无机构数据"
     ],
-    "slug": "rrsi-regularized-recursive-self-improvement-of-agent-harnesses"
+    "slug": "rrsi-regularized-recursive-self-improvement-of-agent-harnesses",
+    "markdown_updated_at": "2026-12-22T19:48:24+09:00"
   },
   {
     "title": "RSIAgent: Autonomous Exploration for Recursive Self-improvement in New Environments",
@@ -15472,7 +15626,8 @@
       "Semantic Scholar 查询失败：HTTP 429（请求受限，请稍后重试或配置 API Key）: {\"message\": \"Too Many Requests. Please wait and try again or apply for a key for higher rate limits. https://www.semanticscholar.org/product/api#api-key-form\", \"code\": \"429\"}",
       "引用数暂不可用；可稍后重试，或通过环境变量配置 API Key"
     ],
-    "slug": "rsiagent-autonomous-exploration-for-recursive-self-improvement-in-new-environments"
+    "slug": "rsiagent-autonomous-exploration-for-recursive-self-improvement-in-new-environments",
+    "markdown_updated_at": "2026-12-22T19:48:24+09:00"
   },
   {
     "title": "RSIBench-Data: Benchmarking Data-Centric Research for Recursive Self-Improvement",
@@ -15554,7 +15709,8 @@
       "openalex"
     ],
     "extracted_at": "2026-12-22T09:46:25Z",
-    "slug": "rsibench-data-benchmarking-data-centric-research-for-recursive-self-improvement"
+    "slug": "rsibench-data-benchmarking-data-centric-research-for-recursive-self-improvement",
+    "markdown_updated_at": "2026-12-22T19:48:24+09:00"
   },
   {
     "title": "RSIBench-Infra: Can Agents Optimize Training and Inference Infrastructure at Production Scale?",
@@ -15632,7 +15788,8 @@
       "Semantic Scholar 查询失败：HTTP 429（请求受限，请稍后重试或配置 API Key）: {\"message\": \"Too Many Requests. Please wait and try again or apply for a key for higher rate limits. https://www.semanticscholar.org/product/api#api-key-form\", \"code\": \"429\"}",
       "引用数暂不可用；可稍后重试，或通过环境变量配置 API Key"
     ],
-    "slug": "rsibench-infra-can-agents-optimize-training-and-inference-infrastructure-at-production-scale"
+    "slug": "rsibench-infra-can-agents-optimize-training-and-inference-infrastructure-at-production-scale",
+    "markdown_updated_at": "2026-12-22T19:48:24+09:00"
   },
   {
     "title": "RSIGym: A Flexible Environment for Recursive Self-Improvement",
@@ -15712,7 +15869,8 @@
       "Semantic Scholar 查询失败：HTTP 429（请求受限，请稍后重试或配置 API Key）: {\"message\": \"Too Many Requests. Please wait and try again or apply for a key for higher rate limits. https://www.semanticscholar.org/product/api#api-key-form\", \"code\": \"429\"}",
       "引用数暂不可用；可稍后重试，或通过环境变量配置 API Key"
     ],
-    "slug": "rsigym-a-flexible-environment-for-recursive-self-improvement"
+    "slug": "rsigym-a-flexible-environment-for-recursive-self-improvement",
+    "markdown_updated_at": "2026-12-22T19:48:24+09:00"
   },
   {
     "title": "S3Gym: Can LLMs Turn Self-Testing and Self-Judging into Self-Improvement?",
@@ -15799,7 +15957,8 @@
     "warnings": [
       "OpenAlex 查询失败：HTTP 429（请求受限，请稍后重试或配置 API Key）: {\"error\":\"Rate limit exceeded\",\"message\":\"Insufficient budget. This request has no API key, so it counts against the free daily budget shared by everyone on your network's IP address, and that budget is used up ($0 remaining; resets at 18:29 UTC). Use your own key instead: add ?api_key=YOUR_KEY to t"
     ],
-    "slug": "s3gym-can-llms-turn-self-testing-and-self-judging-into-self-improvement"
+    "slug": "s3gym-can-llms-turn-self-testing-and-self-judging-into-self-improvement",
+    "markdown_updated_at": "2026-12-22T19:48:24+09:00"
   },
   {
     "title": "SAGEAgent: A Self-Evolving Agent for Cost-Aware Modality Acquisition in Multimodal Survival Prediction",
@@ -15910,7 +16069,8 @@
       "openalex"
     ],
     "extracted_at": "2026-12-22T09:45:58Z",
-    "slug": "sageagent-a-self-evolving-agent-for-cost-aware-modality-acquisition-in-multimodal-survival-prediction"
+    "slug": "sageagent-a-self-evolving-agent-for-cost-aware-modality-acquisition-in-multimodal-survival-prediction",
+    "markdown_updated_at": "2026-12-22T19:48:24+09:00"
   },
   {
     "title": "SEAGym: An Evaluation Environment for Self-Evolving LLM Agents",
@@ -15984,7 +16144,8 @@
       "openalex"
     ],
     "extracted_at": "2026-12-22T09:45:25Z",
-    "slug": "seagym-an-evaluation-environment-for-self-evolving-llm-agents"
+    "slug": "seagym-an-evaluation-environment-for-self-evolving-llm-agents",
+    "markdown_updated_at": "2026-12-22T19:48:24+09:00"
   },
   {
     "title": "SEEK: Skill-Routed Evaluation with Evolvable Knowledge for Industrial Search",
@@ -16083,7 +16244,8 @@
       "引用数暂不可用；可稍后重试，或通过环境变量配置 API Key",
       "未识别到机构；该论文可能未使用编号机构格式，且外部数据库无机构数据"
     ],
-    "slug": "seek-skill-routed-evaluation-with-evolvable-knowledge-for-industrial-search"
+    "slug": "seek-skill-routed-evaluation-with-evolvable-knowledge-for-industrial-search",
+    "markdown_updated_at": "2026-12-22T19:48:24+09:00"
   },
   {
     "title": "Self Improvement via Fast Tree-search",
@@ -16174,7 +16336,8 @@
       "引用数暂不可用；可稍后重试，或通过环境变量配置 API Key",
       "未识别到机构；该论文可能未使用编号机构格式，且外部数据库无机构数据"
     ],
-    "slug": "self-improvement-via-fast-tree-search"
+    "slug": "self-improvement-via-fast-tree-search",
+    "markdown_updated_at": "2026-12-22T19:48:24+09:00"
   },
   {
     "title": "Self-Adapting Language Models",
@@ -16263,7 +16426,8 @@
       "openalex"
     ],
     "extracted_at": "2026-12-22T09:39:48Z",
-    "slug": "self-adapting-language-models"
+    "slug": "self-adapting-language-models",
+    "markdown_updated_at": "2026-12-22T19:48:24+09:00"
   },
   {
     "title": "Self-Harness: Harnesses That Improve Themselves",
@@ -16365,7 +16529,8 @@
       "openalex"
     ],
     "extracted_at": "2026-12-22T09:45:05Z",
-    "slug": "self-harness-harnesses-that-improve-themselves"
+    "slug": "self-harness-harnesses-that-improve-themselves",
+    "markdown_updated_at": "2026-12-22T19:48:24+09:00"
   },
   {
     "title": "Self-Improvement Memory Enables Continual Recursive Self-Improvement",
@@ -16470,7 +16635,8 @@
       "Semantic Scholar 查询失败：HTTP 429（请求受限，请稍后重试或配置 API Key）: {\"message\": \"Too Many Requests. Please wait and try again or apply for a key for higher rate limits. https://www.semanticscholar.org/product/api#api-key-form\", \"code\": \"429\"}",
       "引用数暂不可用；可稍后重试，或通过环境变量配置 API Key"
     ],
-    "slug": "self-improvement-memory-enables-continual-recursive-self-improvement"
+    "slug": "self-improvement-memory-enables-continual-recursive-self-improvement",
+    "markdown_updated_at": "2026-12-22T19:48:24+09:00"
   },
   {
     "title": "Selm: Self-Evolving Library Management for Multi-Skill Agent Optimization",
@@ -16569,7 +16735,8 @@
       "Semantic Scholar 查询失败：HTTP 429（请求受限，请稍后重试或配置 API Key）: {\"message\": \"Too Many Requests. Please wait and try again or apply for a key for higher rate limits. https://www.semanticscholar.org/product/api#api-key-form\", \"code\": \"429\"}",
       "引用数暂不可用；可稍后重试，或通过环境变量配置 API Key"
     ],
-    "slug": "selm-self-evolving-library-management-for-multi-skill-agent-optimization"
+    "slug": "selm-self-evolving-library-management-for-multi-skill-agent-optimization",
+    "markdown_updated_at": "2026-12-22T19:48:24+09:00"
   },
   {
     "title": "SePO: Self-Evolving Prompt Agent for System Prompt Optimization",
@@ -16666,7 +16833,8 @@
     "warnings": [
       "未识别到机构；该论文可能未使用编号机构格式，且外部数据库无机构数据"
     ],
-    "slug": "sepo-self-evolving-prompt-agent-for-system-prompt-optimization"
+    "slug": "sepo-self-evolving-prompt-agent-for-system-prompt-optimization",
+    "markdown_updated_at": "2026-12-22T19:48:24+09:00"
   },
   {
     "title": "SimSkill: A Self-Evolving LLM Agent for Skill and Knowledge Accumulation in Traffic Simulation",
@@ -16773,7 +16941,8 @@
       "引用数暂不可用；可稍后重试，或通过环境变量配置 API Key",
       "未识别到机构；该论文可能未使用编号机构格式，且外部数据库无机构数据"
     ],
-    "slug": "simskill-a-self-evolving-llm-agent-for-skill-and-knowledge-accumulation-in-traffic-simulation"
+    "slug": "simskill-a-self-evolving-llm-agent-for-skill-and-knowledge-accumulation-in-traffic-simulation",
+    "markdown_updated_at": "2026-12-22T19:48:24+09:00"
   },
   {
     "title": "SIR-Agent: Skill-Augmented Image Restoration Agent with Recursive Self-Improvement",
@@ -16871,7 +17040,8 @@
       "Semantic Scholar 查询失败：HTTP 429（请求受限，请稍后重试或配置 API Key）: {\"message\": \"Too Many Requests. Please wait and try again or apply for a key for higher rate limits. https://www.semanticscholar.org/product/api#api-key-form\", \"code\": \"429\"}",
       "引用数暂不可用；可稍后重试，或通过环境变量配置 API Key"
     ],
-    "slug": "sir-agent-skill-augmented-image-restoration-agent-with-recursive-self-improvement"
+    "slug": "sir-agent-skill-augmented-image-restoration-agent-with-recursive-self-improvement",
+    "markdown_updated_at": "2026-12-22T19:48:24+09:00"
   },
   {
     "title": "Skill$^{\\infty}$: Recursive Self-Improvement for Agent Skill Optimization",
@@ -16972,7 +17142,8 @@
       "引用数暂不可用；可稍后重试，或通过环境变量配置 API Key",
       "未识别到机构；该论文可能未使用编号机构格式，且外部数据库无机构数据"
     ],
-    "slug": "skill-infty-recursive-self-improvement-for-agent-skill-optimization"
+    "slug": "skill-infty-recursive-self-improvement-for-agent-skill-optimization",
+    "markdown_updated_at": "2026-12-22T19:48:24+09:00"
   },
   {
     "title": "SKILL-KD: Contrastive Skill Distillation for LLM Agents",
@@ -17068,7 +17239,8 @@
       "openalex"
     ],
     "extracted_at": "2026-12-22T09:46:30Z",
-    "slug": "skill-kd-contrastive-skill-distillation-for-llm-agents"
+    "slug": "skill-kd-contrastive-skill-distillation-for-llm-agents",
+    "markdown_updated_at": "2026-12-22T19:48:24+09:00"
   },
   {
     "title": "SkillAdam: Stable and Efficient Skill Evolution for Agents",
@@ -17163,7 +17335,8 @@
       "Semantic Scholar 查询失败：HTTP 429（请求受限，请稍后重试或配置 API Key）: {\"message\": \"Too Many Requests. Please wait and try again or apply for a key for higher rate limits. https://www.semanticscholar.org/product/api#api-key-form\", \"code\": \"429\"}",
       "引用数暂不可用；可稍后重试，或通过环境变量配置 API Key"
     ],
-    "slug": "skilladam-stable-and-efficient-skill-evolution-for-agents"
+    "slug": "skilladam-stable-and-efficient-skill-evolution-for-agents",
+    "markdown_updated_at": "2026-12-22T19:48:24+09:00"
   },
   {
     "title": "SkillBridge: Cost-Aware Diagnosis and Repair of Cross-OS Compatibility Defects in Agent Skills",
@@ -17266,7 +17439,8 @@
       "Semantic Scholar 查询失败：HTTP 429（请求受限，请稍后重试或配置 API Key）: {\"message\": \"Too Many Requests. Please wait and try again or apply for a key for higher rate limits. https://www.semanticscholar.org/product/api#api-key-form\", \"code\": \"429\"}",
       "引用数暂不可用；可稍后重试，或通过环境变量配置 API Key"
     ],
-    "slug": "skillbridge-cost-aware-diagnosis-and-repair-of-cross-os-compatibility-defects-in-agent-skills"
+    "slug": "skillbridge-cost-aware-diagnosis-and-repair-of-cross-os-compatibility-defects-in-agent-skills",
+    "markdown_updated_at": "2026-12-22T19:48:24+09:00"
   },
   {
     "title": "SkillDuet: Co-Evolving Models and Skills through Response Feedback",
@@ -17365,7 +17539,8 @@
       "引用数暂不可用；可稍后重试，或通过环境变量配置 API Key",
       "未识别到机构；该论文可能未使用编号机构格式，且外部数据库无机构数据"
     ],
-    "slug": "skillduet-co-evolving-models-and-skills-through-response-feedback"
+    "slug": "skillduet-co-evolving-models-and-skills-through-response-feedback",
+    "markdown_updated_at": "2026-12-22T19:48:24+09:00"
   },
   {
     "title": "SkillEvoReg: Regularizing Agent Skill Evolution Against Overfitting",
@@ -17456,7 +17631,8 @@
       "Semantic Scholar 查询失败：HTTP 429（请求受限，请稍后重试或配置 API Key）: {\"message\": \"Too Many Requests. Please wait and try again or apply for a key for higher rate limits. https://www.semanticscholar.org/product/api#api-key-form\", \"code\": \"429\"}",
       "引用数暂不可用；可稍后重试，或通过环境变量配置 API Key"
     ],
-    "slug": "skillevoreg-regularizing-agent-skill-evolution-against-overfitting"
+    "slug": "skillevoreg-regularizing-agent-skill-evolution-against-overfitting",
+    "markdown_updated_at": "2026-12-22T19:48:24+09:00"
   },
   {
     "title": "SkillFlow:Benchmarking Lifelong Skill Discovery and Evolution for Autonomous Agents",
@@ -17552,7 +17728,8 @@
       "openalex"
     ],
     "extracted_at": "2026-12-22T09:42:37Z",
-    "slug": "skillflow-benchmarking-lifelong-skill-discovery-and-evolution-for-autonomous-agents"
+    "slug": "skillflow-benchmarking-lifelong-skill-discovery-and-evolution-for-autonomous-agents",
+    "markdown_updated_at": "2026-12-22T19:48:24+09:00"
   },
   {
     "title": "SkillGLoW: Procedural-Family Skill Consolidation for Self-Improving Agents on Long-Horizon Task Streams",
@@ -17647,7 +17824,8 @@
       "Semantic Scholar 查询失败：HTTP 429（请求受限，请稍后重试或配置 API Key）: {\"message\": \"Too Many Requests. Please wait and try again or apply for a key for higher rate limits. https://www.semanticscholar.org/product/api#api-key-form\", \"code\": \"429\"}",
       "引用数暂不可用；可稍后重试，或通过环境变量配置 API Key"
     ],
-    "slug": "skillglow-procedural-family-skill-consolidation-for-self-improving-agents-on-long-horizon-task-streams"
+    "slug": "skillglow-procedural-family-skill-consolidation-for-self-improving-agents-on-long-horizon-task-streams",
+    "markdown_updated_at": "2026-12-22T19:48:24+09:00"
   },
   {
     "title": "SkillHEX: Improving Agent Skills via Hypothesis-Driven Autonomous Exploration and Exploitation",
@@ -17755,7 +17933,8 @@
       "openalex"
     ],
     "extracted_at": "2026-12-22T09:47:09Z",
-    "slug": "skillhex-improving-agent-skills-via-hypothesis-driven-autonomous-exploration-and-exploitation"
+    "slug": "skillhex-improving-agent-skills-via-hypothesis-driven-autonomous-exploration-and-exploitation",
+    "markdown_updated_at": "2026-12-22T19:48:24+09:00"
   },
   {
     "title": "SkillLearnBench: Benchmarking Continual Learning Methods for Agent Skill Generation on Real-World Tasks",
@@ -17837,7 +18016,8 @@
       "openalex"
     ],
     "extracted_at": "2026-12-22T09:42:46Z",
-    "slug": "skilllearnbench-benchmarking-continual-learning-methods-for-agent-skill-generation-on-real-world-tasks"
+    "slug": "skilllearnbench-benchmarking-continual-learning-methods-for-agent-skill-generation-on-real-world-tasks",
+    "markdown_updated_at": "2026-12-22T19:48:24+09:00"
   },
   {
     "title": "SkillNEO: Non-Elitist Evolutionary Optimization of Agent Skills",
@@ -17950,7 +18130,8 @@
       "引用数暂不可用；可稍后重试，或通过环境变量配置 API Key",
       "未识别到机构；该论文可能未使用编号机构格式，且外部数据库无机构数据"
     ],
-    "slug": "skillneo-non-elitist-evolutionary-optimization-of-agent-skills"
+    "slug": "skillneo-non-elitist-evolutionary-optimization-of-agent-skills",
+    "markdown_updated_at": "2026-12-22T19:48:24+09:00"
   },
   {
     "title": "SkillRefine: Cross-Source Skill Induction and Execution Validation for LLM Agents in Refinery Planning Software",
@@ -18043,7 +18224,8 @@
       "Semantic Scholar 查询失败：HTTP 429（请求受限，请稍后重试或配置 API Key）: {\"message\": \"Too Many Requests. Please wait and try again or apply for a key for higher rate limits. https://www.semanticscholar.org/product/api#api-key-form\", \"code\": \"429\"}",
       "引用数暂不可用；可稍后重试，或通过环境变量配置 API Key"
     ],
-    "slug": "skillrefine-cross-source-skill-induction-and-execution-validation-for-llm-agents-in-refinery-planning-software"
+    "slug": "skillrefine-cross-source-skill-induction-and-execution-validation-for-llm-agents-in-refinery-planning-software",
+    "markdown_updated_at": "2026-12-22T19:48:24+09:00"
   },
   {
     "title": "SkillRevise: Improving LLM-Authored Agent Skills via Trace-Conditioned Skill Revision",
@@ -18156,7 +18338,8 @@
       "openalex"
     ],
     "extracted_at": "2026-12-22T09:44:10Z",
-    "slug": "skillrevise-improving-llm-authored-agent-skills-via-trace-conditioned-skill-revision"
+    "slug": "skillrevise-improving-llm-authored-agent-skills-via-trace-conditioned-skill-revision",
+    "markdown_updated_at": "2026-12-22T19:48:24+09:00"
   },
   {
     "title": "SkillSmith: Co-Evolving Skills and Tools for Self-Improving Agent Systems",
@@ -18264,7 +18447,8 @@
       "openalex"
     ],
     "extracted_at": "2026-12-22T09:44:17Z",
-    "slug": "skillsmith-co-evolving-skills-and-tools-for-self-improving-agent-systems"
+    "slug": "skillsmith-co-evolving-skills-and-tools-for-self-improving-agent-systems",
+    "markdown_updated_at": "2026-12-22T19:48:24+09:00"
   },
   {
     "title": "SoL-Pi: Recursively Scaling Auto-Research Loops for Efficient Agent Harness",
@@ -18380,7 +18564,8 @@
       "Semantic Scholar 查询失败：HTTP 429（请求受限，请稍后重试或配置 API Key）: {\"message\": \"Too Many Requests. Please wait and try again or apply for a key for higher rate limits. https://www.semanticscholar.org/product/api#api-key-form\", \"code\": \"429\"}",
       "引用数暂不可用；可稍后重试，或通过环境变量配置 API Key"
     ],
-    "slug": "sol-pi-recursively-scaling-auto-research-loops-for-efficient-agent-harness"
+    "slug": "sol-pi-recursively-scaling-auto-research-loops-for-efficient-agent-harness",
+    "markdown_updated_at": "2026-12-22T19:48:24+09:00"
   },
   {
     "title": "SpecForge: Recursive Self-Improvement for Coding Agents via Behavioral Specifications",
@@ -18470,7 +18655,8 @@
       "Semantic Scholar 查询失败：HTTP 429（请求受限，请稍后重试或配置 API Key）: {\"message\": \"Too Many Requests. Please wait and try again or apply for a key for higher rate limits. https://www.semanticscholar.org/product/api#api-key-form\", \"code\": \"429\"}",
       "引用数暂不可用；可稍后重试，或通过环境变量配置 API Key"
     ],
-    "slug": "specforge-recursive-self-improvement-for-coding-agents-via-behavioral-specifications"
+    "slug": "specforge-recursive-self-improvement-for-coding-agents-via-behavioral-specifications",
+    "markdown_updated_at": "2026-12-22T19:48:24+09:00"
   },
   {
     "title": "Teaching the Harness: Student-Aware Skill Transfer for LLM Agents",
@@ -18568,7 +18754,8 @@
       "引用数暂不可用；可稍后重试，或通过环境变量配置 API Key",
       "未识别到机构；该论文可能未使用编号机构格式，且外部数据库无机构数据"
     ],
-    "slug": "teaching-the-harness-student-aware-skill-transfer-for-llm-agents"
+    "slug": "teaching-the-harness-student-aware-skill-transfer-for-llm-agents",
+    "markdown_updated_at": "2026-12-22T19:48:24+09:00"
   },
   {
     "title": "The Meta-Agent Challenge: Are Current Agents Capable of Autonomous Agent Development?",
@@ -18652,7 +18839,8 @@
       "openalex"
     ],
     "extracted_at": "2026-12-22T09:44:30Z",
-    "slug": "the-meta-agent-challenge-are-current-agents-capable-of-autonomous-agent-development"
+    "slug": "the-meta-agent-challenge-are-current-agents-capable-of-autonomous-agent-development",
+    "markdown_updated_at": "2026-12-22T19:48:24+09:00"
   },
   {
     "title": "The Path to Recursive Self-Improving Agents: Foundation, Framework, and Future Directions",
@@ -18714,6 +18902,7 @@
       "下一步工作": "论文第 7 节将下一步工作归纳为 五个开放问题。长期评估、基础设施、跨域泛化、安全控制、人机协同。\n\n### 1. 长周期、真实世界的评估\n\n不能只测试一次修改是否提高基准分数，而要观察系统在**不断变化的任务、目标、预算、工具和环境中**，经过多轮自我修改后是否仍然提升：\n\n- 可靠性与鲁棒性；\n- 实际效用；\n- 原有能力是否保留；\n- 改进机制本身是否变得更好。\n\n核心问题是：**短期收益能否转化为长期、可持续的改进。**\n\n### 2. 构建可观察、可扩展、可修改的训练与推理基础设施\n\nRSI 系统需要以智能体容易读取和操作的方式，统一表示：\n\n- 执行轨迹与训练记录；\n- 验证结果与版本历史；\n- 计算及资源消耗。\n\n这样才能让智能体**观察、复现、比较并安全地修改改进过程**。换句话说，不仅要让系统能改，还要让它“看得清自己为什么成功或失败、过去改过什么”。\n\n### 3. 从有界 RSI 走向通用 RSI\n\n需要让改进机制能够跨任务和跨领域迁移，而不是只在固定基准上有效。\n同时，还要避免把某领域有效的策略机械套用到不适用的领域。因此，关键不是简单复制修改规则，而是让系统学会判断：**哪些改进知识可以迁移，哪些必须针对新环境重新学习。**\n\n### 4. 保证递归自我修改的安全性与可控性\n\n未来系统需要把“能力组件可以修改”与“治理组件必须受到保护”区分开，并配套：\n\n- 更严格的修改前验证；\n- 持续运行监控；\n- 可回滚版本；\n- 安全警报与事件日志；\n- 必要的人工审查。\n\n核心挑战是：**既保留自我改进能力，又防止系统绕过约束、破坏评估或积累不可逆风险。**\n\n### 5. 推动人类专家与智能体协同改进\n\n在高风险、高价值应用中，不应简单追求完全排除人类，而应研究：\n\n- 何时主动邀请专家介入；\n- 采用什么交互形式最有效；\n- 如何向专家提供可解释的证据；\n- 如何把专家反馈转化为可复用、可持久化的改进资源。\n\n这意味着人的角色可以从“逐步操作系统”转向**提供判断、治理边界和高价值反馈**。"
     },
     "slug": "the-path-to-recursive-self-improving-agents-foundation-framework-and-future-directions",
+    "markdown_updated_at": "2026-12-23T19:28:32+09:00",
     "faqs": [
       {
         "source": "faqs/Path to Recursive Self-Improving Agents.md",
@@ -18840,7 +19029,8 @@
       "openalex"
     ],
     "extracted_at": "2026-12-22T09:45:31Z",
-    "slug": "the-red-queen-g-del-machine-co-evolving-agents-and-their-evaluators"
+    "slug": "the-red-queen-g-del-machine-co-evolving-agents-and-their-evaluators",
+    "markdown_updated_at": "2026-12-22T19:48:24+09:00"
   },
   {
     "title": "TinyAstral: Transferring Self-Evolving Harnesses to Tiny Generalist Manipulation Agents",
@@ -18947,7 +19137,8 @@
       "Semantic Scholar 查询失败：HTTP 429（请求受限，请稍后重试或配置 API Key）: {\"message\": \"Too Many Requests. Please wait and try again or apply for a key for higher rate limits. https://www.semanticscholar.org/product/api#api-key-form\", \"code\": \"429\"}",
       "引用数暂不可用；可稍后重试，或通过环境变量配置 API Key"
     ],
-    "slug": "tinyastral-transferring-self-evolving-harnesses-to-tiny-generalist-manipulation-agents"
+    "slug": "tinyastral-transferring-self-evolving-harnesses-to-tiny-generalist-manipulation-agents",
+    "markdown_updated_at": "2026-12-22T19:48:24+09:00"
   },
   {
     "title": "TISD: On-Policy Self-Distillation with Trajectory Intervention",
@@ -19034,7 +19225,8 @@
       "Semantic Scholar 查询失败：HTTP 429（请求受限，请稍后重试或配置 API Key）: {\"message\": \"Too Many Requests. Please wait and try again or apply for a key for higher rate limits. https://www.semanticscholar.org/product/api#api-key-form\", \"code\": \"429\"}",
       "引用数暂不可用；可稍后重试，或通过环境变量配置 API Key"
     ],
-    "slug": "tisd-on-policy-self-distillation-with-trajectory-intervention"
+    "slug": "tisd-on-policy-self-distillation-with-trajectory-intervention",
+    "markdown_updated_at": "2026-12-22T19:48:24+09:00"
   },
   {
     "title": "Token-Efficient Agent Skill Evolution via Adaptive Experience Selection and Empirical Convergence",
@@ -19123,7 +19315,8 @@
       "Semantic Scholar 查询失败：HTTP 429（请求受限，请稍后重试或配置 API Key）: {\"message\": \"Too Many Requests. Please wait and try again or apply for a key for higher rate limits. https://www.semanticscholar.org/product/api#api-key-form\", \"code\": \"429\"}",
       "引用数暂不可用；可稍后重试，或通过环境变量配置 API Key"
     ],
-    "slug": "token-efficient-agent-skill-evolution-via-adaptive-experience-selection-and-empirical-convergence"
+    "slug": "token-efficient-agent-skill-evolution-via-adaptive-experience-selection-and-empirical-convergence",
+    "markdown_updated_at": "2026-12-22T19:48:24+09:00"
   },
   {
     "title": "Trace-to-Architecture: Capability Bottleneck Diagnosis for Harness Revision",
@@ -19219,7 +19412,8 @@
       "Semantic Scholar 查询失败：HTTP 429（请求受限，请稍后重试或配置 API Key）: {\"message\": \"Too Many Requests. Please wait and try again or apply for a key for higher rate limits. https://www.semanticscholar.org/product/api#api-key-form\", \"code\": \"429\"}",
       "引用数暂不可用；可稍后重试，或通过环境变量配置 API Key"
     ],
-    "slug": "trace-to-architecture-capability-bottleneck-diagnosis-for-harness-revision"
+    "slug": "trace-to-architecture-capability-bottleneck-diagnosis-for-harness-revision",
+    "markdown_updated_at": "2026-12-22T19:48:24+09:00"
   },
   {
     "title": "TRACE: A Self-Evolving Skill Bank for Consistent, Limit-Aware LLM Agents",
@@ -19315,7 +19509,8 @@
       "openalex"
     ],
     "extracted_at": "2026-12-22T09:48:22Z",
-    "slug": "trace-a-self-evolving-skill-bank-for-consistent-limit-aware-llm-agents"
+    "slug": "trace-a-self-evolving-skill-bank-for-consistent-limit-aware-llm-agents",
+    "markdown_updated_at": "2026-12-22T19:48:24+09:00"
   },
   {
     "title": "TransHarness: From Benchmark Overfitting to Transferable Harness Evolution",
@@ -19415,7 +19610,8 @@
       "引用数暂不可用；可稍后重试，或通过环境变量配置 API Key",
       "未识别到机构；该论文可能未使用编号机构格式，且外部数据库无机构数据"
     ],
-    "slug": "transharness-from-benchmark-overfitting-to-transferable-harness-evolution"
+    "slug": "transharness-from-benchmark-overfitting-to-transferable-harness-evolution",
+    "markdown_updated_at": "2026-12-22T19:48:24+09:00"
   },
   {
     "title": "TTCS: Test-Time Curriculum Synthesis for Self-Evolving",
@@ -19515,7 +19711,8 @@
       "openalex"
     ],
     "extracted_at": "2026-12-22T09:41:26Z",
-    "slug": "ttcs-test-time-curriculum-synthesis-for-self-evolving"
+    "slug": "ttcs-test-time-curriculum-synthesis-for-self-evolving",
+    "markdown_updated_at": "2026-12-22T19:48:24+09:00"
   },
   {
     "title": "TTSE: A Two-Track Online Self-Evolution Framework",
@@ -19620,7 +19817,8 @@
       "引用数暂不可用；可稍后重试，或通过环境变量配置 API Key",
       "未识别到机构；该论文可能未使用编号机构格式，且外部数据库无机构数据"
     ],
-    "slug": "ttse-a-two-track-online-self-evolution-framework"
+    "slug": "ttse-a-two-track-online-self-evolution-framework",
+    "markdown_updated_at": "2026-12-22T19:48:24+09:00"
   },
   {
     "title": "Verify by Doing: Co-Evolving Agent Execution and Evaluation without External Feedback",
@@ -19711,7 +19909,8 @@
       "Semantic Scholar 查询失败：HTTP 429（请求受限，请稍后重试或配置 API Key）: {\"message\": \"Too Many Requests. Please wait and try again or apply for a key for higher rate limits. https://www.semanticscholar.org/product/api#api-key-form\", \"code\": \"429\"}",
       "引用数暂不可用；可稍后重试，或通过环境变量配置 API Key"
     ],
-    "slug": "verify-by-doing-co-evolving-agent-execution-and-evaluation-without-external-feedback"
+    "slug": "verify-by-doing-co-evolving-agent-execution-and-evaluation-without-external-feedback",
+    "markdown_updated_at": "2026-12-22T19:48:24+09:00"
   },
   {
     "title": "VeRO: A Harness for Agents to Optimize Agents",
@@ -19789,7 +19988,8 @@
     "warnings": [
       "未识别到机构；该论文可能未使用编号机构格式，且外部数据库无机构数据"
     ],
-    "slug": "vero-a-harness-for-agents-to-optimize-agents"
+    "slug": "vero-a-harness-for-agents-to-optimize-agents",
+    "markdown_updated_at": "2026-12-22T19:48:24+09:00"
   },
   {
     "title": "VERSE: Verified Self-Evolving Optimizer for Agent Harnesses",
@@ -19892,7 +20092,8 @@
       "Semantic Scholar 查询失败：HTTP 429（请求受限，请稍后重试或配置 API Key）: {\"message\": \"Too Many Requests. Please wait and try again or apply for a key for higher rate limits. https://www.semanticscholar.org/product/api#api-key-form\", \"code\": \"429\"}",
       "引用数暂不可用；可稍后重试，或通过环境变量配置 API Key"
     ],
-    "slug": "verse-verified-self-evolving-optimizer-for-agent-harnesses"
+    "slug": "verse-verified-self-evolving-optimizer-for-agent-harnesses",
+    "markdown_updated_at": "2026-12-22T19:48:24+09:00"
   },
   {
     "title": "VideoHarness-RSI: Recursive Harness Self-Improvement for Long-Video Understanding with Frozen Vision-Language Models",
@@ -19989,7 +20190,8 @@
     "warnings": [
       "未识别到机构；该论文可能未使用编号机构格式，且外部数据库无机构数据"
     ],
-    "slug": "videoharness-rsi-recursive-harness-self-improvement-for-long-video-understanding-with-frozen-vision-language-models"
+    "slug": "videoharness-rsi-recursive-harness-self-improvement-for-long-video-understanding-with-frozen-vision-language-models",
+    "markdown_updated_at": "2026-12-22T19:48:24+09:00"
   },
   {
     "title": "VideoHarness-SRSI: Structured Recursive Self-Improvement for Video Understanding Harness",
@@ -20096,7 +20298,8 @@
       "Semantic Scholar 查询失败：HTTP 429（请求受限，请稍后重试或配置 API Key）: {\"message\": \"Too Many Requests. Please wait and try again or apply for a key for higher rate limits. https://www.semanticscholar.org/product/api#api-key-form\", \"code\": \"429\"}",
       "引用数暂不可用；可稍后重试，或通过环境变量配置 API Key"
     ],
-    "slug": "videoharness-srsi-structured-recursive-self-improvement-for-video-understanding-harness"
+    "slug": "videoharness-srsi-structured-recursive-self-improvement-for-video-understanding-harness",
+    "markdown_updated_at": "2026-12-22T19:48:24+09:00"
   },
   {
     "title": "VideoRSI: Verifiable Self-Improvement for Code-to-Video Generation",
@@ -20200,7 +20403,8 @@
       "Semantic Scholar 查询失败：HTTP 429（请求受限，请稍后重试或配置 API Key）: {\"message\": \"Too Many Requests. Please wait and try again or apply for a key for higher rate limits. https://www.semanticscholar.org/product/api#api-key-form\", \"code\": \"429\"}",
       "引用数暂不可用；可稍后重试，或通过环境变量配置 API Key"
     ],
-    "slug": "videorsi-verifiable-self-improvement-for-code-to-video-generation"
+    "slug": "videorsi-verifiable-self-improvement-for-code-to-video-generation",
+    "markdown_updated_at": "2026-12-22T19:48:24+09:00"
   },
   {
     "title": "VisPlay: Self-Evolving Vision-Language Models from Images",
@@ -20302,7 +20506,8 @@
       "openalex"
     ],
     "extracted_at": "2026-12-22T09:41:00Z",
-    "slug": "visplay-self-evolving-vision-language-models-from-images"
+    "slug": "visplay-self-evolving-vision-language-models-from-images",
+    "markdown_updated_at": "2026-12-22T19:48:24+09:00"
   },
   {
     "title": "When Rules Learn: A Self-Evolving Agent for Legal Case Retrieval",
@@ -20398,7 +20603,8 @@
       "openalex"
     ],
     "extracted_at": "2026-12-22T09:45:19Z",
-    "slug": "when-rules-learn-a-self-evolving-agent-for-legal-case-retrieval"
+    "slug": "when-rules-learn-a-self-evolving-agent-for-legal-case-retrieval",
+    "markdown_updated_at": "2026-12-22T19:48:24+09:00"
   },
   {
     "title": "When Should Agents Remember? Falsification-Gated Self-Evolution for LLM Agents",
@@ -20495,7 +20701,8 @@
       "Semantic Scholar 查询失败：HTTP 429（请求受限，请稍后重试或配置 API Key）: {\"message\": \"Too Many Requests. Please wait and try again or apply for a key for higher rate limits. https://www.semanticscholar.org/product/api#api-key-form\", \"code\": \"429\"}",
       "引用数暂不可用；可稍后重试，或通过环境变量配置 API Key"
     ],
-    "slug": "when-should-agents-remember-falsification-gated-self-evolution-for-llm-agents"
+    "slug": "when-should-agents-remember-falsification-gated-self-evolution-for-llm-agents",
+    "markdown_updated_at": "2026-12-22T19:48:24+09:00"
   },
   {
     "title": "WikiSkill: Compiling Agent Experience into Persistent Knowledge for Skill Evolution",
@@ -20595,6 +20802,7 @@
       "openalex"
     ],
     "extracted_at": "2026-12-22T09:48:59Z",
-    "slug": "wikiskill-compiling-agent-experience-into-persistent-knowledge-for-skill-evolution"
+    "slug": "wikiskill-compiling-agent-experience-into-persistent-knowledge-for-skill-evolution",
+    "markdown_updated_at": "2026-12-22T19:48:24+09:00"
   }
 ]

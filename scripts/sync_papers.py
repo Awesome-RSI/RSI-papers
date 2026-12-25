@@ -13,7 +13,9 @@ import argparse
 import json
 import os
 import re
+import subprocess
 import sys
+from datetime import datetime, timezone
 from pathlib import Path, PurePosixPath, PureWindowsPath
 
 SITE_URL = "https://awesome-rsi.github.io/RSI-papers"
@@ -529,6 +531,30 @@ def parse_faq_markdown(path):
     return normalize_paper_key(key.strip()), (title.strip() if isinstance(title, str) and title.strip() else "常见问题"), questions
 
 
+def markdown_last_updated(paths, root):
+    """返回 {path: ISO 时间}：优先取文件最近一次 git 提交时间，未被 git 跟踪时退回文件修改时间。"""
+    updated = {}
+    try:
+        result = subprocess.run(
+            ["git", "-c", "core.quotepath=false", "log", "--format=commit-time:%cI", "--name-only", "--", "."],
+            cwd=root, capture_output=True, text=True, check=True,
+        )
+        current_time = None
+        for line in result.stdout.split("\n"):
+            if line.startswith("commit-time:"):
+                current_time = line[len("commit-time:"):].strip()
+            elif line and current_time:
+                path = root / line
+                if path in paths and path not in updated:
+                    updated[path] = current_time
+    except (OSError, subprocess.CalledProcessError):
+        pass
+    for path in paths - updated.keys():
+        timestamp = datetime.fromtimestamp(path.stat().st_mtime, tz=timezone.utc)
+        updated[path] = timestamp.isoformat(timespec="seconds").replace("+00:00", "Z")
+    return updated
+
+
 def sync(papers_source=PAPERS_SOURCE, faqs_source=FAQS_SOURCE, output=OUTPUT, root=ROOT):
     papers_by_key = {}
     key_sources = {}
@@ -558,10 +584,12 @@ def sync(papers_source=PAPERS_SOURCE, faqs_source=FAQS_SOURCE, output=OUTPUT, ro
     # 固定排序：论文按标题（不区分大小写），FAQ 文档按 source 路径
     papers = sorted(papers_by_key.values(), key=lambda paper: paper["title"].casefold())
     slugs = assign_slugs(papers)
+    markdown_times = markdown_last_updated(set(key_sources.values()), root)
     snapshot = []
     for paper, slug in zip(papers, slugs):
         record = {field: paper[field] for field in FIELDS if field in paper}
         record["slug"] = slug
+        record["markdown_updated_at"] = markdown_times[key_sources[paper_key(paper)]]
         faqs = faq_docs.get(paper_key(paper))
         if faqs:
             record["faqs"] = sorted(faqs, key=lambda doc: doc["source"])
