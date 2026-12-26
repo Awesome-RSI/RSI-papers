@@ -267,7 +267,9 @@ function createMarkdownSection(title, markdown, id, expanded = false) {
   section.append(header);
   if (!expanded) section.classList.add("is-collapsed");
   const body = element("div", "markdown-body");
-  if (typeof renderMarkdown === "function") renderMarkdown(markdown, body);
+  if (typeof renderMarkdown === "function") {
+    renderMarkdown(markdown, body, { baseUrl: new URL("../papers-markdown/", window.location.href).href });
+  }
   else body.textContent = markdown;
   section.append(body);
   return section;
