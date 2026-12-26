@@ -17,3 +17,16 @@ function faqQuestionUrl(paper, faqIndex, questionIndex, paperIndex) {
     ? `questions/${encodeURIComponent(paper.slug)}-f${faqIndex}-q${questionIndex}.html`
     : `faq.html?paper=${paperIndex}&faq=${faqIndex}&q=${questionIndex}`;
 }
+
+// 移动端阅读长文时顶部返回链接会滚出视野，补一个固定在左下角的悬浮返回按钮（仅小屏显示，样式见 styles.css）
+function enableFloatingBackLink() {
+  const backLink = document.querySelector(".back-link");
+  if (!backLink || document.querySelector(".back-fab")) return;
+  const fab = document.createElement("a");
+  fab.className = "back-fab";
+  fab.href = backLink.href;
+  fab.textContent = "←";
+  fab.setAttribute("aria-label", backLink.textContent.trim());
+  if (backLink.dataset.track) fab.dataset.track = backLink.dataset.track;
+  document.body.append(fab);
+}

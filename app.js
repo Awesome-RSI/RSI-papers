@@ -331,4 +331,12 @@ document.addEventListener("languagechange", () => {
   if (allYears) allYears.textContent = t("allYears");
   render();
 });
+const sidebar = document.querySelector(".sidebar");
+const desktopFilters = window.matchMedia("(min-width: 801px)");
+function syncSidebar() {
+  // 桌面端强制展开；移动端保持用户选择（默认收起，让论文列表先进入视野）
+  if (desktopFilters.matches) sidebar.open = true;
+}
+desktopFilters.addEventListener("change", syncSidebar);
+syncSidebar();
 loadPapers();

@@ -80,4 +80,5 @@ function renderQuestion() {
 document.addEventListener("languagechange", () => {
   if (renderState) renderQuestion();
 });
+if (typeof enableFloatingBackLink === "function") enableFloatingBackLink();
 loadQuestion();

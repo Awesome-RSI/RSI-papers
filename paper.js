@@ -560,4 +560,5 @@ document.addEventListener("languagechange", () => {
   if (currentPaper) renderPaper(currentPaper);
 });
 
+if (typeof enableFloatingBackLink === "function") enableFloatingBackLink();
 loadPaper();
