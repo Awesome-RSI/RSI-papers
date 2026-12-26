@@ -34,7 +34,7 @@ draw.text((580, 125), "RSI-papers", font=title_font, fill=(248, 250, 252, 255))
 draw.text((584, 255), "RECURSIVE SELF-IMPROVEMENT", font=heading_font, fill=(103, 232, 249, 255))
 draw.text((584, 330), "A searchable collection of papers,", font=body_font, fill=(226, 232, 240, 255))
 draw.text((584, 383), "metadata, abstracts and FAQs.", font=body_font, fill=(226, 232, 240, 255))
-draw.text((584, 490), "awesome-rsi.github.io/RSI-papers", font=url_font, fill=(196, 181, 253, 255))
+draw.text((584, 490), "awesome-rsi.github.io", font=url_font, fill=(196, 181, 253, 255))
 
 output = ROOT / "rsi-papers-social-preview.png"
 image.convert("RGB").save(output, format="PNG", optimize=True)

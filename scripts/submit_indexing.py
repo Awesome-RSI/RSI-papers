@@ -7,7 +7,7 @@
 - IndexNow（Bing 等）: 仓库根目录托管 <INDEXNOW_KEY>.txt，key 通过 INDEXNOW_KEY 传入
 - Google Indexing API: GOOGLE_SA_JSON（service account JSON），且该账号需在
   Search Console 中被加为站点所有者；需 pip install google-auth requests
-- 百度: BAIDU_TOKEN + BAIDU_SITE（如 https://awesome-rsi.github.io/RSI-papers）
+- 百度: BAIDU_TOKEN + BAIDU_SITE（如 https://awesome-rsi.github.io）
 """
 
 import json

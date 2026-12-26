@@ -18,7 +18,7 @@ import sys
 from datetime import datetime, timezone
 from pathlib import Path, PurePosixPath, PureWindowsPath
 
-SITE_URL = "https://awesome-rsi.github.io/RSI-papers"
+SITE_URL = "https://awesome-rsi.github.io"
 
 ROOT = Path(__file__).resolve().parents[1]
 PAPERS_SOURCE = ROOT / "papers-markdown"

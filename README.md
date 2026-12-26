@@ -90,7 +90,7 @@ title: Attention Is All You Need 常见问题
 
 1. 将代码推送到 `Awesome-RSI/RSI-papers` 的 `main` 分支。
 2. 在仓库 **Settings → Pages → Build and deployment** 中，将 **Source** 设为 **GitHub Actions**。
-3. 推送后 `Deploy GitHub Pages` 工作流自动发布。组织站点地址为 `https://awesome-rsi.github.io/RSI-papers/`；使用自定义域名时可在 Pages 设置中配置。
+3. 推送后 `Deploy GitHub Pages` 工作流自动发布。组织站点地址为 `https://awesome-rsi.github.io/`；使用自定义域名时可在 Pages 设置中配置。
 
 发布工作流会运行 `scripts/build_pages.py`，它只读取 `data/papers.json` 和 HTML 模板，为每篇论文生成独立的静态详情页（`papers/<slug>.html`，含专属 title/description/canonical/结构化数据，利于搜索引擎收录），渲染 FAQ 问题页和 FAQ 列表页，并更新 `sitemap.xml`。本地预览或调试时可手动运行：
 

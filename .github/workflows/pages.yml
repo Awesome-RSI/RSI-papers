@@ -30,7 +30,7 @@ jobs:
       - uses: actions/configure-pages@v5
       - name: Build per-paper pages
         env:
-          SITE_URL: https://awesome-rsi.github.io/RSI-papers
+          SITE_URL: https://awesome-rsi.github.io
         run: python3 scripts/build_pages.py
       - uses: actions/upload-pages-artifact@v3
         with:
@@ -68,7 +68,7 @@ jobs:
           INDEXNOW_KEY: ${{ secrets.INDEXNOW_KEY }}
           GOOGLE_SA_JSON: ${{ secrets.GOOGLE_SA_JSON }}
           BAIDU_TOKEN: ${{ secrets.BAIDU_TOKEN }}
-          BAIDU_SITE: https://awesome-rsi.github.io/RSI-papers/
+          BAIDU_SITE: https://awesome-rsi.github.io/
         run: |
           pip install -q google-auth requests
           python3 scripts/submit_indexing.py new_urls.json

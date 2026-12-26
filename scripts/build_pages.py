@@ -16,7 +16,7 @@ from pathlib import Path
 from urllib.parse import quote, urljoin
 from xml.sax.saxutils import escape
 
-SITE_URL = "https://awesome-rsi.github.io/RSI-papers"
+SITE_URL = "https://awesome-rsi.github.io"
 
 ROOT = Path(__file__).resolve().parents[1]
 TEMPLATE = ROOT / "paper.html"
